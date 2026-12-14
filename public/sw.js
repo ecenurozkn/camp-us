@@ -1,10 +1,10 @@
-const CACHE_NAME = 'campus-pwa-v4';
+const CACHE_NAME = 'campus-pwa-v5';
 const ASSETS_TO_CACHE = [
-  './manifest.json',
-  './icon-192.png',
-  './icon-512.png',
-  './apple-touch-icon.png',
-  './campus-icon.svg',
+  './manifest.json?v=3',
+  './icon-192.png?v=3',
+  './icon-512.png?v=3',
+  './apple-touch-icon.png?v=3',
+  './campus-icon.svg?v=3',
 ];
 
 self.addEventListener('install', (event) => {

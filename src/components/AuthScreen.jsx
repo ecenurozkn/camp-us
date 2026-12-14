@@ -91,7 +91,7 @@ export default function AuthScreen({ onLogin }) {
 
           <div className="flex flex-col lg:flex-row items-center gap-4">
             <img
-              src="./icon-512.png"
+              src="./icon-512.png?v=3"
               alt="Camp’Us ABÜ Logo"
               className="w-24 h-24 rounded-[28px] shadow-lg border-2 border-white"
             />
