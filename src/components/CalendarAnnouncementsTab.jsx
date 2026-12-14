@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   BellRing,
   CalendarDays,
@@ -25,15 +25,26 @@ import {
   STUDENT_AFFAIRS_INFO,
   PROFESSOR_OFFICE_HOURS,
 } from '../data/mockCampusData';
+import CourseScheduleSection from './CourseScheduleSection';
 
 export default function CalendarAnnouncementsTab({
+  initialSubView = 'all',
   announcements,
   onAddAnnouncement,
   currentUser,
   isLunchBreakActive,
   onToggleLunchBreakSimulation,
+  courses,
+  onAdjustAbsence,
+  onAddCourse,
 }) {
-  const [activeSubView, setActiveSubView] = useState('all');
+  const [activeSubView, setActiveSubView] = useState(initialSubView);
+
+  useEffect(() => {
+    if (initialSubView) {
+      setActiveSubView(initialSubView);
+    }
+  }, [initialSubView]);
   const [announcementCategory, setAnnouncementCategory] = useState('Tümü');
   const [socialViewPeriod, setSocialViewPeriod] = useState('semester');
   const [expandedAlertId, setExpandedAlertId] = useState('alert-exam');
@@ -313,10 +324,11 @@ export default function CalendarAnnouncementsTab({
         <div className="flex items-center gap-1.5 overflow-x-auto bg-[#142E2C]/10 p-1.5 rounded-2xl">
           {[
             { id: 'all', label: 'Tümü' },
-            { id: 'office', label: 'Öğrenci İşleri & Ofis Saatleri' },
-            { id: 'academic', label: 'Kritik Sorular' },
-            { id: 'announcements', label: 'ABÜ Duyurular' },
-            { id: 'social', label: 'Sosyal Takvim' },
+            { id: 'schedule', label: '📚 Ders Programım' },
+            { id: 'office', label: '🏛️ Öğrenci İşleri & Ofisler' },
+            { id: 'academic', label: '⏱️ Kritik Sorular' },
+            { id: 'announcements', label: '📢 ABÜ Duyurular' },
+            { id: 'social', label: '🎉 Sosyal Takvim' },
           ].map((tab) => (
             <button
               key={tab.id}
@@ -325,7 +337,7 @@ export default function CalendarAnnouncementsTab({
               className={`py-2 px-3.5 rounded-xl text-xs font-black whitespace-nowrap transition ${
                 activeSubView === tab.id
                   ? 'bg-[#142E2C] text-white shadow-sm'
-                  : 'text-[#142E2C] hover:bg-white/50'
+                  : 'text-[#142E2C] hover:bg-white'
               }`}
             >
               {tab.label}
@@ -333,6 +345,16 @@ export default function CalendarAnnouncementsTab({
           ))}
         </div>
       </div>
+
+      {/* KİŞİSEL DERS PROGRAMIM & DEVAMSIZLIK SAYACI */}
+      {(activeSubView === 'all' || activeSubView === 'schedule') && (
+        <CourseScheduleSection
+          courses={courses}
+          onAdjustAbsence={onAdjustAbsence}
+          onAddCourse={onAddCourse}
+          isLunchBreakActive={isLunchBreakActive}
+        />
+      )}
 
       {/* ÖĞRENCİ İŞLERİ, DERS SAATLERİ (09.00-18.10) VE HOCALARIN OFİS SAATLERİ */}
       {(activeSubView === 'all' || activeSubView === 'office') && (

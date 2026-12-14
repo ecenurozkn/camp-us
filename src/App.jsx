@@ -5,7 +5,6 @@ import {
   Users,
   Library,
   UtensilsCrossed,
-  MessageSquareHeart,
   ShieldAlert,
   Smartphone,
   LogOut,
@@ -15,6 +14,7 @@ import {
   PlusSquare,
   Award,
   HeartPulse,
+  Briefcase,
 } from 'lucide-react';
 
 import {
@@ -29,34 +29,36 @@ import {
   INITIAL_GARDEN_DEALS,
   INITIAL_SAFETY_REPORTS,
   INITIAL_ANNOUNCEMENTS,
+  INITIAL_COURSE_SCHEDULE,
 } from './data/mockCampusData';
 
 import AuthScreen from './components/AuthScreen';
 import DashboardTab from './components/DashboardTab';
 import CalendarAnnouncementsTab from './components/CalendarAnnouncementsTab';
-import ClubsTab from './components/ClubsTab';
+import ClubsSocialHubTab from './components/ClubsSocialHubTab';
 import LibraryTab from './components/LibraryTab';
 import CafeteriaTab from './components/CafeteriaTab';
-import SocialFeedTab from './components/SocialFeedTab';
 import SafetyReportTab from './components/SafetyReportTab';
+import SksAdminPanel from './components/SksAdminPanel';
 import CampusNetworkModal from './components/CampusNetworkModal';
 import CafeteriaModal from './components/CafeteriaModal';
 import EmergencyInfirmaryModal from './components/EmergencyInfirmaryModal';
 
 const STORAGE_KEYS = {
-  USER: 'campus_abu_user_v3',
-  STUDENTS: 'campus_abu_students_v3',
-  CULTURE: 'campus_abu_culture_v3',
-  LIBRARY: 'campus_abu_library_v3',
-  CLUBS: 'campus_abu_clubs_v3',
-  PROPOSALS: 'campus_abu_proposals_v3',
-  POSTS: 'campus_abu_posts_v3',
-  CAMPUS_MODE: 'campus_abu_mode_v3',
-  ESCALATOR: 'campus_abu_escalator_v3',
-  DEALS: 'campus_abu_deals_v3',
-  SAFETY: 'campus_abu_safety_v3',
-  ANNOUNCEMENTS: 'campus_abu_announcements_v3',
-  LUNCH_BREAK: 'campus_abu_lunch_break_v3',
+  USER: 'campus_abu_user_v4',
+  STUDENTS: 'campus_abu_students_v4',
+  CULTURE: 'campus_abu_culture_v4',
+  LIBRARY: 'campus_abu_library_v4',
+  CLUBS: 'campus_abu_clubs_v4',
+  PROPOSALS: 'campus_abu_proposals_v4',
+  POSTS: 'campus_abu_posts_v4',
+  CAMPUS_MODE: 'campus_abu_mode_v4',
+  ESCALATOR: 'campus_abu_escalator_v4',
+  DEALS: 'campus_abu_deals_v4',
+  SAFETY: 'campus_abu_safety_v4',
+  ANNOUNCEMENTS: 'campus_abu_announcements_v4',
+  LUNCH_BREAK: 'campus_abu_lunch_break_v4',
+  COURSES: 'campus_abu_courses_v4',
 };
 
 const loadFromStorage = (key, fallback) => {
@@ -105,14 +107,20 @@ export default function App() {
   const [announcements, setAnnouncements] = useState(() =>
     loadFromStorage(STORAGE_KEYS.ANNOUNCEMENTS, INITIAL_ANNOUNCEMENTS)
   );
-
-  // 11:40 - 12:20 Lunch Break State
+  const [courses, setCourses] = useState(() =>
+    loadFromStorage(STORAGE_KEYS.COURSES, INITIAL_COURSE_SCHEDULE)
+  );
   const [isLunchBreakActive, setIsLunchBreakActive] = useState(() =>
     loadFromStorage(STORAGE_KEYS.LUNCH_BREAK, true)
   );
 
-  // Active Navigation Tab
+  // Role Toggle: 'student' | 'admin' (SKS / Yönetim Paneli)
+  const [userRole, setUserRole] = useState('student');
+
+  // Active Navigation Tab (5 main tabs + 'safety' quick access)
   const [activeTab, setActiveTab] = useState('dashboard');
+  const [calendarSubView, setCalendarSubView] = useState('all');
+  const [clubsSocialSubTab, setClubsSocialSubTab] = useState('clubs');
 
   // Modals
   const [infirmaryModalOpen, setInfirmaryModalOpen] = useState(false);
@@ -215,12 +223,30 @@ export default function App() {
 
   useEffect(() => {
     try {
+      localStorage.setItem(STORAGE_KEYS.COURSES, JSON.stringify(courses));
+    } catch {}
+  }, [courses]);
+
+  useEffect(() => {
+    try {
       localStorage.setItem(
         STORAGE_KEYS.LUNCH_BREAK,
         JSON.stringify(isLunchBreakActive)
       );
     } catch {}
   }, [isLunchBreakActive]);
+
+  // Navigation helper supporting deep sub-view links
+  const handleNavigateTab = (tabId, subView) => {
+    setUserRole('student');
+    setActiveTab(tabId);
+    if (tabId === 'calendar' && subView) {
+      setCalendarSubView(subView);
+    }
+    if (tabId === 'clubs_social' && subView) {
+      setClubsSocialSubTab(subView);
+    }
+  };
 
   // Handlers
   const handleLogin = (studentObj) => {
@@ -286,7 +312,11 @@ export default function App() {
     setEscalatorState((prev) => ({
       ...prev,
       isWorking: isWorkingNow,
-      lastReportedBy: currentUser?.name || 'ABÜ Öğrencisi',
+      workflowStatus: isWorkingNow ? 'resolved' : 'reviewing',
+      lastReportedBy:
+        userRole === 'admin'
+          ? 'ABÜ Yapı İşleri / SKS'
+          : currentUser?.name || 'ABÜ Öğrencisi',
       lastUpdated: 'Şimdi',
       confirmCount: prev.confirmCount + 1,
     }));
@@ -314,12 +344,91 @@ export default function App() {
     );
   };
 
-  const handleResolveSafetyReport = (reportId) => {
+  const handleApproveSafetyReport = (reportId) => {
     setSafetyReports((prev) =>
       prev.map((r) =>
-        r.id === reportId ? { ...r, isResolved: !r.isResolved } : r
+        r.id === reportId
+          ? {
+              ...r,
+              isApprovedForStudents: true,
+              workflowStatus: 'reviewing',
+              status: 'Güvenlik Onaylı • Öğrencilere Yayınlandı',
+            }
+          : r
       )
     );
+  };
+
+  const handleResolveSafetyReport = (reportId) => {
+    setSafetyReports((prev) =>
+      prev.map((r) => {
+        if (r.id !== reportId) return r;
+        const nextResolved = !r.isResolved;
+        if (r.location.includes('Yürüyen Merdiven')) {
+          setEscalatorState((esc) => ({
+            ...esc,
+            isWorking: nextResolved,
+            workflowStatus: nextResolved ? 'resolved' : 'reviewing',
+            lastUpdated: 'Şimdi (SKS Güncelledi)',
+          }));
+        }
+        return {
+          ...r,
+          isResolved: nextResolved,
+          isApprovedForStudents: true,
+          workflowStatus: nextResolved ? 'resolved' : 'reviewing',
+          status: nextResolved
+            ? 'Çözüldü • SKS / Teknik Ekip Onayladı'
+            : 'İnceleniyor • Ekip Yönlendirildi',
+        };
+      })
+    );
+  };
+
+  const handleApproveProposal = (proposalId) => {
+    const target = proposals.find((p) => p.id === proposalId);
+    setProposals((prev) =>
+      prev.map((p) =>
+        p.id === proposalId
+          ? { ...p, status: 'SKS Onaylandı • Takvime Alındı ✅' }
+          : p
+      )
+    );
+    if (target) {
+      setClubs((prev) =>
+        prev.map((c) =>
+          c.id === target.clubId
+            ? {
+                ...c,
+                events: [
+                  {
+                    id: `ce-sks-${Date.now()}`,
+                    title: `[SKS Onaylı] ${target.title}`,
+                    date: 'Aralık 2026',
+                    time: '15:30',
+                    location: 'ABÜ Konferans Salonu / Bahçe',
+                  },
+                  ...c.events,
+                ],
+              }
+            : c
+        )
+      );
+    }
+  };
+
+  const handleAdjustAbsence = (courseId, delta) => {
+    setCourses((prev) =>
+      prev.map((c) => {
+        if (c.id !== courseId) return c;
+        const nextVal = Math.max(0, Math.min(c.absenceLimit + 2, c.absencesUsed + delta));
+        return { ...c, absencesUsed: nextVal };
+      })
+    );
+  };
+
+  const handleAddCourse = (newCourse) => {
+    setCourses((prev) => [...prev, newCourse]);
   };
 
   const handleAddClubEvent = (clubId, newEvent) => {
@@ -431,7 +540,10 @@ export default function App() {
     setGardenDeals(INITIAL_GARDEN_DEALS);
     setSafetyReports(INITIAL_SAFETY_REPORTS);
     setAnnouncements(INITIAL_ANNOUNCEMENTS);
+    setCourses(INITIAL_COURSE_SCHEDULE);
     setIsLunchBreakActive(true);
+    setUserRole('student');
+    setActiveTab('dashboard');
   };
 
   const handleInstallPwaClick = async () => {
@@ -451,36 +563,34 @@ export default function App() {
   const currentStatusMeta =
     STATUS_OPTIONS.find((s) => s.id === currentUser.status) || STATUS_OPTIONS[0];
 
-  // Separated Navigation Tabs: "Kütüphane" and "Yemekhane" are completely independent tabs
+  // 5 Clean Main Bottom/Desktop Tabs (Library and Cafeteria remain completely independent)
   const NAV_ITEMS = [
     { id: 'dashboard', label: 'Ana Sayfa', shortLabel: 'Ana Sayfa', icon: Home },
-    { id: 'calendar', label: 'Takvim & Duyuru', shortLabel: 'Takvim', icon: CalendarDays },
-    { id: 'clubs', label: 'Topluluklar', shortLabel: 'Kulüp', icon: Users },
     { id: 'library', label: 'Kütüphane', shortLabel: 'Kütüphane', icon: Library },
     { id: 'cafeteria', label: 'Yemekhane', shortLabel: 'Yemekhane', icon: UtensilsCrossed },
-    { id: 'feed', label: 'Sosyal Akış', shortLabel: 'Blog', icon: MessageSquareHeart },
-    { id: 'safety', label: 'Bahçe Güvenlik', shortLabel: 'Güvenlik', icon: ShieldAlert },
+    { id: 'clubs_social', label: 'Kulüp & Sosyal', shortLabel: 'Sosyal', icon: Users },
+    { id: 'calendar', label: 'Kampüs & Akademik', shortLabel: 'Akademik', icon: CalendarDays },
   ];
 
   const unresolvedSafetyCount = safetyReports.filter((r) => !r.isResolved).length;
 
   return (
-    <div className="min-h-screen flex flex-col max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-32 lg:pb-14">
-      {/* TOP HEADER (No Sticky Overlap, No Blur Overlay, Crisp Solid Card) */}
-      <header className="my-3.5 glass-card rounded-3xl px-4 sm:px-6 py-3 flex items-center justify-between gap-2.5">
-        {/* Left: Brand Logo & ABÜ Identity */}
+    <div className="min-h-screen flex flex-col max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-28 lg:pb-14">
+      {/* TOP HEADER (Crisp Solid Surface, Zero Blur, Role Toggle + Safety & Infirmary Quick Actions) */}
+      <header className="my-3.5 glass-card rounded-3xl px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2.5">
+        {/* Left: Brand Logo */}
         <div
-          onClick={() => setActiveTab('dashboard')}
-          className="cursor-pointer flex items-center gap-3 shrink-0"
+          onClick={() => handleNavigateTab('dashboard')}
+          className="cursor-pointer flex items-center gap-2.5 shrink-0"
         >
           <img
             src="./icon-192.png"
             alt="Camp’Us ABÜ Icon"
-            className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl shadow-md border border-white shrink-0"
+            className="w-10 h-10 rounded-2xl shadow-md border border-white shrink-0"
           />
           <div>
             <div className="flex items-center gap-1.5">
-              <h1 className="text-base sm:text-xl font-black tracking-tight text-[#142E2C] leading-none">
+              <h1 className="text-base sm:text-lg font-black tracking-tight text-[#142E2C] leading-none">
                 Camp<span className="text-[#FF8A3D]">’</span>
                 <span className="text-[#3A5A58]">Us</span>
               </h1>
@@ -488,60 +598,89 @@ export default function App() {
                 ABÜ
               </span>
             </div>
-            <div className="flex items-center gap-1.5 mt-0.5">
-              <p className="text-[11px] font-bold text-[#3A5A58] truncate max-w-[115px] sm:max-w-[200px]">
-                {currentUser.name}
-              </p>
-              {currentUser.titleBadges?.[0] && (
-                <span className="hidden md:inline-block px-2 py-0.2 rounded-full bg-[#FF8A3D] text-white text-[9px] font-black">
-                  🏅 {currentUser.titleBadges[0]}
-                </span>
-              )}
-            </div>
+            <p className="text-[11px] font-bold text-[#3A5A58] truncate max-w-[125px] sm:max-w-[180px] mt-0.5">
+              {userRole === 'admin' ? 'SKS / Yönetim Görünümü' : currentUser.name}
+            </p>
           </div>
         </div>
 
-        {/* Center (Desktop lg+): FLOATING PETROL PILL BAR */}
-        <nav
-          aria-label="Masaüstü Gezinme Kapsülü"
-          className="hidden lg:flex items-center gap-1.5 bg-[#142E2C] p-1.5 rounded-full shadow-pill border border-white/15"
-        >
-          {NAV_ITEMS.map((item) => {
-            const Icon = item.icon;
-            const active = activeTab === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setActiveTab(item.id)}
-                title={item.label}
-                className={
-                  active
-                    ? 'bg-white text-[#142E2C] rounded-full px-4 py-2 font-black text-xs flex items-center gap-2 shadow-md transition-all'
-                    : 'w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white/85 flex items-center justify-center transition-all relative'
-                }
-              >
-                <Icon className="w-4 h-4 shrink-0" />
-                {active && <span>{item.label}</span>}
-                {!active && item.id === 'safety' && unresolvedSafetyCount > 0 && (
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#FF8A3D] absolute top-1 right-1" />
-                )}
-              </button>
-            );
-          })}
-        </nav>
+        {/* Center (Desktop lg+): 5-Tab Pill Bar (shown in Student View) */}
+        {userRole === 'student' && (
+          <nav
+            aria-label="Masaüstü Gezinme Kapsülü"
+            className="hidden lg:flex items-center gap-1.5 bg-[#142E2C] p-1.5 rounded-full shadow-pill border border-white/15"
+          >
+            {NAV_ITEMS.map((item) => {
+              const Icon = item.icon;
+              const active = activeTab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => handleNavigateTab(item.id)}
+                  title={item.label}
+                  className={
+                    active
+                      ? 'bg-white text-[#142E2C] rounded-full px-4 py-2 font-black text-xs flex items-center gap-2 shadow-md transition-all'
+                      : 'w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white/90 flex items-center justify-center transition-all'
+                  }
+                >
+                  <Icon className="w-4 h-4 shrink-0" />
+                  {active && <span>{item.label}</span>}
+                </button>
+              );
+            })}
+          </nav>
+        )}
 
-        {/* Right: Quick Action Pills + Prominent 🚨 Acil Revir Button */}
-        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          {/* 🚨 ACİL REVİR / SAĞLIK YARDIMI BUTTON */}
+        {/* Right: Quick Action Pills (Role Toggle, Safety & Issue Center, Emergency Infirmary, Status) */}
+        <div className="flex items-center gap-1.5 flex-wrap shrink-0">
+          {/* 👔 ONE-CLICK ROLE SWITCHER: ÖĞRENCİ ↔ SKS / YÖNETİM */}
+          <button
+            type="button"
+            onClick={() =>
+              setUserRole((prev) => (prev === 'student' ? 'admin' : 'student'))
+            }
+            className={`px-3 py-2 rounded-full text-xs font-black inline-flex items-center gap-1.5 shadow-sm transition border ${
+              userRole === 'admin'
+                ? 'bg-[#FF8A3D] text-white border-[#FF8A3D]'
+                : 'bg-[#142E2C] hover:bg-[#1D3534] text-white border-[#142E2C]'
+            }`}
+            title="Sunum Demo Anahtarı: Öğrenci ↔ SKS/Yönetim Paneli"
+          >
+            <Briefcase className="w-3.5 h-3.5 text-[#FF8A3D]" />
+            <span>{userRole === 'admin' ? '🎓 Öğrenci Modu' : '👔 SKS / Yönetim'}</span>
+          </button>
+
+          {/* 🛡️ GÜVENLİK & ARIZA MERKEZİ */}
+          <button
+            type="button"
+            onClick={() => handleNavigateTab('safety')}
+            className={`px-3 py-2 rounded-full text-xs font-black inline-flex items-center gap-1.5 transition border relative ${
+              userRole === 'student' && activeTab === 'safety'
+                ? 'bg-[#142E2C] text-white border-[#142E2C]'
+                : 'bg-white hover:bg-slate-50 text-[#142E2C] border-[#DCEAE7]'
+            }`}
+            title="Kampüs Arıza & Bahçe Güvenlik Merkezi"
+          >
+            <ShieldAlert className="w-4 h-4 text-[#FF8A3D]" />
+            <span className="hidden sm:inline">Güvenlik & Arıza</span>
+            {unresolvedSafetyCount > 0 && (
+              <span className="px-1.5 py-0.2 rounded-full bg-rose-600 text-white text-[10px] font-black">
+                {unresolvedSafetyCount}
+              </span>
+            )}
+          </button>
+
+          {/* 🚨 ACİL REVİR */}
           <button
             type="button"
             onClick={() => setInfirmaryModalOpen(true)}
-            className="px-3 sm:px-3.5 py-2 rounded-full bg-gradient-to-r from-rose-600 to-[#FF8A3D] hover:from-rose-700 hover:to-[#E66B1F] text-white text-xs font-black inline-flex items-center gap-1.5 shadow-md transition"
+            className="px-3 py-2 rounded-full bg-gradient-to-r from-rose-600 to-[#FF8A3D] hover:from-rose-700 hover:to-[#E66B1F] text-white text-xs font-black inline-flex items-center gap-1.5 shadow-sm transition"
             title="🚨 Acil Revir / Sağlık Yardımı Çağır"
           >
-            <HeartPulse className="w-4 h-4 animate-pulse shrink-0" />
-            <span className="hidden sm:inline">🚨 Acil Revir</span>
+            <HeartPulse className="w-4 h-4 shrink-0" />
+            <span className="hidden md:inline">Acil Revir</span>
           </button>
 
           {/* Status & Title Badges Button */}
@@ -551,11 +690,10 @@ export default function App() {
               setSelectedNetworkStudent(currentUser);
               setNetworkModalOpen(true);
             }}
-            className={`px-3 py-2 rounded-full border text-xs font-black inline-flex items-center gap-1.5 transition ${currentStatusMeta.badgeClass}`}
+            className={`hidden sm:inline-flex px-2.5 py-2 rounded-full border text-xs font-black items-center gap-1 transition ${currentStatusMeta.badgeClass}`}
             title="Durumunu & Görev Rozetlerini Yönet"
           >
             <span>{currentStatusMeta.emoji}</span>
-            <span className="hidden md:inline">{currentStatusMeta.label}</span>
             <Award className="w-3.5 h-3.5 text-[#FF8A3D]" />
           </button>
 
@@ -563,24 +701,23 @@ export default function App() {
           <button
             type="button"
             onClick={handleInstallPwaClick}
-            className="w-9 h-9 sm:w-auto sm:px-3 sm:py-2 rounded-full bg-[#142E2C] hover:bg-[#1D3534] text-white text-xs font-black inline-flex items-center justify-center gap-1.5 shadow-sm transition"
+            className="w-9 h-9 rounded-full bg-[#142E2C] hover:bg-[#1D3534] text-white flex items-center justify-center shadow-sm transition"
             title="Ana Ekrana Ekle (PWA)"
           >
             <Smartphone className="w-3.5 h-3.5 text-[#FF8A3D]" />
-            <span className="hidden xl:inline">PWA Ekle</span>
           </button>
 
           {/* Reset Demo Data */}
           <button
             type="button"
             onClick={handleResetDemoData}
-            className="hidden sm:flex w-9 h-9 rounded-full bg-white hover:bg-slate-50 text-[#142E2C] items-center justify-center border border-[#142E2C]/15 transition"
-            title="Verileri Sıfırla"
+            className="hidden sm:flex w-9 h-9 rounded-full bg-white hover:bg-slate-50 text-[#142E2C] items-center justify-center border border-[#DCEAE7] transition"
+            title="Demo Verilerini Sıfırla"
           >
             <RotateCcw className="w-3.5 h-3.5" />
           </button>
 
-          {/* Logout / Switch Student */}
+          {/* Logout */}
           <button
             type="button"
             onClick={() => setCurrentUser(null)}
@@ -592,130 +729,152 @@ export default function App() {
         </div>
       </header>
 
-      {/* MAIN RESPONSIVE CONTENT AREA */}
+      {/* MAIN CONTENT AREA */}
       <main className="flex-1 pt-1">
-        {activeTab === 'dashboard' && (
-          <DashboardTab
-            currentUser={currentUser}
-            onUpdateMyStatus={handleUpdateMyStatus}
-            campusModeId={campusModeId}
-            onChangeCampusMode={handleChangeCampusMode}
-            isLunchBreakActive={isLunchBreakActive}
-            onToggleLunchBreakSimulation={handleToggleLunchBreakSimulation}
-            escalatorState={escalatorState}
-            onUpdateEscalator={handleUpdateEscalator}
-            gardenDeals={gardenDeals}
-            onAddGardenDeal={handleAddGardenDeal}
-            onLikeGardenDeal={handleLikeGardenDeal}
+        {userRole === 'admin' ? (
+          <SksAdminPanel
             safetyReports={safetyReports}
-            cultureData={cultureData}
-            onAddCultureReview={handleAddCultureReview}
-            libraryData={libraryData}
-            onToggleStudyRoom={handleToggleStudyRoom}
-            students={students}
-            onOpenNetworkModal={(stu) => {
-              setSelectedNetworkStudent(stu);
-              setNetworkModalOpen(true);
-            }}
-            onOpenCafeteriaModal={() => setCafeteriaModalOpen(true)}
-            onOpenInfirmaryModal={() => setInfirmaryModalOpen(true)}
-            onNavigateTab={setActiveTab}
-          />
-        )}
-
-        {activeTab === 'calendar' && (
-          <CalendarAnnouncementsTab
-            announcements={announcements}
-            onAddAnnouncement={handleAddAnnouncement}
-            currentUser={currentUser}
-            isLunchBreakActive={isLunchBreakActive}
-            onToggleLunchBreakSimulation={handleToggleLunchBreakSimulation}
-          />
-        )}
-
-        {activeTab === 'clubs' && (
-          <ClubsTab
-            clubs={clubs}
             proposals={proposals}
-            currentUser={currentUser}
-            onUpvoteProposal={handleUpvoteProposal}
-            onAddProposal={handleAddProposal}
-            onAddClubEvent={handleAddClubEvent}
-            onAddAnnouncement={handleAddAnnouncement}
-            onAddGardenDeal={handleAddGardenDeal}
-          />
-        )}
-
-        {activeTab === 'library' && (
-          <LibraryTab
+            students={students}
             libraryData={libraryData}
-            onToggleStudyRoom={handleToggleStudyRoom}
-            onChangeLibraryOccupancy={handleChangeLibraryOccupancy}
-          />
-        )}
-
-        {activeTab === 'cafeteria' && (
-          <CafeteriaTab
-            onOpenCafeteriaModal={() => setCafeteriaModalOpen(true)}
-          />
-        )}
-
-        {activeTab === 'feed' && (
-          <SocialFeedTab
-            posts={feedPosts}
-            currentUser={currentUser}
-            onAddPost={handleAddPost}
-            onToggleLike={handleToggleLike}
-            onAddComment={handleAddComment}
-            onOpenNetworkModal={(stu) => {
-              setSelectedNetworkStudent(stu);
-              setNetworkModalOpen(true);
-            }}
-          />
-        )}
-
-        {activeTab === 'safety' && (
-          <SafetyReportTab
-            safetyReports={safetyReports}
-            currentUser={currentUser}
-            onAddSafetyReport={handleAddSafetyReport}
-            onConfirmSafetyReport={handleConfirmSafetyReport}
+            gardenDeals={gardenDeals}
+            campusModeId={campusModeId}
+            escalatorState={escalatorState}
+            onApproveSafetyReport={handleApproveSafetyReport}
             onResolveSafetyReport={handleResolveSafetyReport}
+            onApproveProposal={handleApproveProposal}
+            onChangeCampusMode={handleChangeCampusMode}
+            onUpdateEscalator={handleUpdateEscalator}
+            onSwitchToStudentRole={() => setUserRole('student')}
           />
+        ) : (
+          <>
+            {activeTab === 'dashboard' && (
+              <DashboardTab
+                currentUser={currentUser}
+                onUpdateMyStatus={handleUpdateMyStatus}
+                campusModeId={campusModeId}
+                onChangeCampusMode={handleChangeCampusMode}
+                isLunchBreakActive={isLunchBreakActive}
+                onToggleLunchBreakSimulation={handleToggleLunchBreakSimulation}
+                courses={courses}
+                escalatorState={escalatorState}
+                onUpdateEscalator={handleUpdateEscalator}
+                gardenDeals={gardenDeals}
+                onAddGardenDeal={handleAddGardenDeal}
+                onLikeGardenDeal={handleLikeGardenDeal}
+                safetyReports={safetyReports}
+                cultureData={cultureData}
+                libraryData={libraryData}
+                onToggleStudyRoom={handleToggleStudyRoom}
+                students={students}
+                onOpenNetworkModal={(stu) => {
+                  setSelectedNetworkStudent(stu);
+                  setNetworkModalOpen(true);
+                }}
+                onOpenCafeteriaModal={() => setCafeteriaModalOpen(true)}
+                onOpenInfirmaryModal={() => setInfirmaryModalOpen(true)}
+                onNavigateTab={handleNavigateTab}
+              />
+            )}
+
+            {activeTab === 'library' && (
+              <LibraryTab
+                libraryData={libraryData}
+                onToggleStudyRoom={handleToggleStudyRoom}
+                onChangeLibraryOccupancy={handleChangeLibraryOccupancy}
+              />
+            )}
+
+            {activeTab === 'cafeteria' && (
+              <CafeteriaTab
+                onOpenCafeteriaModal={() => setCafeteriaModalOpen(true)}
+              />
+            )}
+
+            {activeTab === 'clubs_social' && (
+              <ClubsSocialHubTab
+                initialSubTab={clubsSocialSubTab}
+                clubs={clubs}
+                proposals={proposals}
+                currentUser={currentUser}
+                onUpvoteProposal={handleUpvoteProposal}
+                onAddProposal={handleAddProposal}
+                onAddClubEvent={handleAddClubEvent}
+                onAddAnnouncement={handleAddAnnouncement}
+                onAddGardenDeal={handleAddGardenDeal}
+                feedPosts={feedPosts}
+                onAddPost={handleAddPost}
+                onToggleLike={handleToggleLike}
+                onAddComment={handleAddComment}
+                cultureData={cultureData}
+                onAddCultureReview={handleAddCultureReview}
+                students={students}
+                onOpenNetworkModal={(stu) => {
+                  setSelectedNetworkStudent(stu);
+                  setNetworkModalOpen(true);
+                }}
+              />
+            )}
+
+            {activeTab === 'calendar' && (
+              <CalendarAnnouncementsTab
+                initialSubView={calendarSubView}
+                announcements={announcements}
+                onAddAnnouncement={handleAddAnnouncement}
+                currentUser={currentUser}
+                isLunchBreakActive={isLunchBreakActive}
+                onToggleLunchBreakSimulation={handleToggleLunchBreakSimulation}
+                courses={courses}
+                onAdjustAbsence={handleAdjustAbsence}
+                onAddCourse={handleAddCourse}
+              />
+            )}
+
+            {activeTab === 'safety' && (
+              <SafetyReportTab
+                safetyReports={safetyReports}
+                currentUser={currentUser}
+                escalatorState={escalatorState}
+                onAddSafetyReport={handleAddSafetyReport}
+                onConfirmSafetyReport={handleConfirmSafetyReport}
+                onSwitchToAdminRole={() => setUserRole('admin')}
+              />
+            )}
+          </>
         )}
       </main>
 
-      {/* MOBILE BOTTOM NAVIGATION BAR (Separate Kütüphane & Yemekhane Buttons, Solid Crisp Surface) */}
-      <div className="fixed bottom-4 left-0 right-0 z-40 flex justify-center px-2.5 lg:hidden pointer-events-none pb-safe">
-        <nav
-          aria-label="Mobil Alt Gezinme Menüsü"
-          className="pointer-events-auto bg-[#142E2C] border border-white/20 rounded-full p-1.5 shadow-pill flex items-center gap-1 max-w-full overflow-x-auto"
-        >
-          {NAV_ITEMS.map((item) => {
-            const Icon = item.icon;
-            const active = activeTab === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setActiveTab(item.id)}
-                title={item.label}
-                className={
-                  active
-                    ? 'bg-white text-[#142E2C] rounded-full px-3.5 py-2.5 font-black text-xs flex items-center gap-1.5 shadow-md transition-all shrink-0'
-                    : 'w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white/90 flex items-center justify-center transition-all relative shrink-0'
-                }
-              >
-                <Icon className="w-4 h-4 shrink-0" />
-                {active && <span>{item.shortLabel}</span>}
-                {!active && item.id === 'safety' && unresolvedSafetyCount > 0 && (
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#FF8A3D] absolute top-1 right-1" />
-                )}
-              </button>
-            );
-          })}
-        </nav>
-      </div>
+      {/* MOBILE BOTTOM NAVIGATION BAR (5 Clean Independent Tabs: Ana Sayfa, Kütüphane, Yemekhane, Sosyal, Akademik) */}
+      {userRole === 'student' && (
+        <div className="fixed bottom-4 left-0 right-0 z-40 flex justify-center px-3 lg:hidden pointer-events-none pb-safe">
+          <nav
+            aria-label="Mobil Alt Gezinme Menüsü"
+            className="pointer-events-auto bg-[#142E2C] border border-white/20 rounded-full p-1.5 shadow-pill flex items-center gap-1.5"
+          >
+            {NAV_ITEMS.map((item) => {
+              const Icon = item.icon;
+              const active = activeTab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => handleNavigateTab(item.id)}
+                  title={item.label}
+                  className={
+                    active
+                      ? 'bg-white text-[#142E2C] rounded-full px-4 py-2.5 font-black text-xs flex items-center gap-1.5 shadow-md transition-all shrink-0'
+                      : 'w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white/90 flex items-center justify-center transition-all shrink-0'
+                  }
+                >
+                  <Icon className="w-4 h-4 shrink-0" />
+                  {active && <span>{item.shortLabel}</span>}
+                </button>
+              );
+            })}
+          </nav>
+        </div>
+      )}
 
       {/* MODALS */}
       <EmergencyInfirmaryModal
