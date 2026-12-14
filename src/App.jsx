@@ -600,7 +600,7 @@ export default function App() {
   const unresolvedSafetyCount = safetyReports.filter((r) => !r.isResolved).length;
 
   return (
-    <div className="min-h-screen flex flex-col max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-28 lg:pb-14">
+    <div className="min-h-screen pt-safe flex flex-col max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-28 lg:pb-14">
       {/* TOP HEADER (Crisp Solid Surface, Zero Blur, Role Toggle + Safety & Infirmary Quick Actions) */}
       <header className="my-3.5 glass-card rounded-3xl px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2.5">
         {/* Left: Brand Logo */}
