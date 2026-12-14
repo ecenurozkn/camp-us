@@ -49,10 +49,10 @@ export default function SksAdminPanel({
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="px-3 py-1 rounded-full bg-[#FF8A3D] text-white text-xs font-black uppercase tracking-wide">
+              <span className="px-3 py-1 rounded-full bg-[#7D71C4] text-white text-xs font-black uppercase tracking-wide">
                 👔 YÖNETİM / SKS CANLI OPERASYON PANELİ
               </span>
-              <span className="px-3 py-1 rounded-full bg-white/15 text-[#A9C6C1] text-xs font-bold">
+              <span className="px-3 py-1 rounded-full bg-white/15 text-[#DCE8FF] text-xs font-bold">
                 Öğrenci Görünümü ile Anlık Senkronize
               </span>
             </div>
@@ -68,7 +68,7 @@ export default function SksAdminPanel({
             <button
               type="button"
               onClick={onSwitchToStudentRole}
-              className="px-4 py-3 rounded-full bg-white hover:bg-[#FF8A3D] text-[#142E2C] hover:text-white text-xs sm:text-sm font-black inline-flex items-center gap-2 shadow-lg transition"
+              className="px-4 py-3 rounded-full bg-white hover:bg-[#7D71C4] text-[#36517D] hover:text-white text-xs sm:text-sm font-black inline-flex items-center gap-2 shadow-lg transition"
             >
               <ArrowLeftRight className="w-4 h-4" />
               <span>Öğrenci Görünümüne Dön</span>
@@ -88,62 +88,62 @@ export default function SksAdminPanel({
         {/* 4 EXECUTIVE KPI CARDS */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
           <div className="p-4 rounded-2xl bg-white/10 border border-white/15 space-y-1">
-            <div className="flex items-center justify-between text-[#A9C6C1]">
+            <div className="flex items-center justify-between text-[#DCE8FF]">
               <span className="text-[11px] font-extrabold uppercase">
                 Aktif Öğrenci Ağı
               </span>
-              <Users className="w-4 h-4 text-[#FF8A3D]" />
+              <Users className="w-4 h-4 text-[#7D71C4]" />
             </div>
             <p className="text-2xl font-black text-white">
               {students.length * 184}{' '}
               <span className="text-xs font-bold text-emerald-300">+18%</span>
             </p>
-            <p className="text-[11px] text-[#A9C6C1]">
+            <p className="text-[11px] text-[#DCE8FF]">
               Doğrulanmış @ankarabilim.edu.tr
             </p>
           </div>
 
           <div className="p-4 rounded-2xl bg-white/10 border border-white/15 space-y-1">
-            <div className="flex items-center justify-between text-[#A9C6C1]">
+            <div className="flex items-center justify-between text-[#DCE8FF]">
               <span className="text-[11px] font-extrabold uppercase">
                 Arıza & Güvenlik SLA
               </span>
-              <Clock className="w-4 h-4 text-[#FF8A3D]" />
+              <Clock className="w-4 h-4 text-[#7D71C4]" />
             </div>
             <p className="text-2xl font-black text-white">
               {resolvedCount} / {safetyReports.length}{' '}
               <span className="text-xs font-bold text-amber-300">Çözüldü</span>
             </p>
-            <p className="text-[11px] text-[#A9C6C1]">
+            <p className="text-[11px] text-[#DCE8FF]">
               Ort. müdahale süresi: 24 dk
             </p>
           </div>
 
           <div className="p-4 rounded-2xl bg-white/10 border border-white/15 space-y-1">
-            <div className="flex items-center justify-between text-[#A9C6C1]">
+            <div className="flex items-center justify-between text-[#DCE8FF]">
               <span className="text-[11px] font-extrabold uppercase">
                 Kütüphane & Yemekhane
               </span>
-              <Library className="w-4 h-4 text-[#FF8A3D]" />
+              <Library className="w-4 h-4 text-[#7D71C4]" />
             </div>
             <p className="text-2xl font-black text-white">%{occupancyPercent}</p>
-            <p className="text-[11px] text-[#A9C6C1]">
+            <p className="text-[11px] text-[#DCE8FF]">
               Anlık doluluk • 480 günlük yemekhane kullanımı
             </p>
           </div>
 
           <div className="p-4 rounded-2xl bg-white/10 border border-white/15 space-y-1">
-            <div className="flex items-center justify-between text-[#A9C6C1]">
+            <div className="flex items-center justify-between text-[#DCE8FF]">
               <span className="text-[11px] font-extrabold uppercase">
                 Bahçe Sponsor Etkileşimi
               </span>
-              <Coffee className="w-4 h-4 text-[#FF8A3D]" />
+              <Coffee className="w-4 h-4 text-[#7D71C4]" />
             </div>
             <p className="text-2xl font-black text-white">
               {totalDealLikes * 5}{' '}
               <span className="text-xs font-bold text-emerald-300">Tıklama</span>
             </p>
-            <p className="text-[11px] text-[#A9C6C1]">
+            <p className="text-[11px] text-[#DCE8FF]">
               Coffee Hub & MigrosJet Gelir Modeli
             </p>
           </div>
@@ -154,14 +154,14 @@ export default function SksAdminPanel({
       <section className="glass-card rounded-[32px] p-5 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-[#142E2C] text-[#FF8A3D] flex items-center justify-center shrink-0">
+            <div className="w-11 h-11 rounded-2xl bg-[#36517D] text-[#E6E2FF] flex items-center justify-center shrink-0">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-base sm:text-lg font-black text-[#142E2C]">
+              <h3 className="text-base sm:text-lg font-black text-[#36517D]">
                 1. Arıza & Bahçe Güvenlik İhbarları (Yetkili Kimlik Görünümü)
               </h3>
-              <p className="text-xs text-[#3A5A58] font-medium">
+              <p className="text-xs text-[#5B6E8C] font-medium">
                 Öğrencilere anonim görünen bildirimlerin gerçek gönderici kimliğini sadece SKS/Güvenlik görür ve onaylar
               </p>
             </div>
@@ -182,7 +182,7 @@ export default function SksAdminPanel({
                   ? 'bg-emerald-500/10 border-emerald-500/30'
                   : !rep.isApprovedForStudents
                   ? 'bg-amber-500/15 border-amber-500/45'
-                  : 'bg-white border-[#142E2C]/15'
+                  : 'bg-white border-[#36517D]/15'
               }`}
             >
               <div className="space-y-2">
@@ -191,7 +191,7 @@ export default function SksAdminPanel({
                     <span
                       className={`px-2.5 py-0.5 rounded-full text-[10px] font-black ${
                         rep.ticketType === 'technical'
-                          ? 'bg-[#142E2C] text-[#FF8A3D]'
+                          ? 'bg-[#36517D] text-[#E6E2FF]'
                           : 'bg-rose-600 text-white'
                       }`}
                     >
@@ -199,11 +199,11 @@ export default function SksAdminPanel({
                         ? '🛠️ TEKNİK ARIZA'
                         : '🛡️ GÜVENLİK'}
                     </span>
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#142E2C]/10 text-[#142E2C] text-[10px] font-black">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#36517D]/10 text-[#36517D] text-[10px] font-black">
                       📍 {rep.location}
                     </span>
                   </div>
-                  <span className="text-[11px] font-extrabold text-[#3A5A58]">
+                  <span className="text-[11px] font-extrabold text-[#5B6E8C]">
                     Durum:{' '}
                     {rep.workflowStatus === 'resolved'
                       ? '✅ Çözüldü'
@@ -213,31 +213,31 @@ export default function SksAdminPanel({
                   </span>
                 </div>
 
-                <h4 className="text-sm font-black text-[#142E2C]">
+                <h4 className="text-sm font-black text-[#36517D]">
                   {rep.category}
                 </h4>
-                <p className="text-xs text-[#1D3534] leading-relaxed">
+                <p className="text-xs text-[#2C4369] leading-relaxed">
                   {rep.description}
                 </p>
 
                 {/* SKS-ONLY REPORTER IDENTITY BOX */}
-                <div className="p-2.5 rounded-2xl bg-[#F6FAF9] border border-[#DCEAE7] text-[11px] flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-black text-[#142E2C] inline-flex items-center gap-1">
-                    <Eye className="w-3.5 h-3.5 text-[#FF8A3D]" />
+                <div className="p-2.5 rounded-2xl bg-[#F6F8FF] border border-[#DCE5F5] text-[11px] flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-black text-[#36517D] inline-flex items-center gap-1">
+                    <Eye className="w-3.5 h-3.5 text-[#7D71C4]" />
                     <span>Yetkili Görünümü — Gönderen: {rep.reportedBy}</span>
                   </span>
-                  <span className="text-[#3A5A58] font-semibold">
+                  <span className="text-[#5B6E8C] font-semibold">
                     {rep.reporterRole} • {rep.time}
                   </span>
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#142E2C]/10">
+              <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#36517D]/10">
                 {!rep.isApprovedForStudents && !rep.isResolved && (
                   <button
                     type="button"
                     onClick={() => onApproveSafetyReport(rep.id)}
-                    className="flex-1 py-2.5 px-3 rounded-2xl bg-[#FF8A3D] hover:bg-[#E66B1F] text-white text-xs font-black inline-flex items-center justify-center gap-1.5 shadow-sm transition"
+                    className="flex-1 py-2.5 px-3 rounded-2xl bg-[#7D71C4] hover:bg-[#675AB2] text-white text-xs font-black inline-flex items-center justify-center gap-1.5 shadow-sm transition"
                   >
                     <ShieldCheck className="w-4 h-4" />
                     <span>Onayla & Öğrencilere Yayınla</span>
@@ -250,7 +250,7 @@ export default function SksAdminPanel({
                   className={`flex-1 py-2.5 px-3 rounded-2xl text-xs font-black inline-flex items-center justify-center gap-1.5 transition ${
                     rep.isResolved
                       ? 'bg-emerald-700 text-white'
-                      : 'bg-[#142E2C] hover:bg-emerald-700 text-white shadow-sm'
+                      : 'bg-[#36517D] hover:bg-emerald-700 text-white shadow-sm'
                   }`}
                 >
                   <CheckCircle2 className="w-4 h-4" />
@@ -271,14 +271,14 @@ export default function SksAdminPanel({
         {/* Club Proposals Approval (7 cols) */}
         <section className="lg:col-span-7 glass-card rounded-[32px] p-5 sm:p-6 space-y-4">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-[#FF8A3D] text-white flex items-center justify-center shrink-0">
+            <div className="w-11 h-11 rounded-2xl bg-[#7D71C4] text-white flex items-center justify-center shrink-0">
               <Award className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-base sm:text-lg font-black text-[#142E2C]">
+              <h3 className="text-base sm:text-lg font-black text-[#36517D]">
                 2. Öğrenci Topluluğu Etkinlik Önerileri Onay Masası
               </h3>
-              <p className="text-xs text-[#3A5A58] font-medium">
+              <p className="text-xs text-[#5B6E8C] font-medium">
                 En çok oy alan öğrenci fikirlerini tek tıkla onaylayıp kulüp takvimine ekleyin
               </p>
             </div>
@@ -294,19 +294,19 @@ export default function SksAdminPanel({
                 >
                   <div className="space-y-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="px-2.5 py-0.5 rounded-full bg-[#142E2C] text-white text-[10px] font-black">
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#36517D] text-white text-[10px] font-black">
                         👍 {prop.votes} Öğrenci Oyu
                       </span>
-                      <span className="text-[11px] font-bold text-[#FF8A3D]">
+                      <span className="text-[11px] font-bold text-[#7D71C4]">
                         {prop.clubName}
                       </span>
                     </div>
-                    <h4 className="text-sm font-black text-[#142E2C]">
+                    <h4 className="text-sm font-black text-[#36517D]">
                       {prop.title}
                     </h4>
-                    <p className="text-xs text-[#3A5A58]">
+                    <p className="text-xs text-[#5B6E8C]">
                       Öneren: {prop.proposedBy} • Durum:{' '}
-                      <strong className="text-[#142E2C]">{prop.status}</strong>
+                      <strong className="text-[#36517D]">{prop.status}</strong>
                     </p>
                   </div>
 
@@ -317,7 +317,7 @@ export default function SksAdminPanel({
                     className={`px-4 py-2.5 rounded-2xl text-xs font-black shrink-0 inline-flex items-center gap-1.5 transition ${
                       isApproved
                         ? 'bg-emerald-600/20 text-emerald-900 border border-emerald-600/30 cursor-default'
-                        : 'bg-[#142E2C] hover:bg-[#FF8A3D] text-white shadow-sm'
+                        : 'bg-[#36517D] hover:bg-[#7D71C4] text-white shadow-sm'
                     }`}
                   >
                     <CheckCircle2 className="w-4 h-4" />
@@ -335,21 +335,21 @@ export default function SksAdminPanel({
         <section className="lg:col-span-5 glass-card rounded-[32px] p-5 sm:p-6 space-y-5 flex flex-col justify-between">
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-2xl bg-[#142E2C] text-[#A9C6C1] flex items-center justify-center shrink-0">
-                <Building2 className="w-5 h-5 text-[#FF8A3D]" />
+              <div className="w-11 h-11 rounded-2xl bg-[#36517D] text-[#DCE8FF] flex items-center justify-center shrink-0">
+                <Building2 className="w-5 h-5 text-[#7D71C4]" />
               </div>
               <div>
-                <h3 className="text-base font-black text-[#142E2C]">
+                <h3 className="text-base font-black text-[#36517D]">
                   3. Kampüs Durumu & Teknik Kontrol
                 </h3>
-                <p className="text-xs text-[#3A5A58] font-medium">
+                <p className="text-xs text-[#5B6E8C] font-medium">
                   Okul açık/tatil modunu ve A-Blok yürüyen merdiven durumunu yönetin
                 </p>
               </div>
             </div>
 
             <div className="space-y-2">
-              <p className="text-xs font-black uppercase tracking-wider text-[#3A5A58]">
+              <p className="text-xs font-black uppercase tracking-wider text-[#5B6E8C]">
                 Anlık Kampüs Durumu (Tüm Öğrencilere Yansır):
               </p>
               <div className="grid grid-cols-2 gap-2">
@@ -360,8 +360,8 @@ export default function SksAdminPanel({
                     onClick={() => onChangeCampusMode(m.id)}
                     className={`p-3 rounded-2xl text-xs font-black text-left border transition ${
                       campusModeId === m.id
-                        ? 'bg-[#142E2C] text-white border-[#142E2C] shadow-md'
-                        : 'bg-white text-[#142E2C] border-[#DCEAE7] hover:border-[#FF8A3D]'
+                        ? 'bg-[#36517D] text-white border-[#36517D] shadow-md'
+                        : 'bg-white text-[#36517D] border-[#DCE5F5] hover:border-[#7D71C4]'
                     }`}
                   >
                     {m.badge}
@@ -372,13 +372,13 @@ export default function SksAdminPanel({
 
             <div className="p-4 rounded-3xl glass-tile space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-black text-[#142E2C] flex items-center gap-1.5">
-                  <Wrench className="w-4 h-4 text-[#FF8A3D]" />
+                <span className="text-xs font-black text-[#36517D] flex items-center gap-1.5">
+                  <Wrench className="w-4 h-4 text-[#7D71C4]" />
                   <span>A-Blok Yürüyen Merdiven Durumu</span>
                 </span>
                 <span
                   className={`px-2.5 py-0.5 rounded-full text-[10px] font-black text-white ${
-                    escalatorState.isWorking ? 'bg-emerald-600' : 'bg-[#FF8A3D]'
+                    escalatorState.isWorking ? 'bg-emerald-600' : 'bg-[#7D71C4]'
                   }`}
                 >
                   {escalatorState.isWorking ? 'Aktif ✅' : 'Bakımda 🛠️'}
@@ -390,8 +390,8 @@ export default function SksAdminPanel({
                   onClick={() => onUpdateEscalator(false)}
                   className={`py-2 px-3 rounded-xl text-xs font-black transition ${
                     !escalatorState.isWorking
-                      ? 'bg-[#FF8A3D] text-white'
-                      : 'bg-[#F6FAF9] text-[#142E2C] border border-[#DCEAE7]'
+                      ? 'bg-[#7D71C4] text-white'
+                      : 'bg-[#F6F8FF] text-[#36517D] border border-[#DCE5F5]'
                   }`}
                 >
                   🛠️ Bakıma Al
@@ -402,7 +402,7 @@ export default function SksAdminPanel({
                   className={`py-2 px-3 rounded-xl text-xs font-black transition ${
                     escalatorState.isWorking
                       ? 'bg-emerald-600 text-white'
-                      : 'bg-[#F6FAF9] text-[#142E2C] border border-[#DCEAE7]'
+                      : 'bg-[#F6F8FF] text-[#36517D] border border-[#DCE5F5]'
                   }`}
                 >
                   ✅ Bakım Tamamlandı
@@ -411,8 +411,8 @@ export default function SksAdminPanel({
             </div>
           </div>
 
-          <div className="p-3.5 rounded-2xl bg-[#142E2C] text-[#A9C6C1] text-xs flex items-center gap-2">
-            <TrendingUp className="w-4 h-4 text-[#FF8A3D] shrink-0" />
+          <div className="p-3.5 rounded-2xl bg-[#36517D] text-[#DCE8FF] text-xs flex items-center gap-2">
+            <TrendingUp className="w-4 h-4 text-[#7D71C4] shrink-0" />
             <span>
               <strong className="text-white">Sunum Notu:</strong> Yapılan değişiklikler yerel belleğe kaydedilir ve Öğrenci görünümünde anında doğrulanabilir.
             </span>

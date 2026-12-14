@@ -86,7 +86,7 @@ export default function DashboardTab({
       ? {
           label: 'Orta',
           badgeClass: 'bg-amber-500/25 text-amber-950 border-amber-600/35',
-          barClass: 'from-[#FF8A3D] to-amber-500',
+          barClass: 'from-[#7D71C4] to-amber-500',
         }
       : {
           label: 'Yoğun',
@@ -126,8 +126,8 @@ export default function DashboardTab({
           : '🛒 MigrosJet Kampüs',
       vendorColor:
         dealVendor === 'Coffee Hub'
-          ? 'from-[#142E2C] to-[#2B524F]'
-          : 'from-[#FF8A3D] to-[#D95B16]',
+          ? 'from-[#436294] to-[#5E7EB3]'
+          : 'from-[#7E72C4] to-[#6356AC]',
       accentTag: dealTag.trim() || 'ÖZEL FIRSAT',
       title: dealTitle.trim(),
       description:
@@ -155,12 +155,12 @@ export default function DashboardTab({
         >
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-start gap-3.5">
-              <div className="w-11 h-11 rounded-2xl bg-white/15 flex items-center justify-center shrink-0 border border-white/20">
-                <Building2 className="w-5 h-5 text-[#FF8A3D]" />
+              <div className="w-11 h-11 rounded-2xl bg-white/20 flex items-center justify-center shrink-0 border border-white/30">
+                <Building2 className="w-5 h-5 text-white" />
               </div>
               <div className="space-y-1.5">
                 <div className="flex items-center gap-1.5 flex-wrap">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white text-[#142E2C] text-xs font-black">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white text-[#36517D] text-xs font-black">
                     <span
                       className={`w-2 h-2 rounded-full ${
                         currentCampusMode.isOpen ? 'bg-emerald-500' : 'bg-rose-600'
@@ -168,13 +168,13 @@ export default function DashboardTab({
                     />
                     ABÜ: {currentCampusMode.badge}
                   </span>
-                  <span className="text-[11px] font-extrabold text-[#A9C6C1] bg-white/10 px-2.5 py-0.5 rounded-full">
+                  <span className="text-[11px] font-extrabold text-[#DCE8FF] bg-white/10 px-2.5 py-0.5 rounded-full">
                     🕘 {ABU_SCHEDULE_RULES.classStart} – {ABU_SCHEDULE_RULES.classEnd}
                   </span>
                   <span
                     className={`text-[11px] font-black px-2.5 py-0.5 rounded-full ${
                       isLunchBreakActive
-                        ? 'bg-[#FF8A3D] text-white'
+                        ? 'bg-[#7D71C4] text-white'
                         : 'bg-white/10 text-amber-200'
                     }`}
                   >
@@ -193,16 +193,16 @@ export default function DashboardTab({
             <button
               type="button"
               onClick={() => setShowModeSwitcher((prev) => !prev)}
-              className="shrink-0 p-2 rounded-2xl bg-white/15 hover:bg-white/25 text-white border border-white/15 transition"
+              className="shrink-0 p-2 rounded-2xl bg-white/20 hover:bg-white/30 text-white border border-white/25 transition"
               title="Kampüs Durumunu Test Et"
             >
-              <SlidersHorizontal className="w-4 h-4 text-[#FF8A3D]" />
+              <SlidersHorizontal className="w-4 h-4 text-white" />
             </button>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-white/15 text-xs">
-            <span className="text-[#A9C6C1] flex items-center gap-1.5 font-semibold">
-              <Clock className="w-3.5 h-3.5 text-[#FF8A3D]" />
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-white/20 text-xs">
+            <span className="text-[#DCE8FF] flex items-center gap-1.5 font-semibold">
+              <Clock className="w-3.5 h-3.5 text-white" />
               {isLunchBreakActive
                 ? 'Öğle Arası (11:40-12:20) • Öğrenci İşleri Kapalı'
                 : 'Normal Ders Akışı (09:00-18:10)'}
@@ -212,7 +212,7 @@ export default function DashboardTab({
               onClick={onToggleLunchBreakSimulation}
               className={`px-3 py-1.5 rounded-full text-[11px] font-black transition ${
                 isLunchBreakActive
-                  ? 'bg-[#FF8A3D] text-white'
+                  ? 'bg-[#7D71C4] text-white'
                   : 'bg-white/15 hover:bg-white/25 text-white'
               }`}
             >
@@ -223,7 +223,7 @@ export default function DashboardTab({
           </div>
 
           {showModeSwitcher && (
-            <div className="p-3 rounded-2xl bg-[#0F2422] space-y-2 border border-white/15">
+            <div className="p-3 rounded-2xl bg-[#2B4166] space-y-2 border border-white/15">
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
                 {CAMPUS_STATUS_MODES.map((m) => (
                   <button
@@ -232,7 +232,7 @@ export default function DashboardTab({
                     onClick={() => onChangeCampusMode(m.id)}
                     className={`py-1.5 px-2 rounded-xl text-[11px] font-extrabold transition ${
                       campusModeId === m.id
-                        ? 'bg-[#FF8A3D] text-white'
+                        ? 'bg-[#7D71C4] text-white'
                         : 'bg-white/10 text-white hover:bg-white/20'
                     }`}
                   >
@@ -248,26 +248,26 @@ export default function DashboardTab({
         <section className="lg:col-span-5 glass-card rounded-[32px] p-5 sm:p-6 flex flex-col justify-between gap-4">
           <div className="space-y-3">
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#142E2C] text-[#FF8A3D] text-xs font-black">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#36517D] text-[#E6E2FF] text-xs font-black">
                 <BookOpenCheck className="w-3.5 h-3.5" />
                 <span>Sıradaki Dersim</span>
               </span>
-              <span className="text-xs font-extrabold text-[#3A5A58]">
+              <span className="text-xs font-extrabold text-[#5B6E8C]">
                 {nextCourse?.day} • {nextCourse?.startTime} – {nextCourse?.endTime}
               </span>
             </div>
 
             {nextCourse && (
               <div className="space-y-1">
-                <h3 className="text-base sm:text-lg font-black text-[#142E2C] leading-snug">
+                <h3 className="text-base sm:text-lg font-black text-[#36517D] leading-snug">
                   {nextCourse.code} — {nextCourse.name}
                 </h3>
-                <p className="text-xs text-[#3A5A58] font-semibold">
+                <p className="text-xs text-[#5B6E8C] font-semibold">
                   {nextCourse.instructor}
                 </p>
                 <div className="flex flex-wrap items-center gap-2 pt-1.5">
-                  <span className="px-2.5 py-1 rounded-xl bg-white border border-[#DCEAE7] text-xs font-extrabold text-[#142E2C] inline-flex items-center gap-1">
-                    <MapPin className="w-3.5 h-3.5 text-[#FF8A3D]" />
+                  <span className="px-2.5 py-1 rounded-xl bg-white border border-[#DCE5F5] text-xs font-extrabold text-[#36517D] inline-flex items-center gap-1">
+                    <MapPin className="w-3.5 h-3.5 text-[#7D71C4]" />
                     {nextCourse.room}
                   </span>
                   <span
@@ -287,7 +287,7 @@ export default function DashboardTab({
           <button
             type="button"
             onClick={() => onNavigateTab('calendar', 'schedule')}
-            className="w-full py-2.5 px-4 rounded-2xl bg-[#142E2C] hover:bg-[#FF8A3D] text-white text-xs font-black flex items-center justify-center gap-1.5 transition"
+            className="w-full py-2.5 px-4 rounded-2xl bg-[#36517D] hover:bg-[#7D71C4] text-white text-xs font-black flex items-center justify-center gap-1.5 transition"
           >
             <span>Haftalık Ders Programı & Devamsızlık Sayacı</span>
             <ChevronRight className="w-4 h-4" />
@@ -299,15 +299,15 @@ export default function DashboardTab({
       <section className="glass-card rounded-[28px] p-4 sm:p-5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 flex-wrap">
-            <h3 className="text-xs font-black uppercase tracking-wider text-[#3A5A58]">
+            <h3 className="text-xs font-black uppercase tracking-wider text-[#5B6E8C]">
               Anlık Durumun
             </h3>
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#142E2C]/10 text-[#142E2C] text-[10px] font-black">
-              <Lock className="w-3 h-3 text-[#FF8A3D]" />
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#36517D]/10 text-[#36517D] text-[10px] font-black">
+              <Lock className="w-3 h-3 text-[#7D71C4]" />
               KVKK: İstediğinde Gizli Mod’a geçebilirsin
             </span>
           </div>
-          <span className="text-xs font-black text-[#142E2C]">
+          <span className="text-xs font-black text-[#36517D]">
             {STATUS_OPTIONS.find((s) => s.id === currentUser.status)?.emoji}{' '}
             {currentUser.status}
           </span>
@@ -323,8 +323,8 @@ export default function DashboardTab({
                 onClick={() => onUpdateMyStatus(st.id)}
                 className={`snap-start shrink-0 min-w-[92px] sm:min-w-0 py-2.5 px-2.5 rounded-2xl border text-xs font-extrabold flex items-center justify-center gap-1.5 transition ${
                   active
-                    ? 'bg-[#142E2C] text-white border-[#142E2C] shadow-sm'
-                    : 'bg-white text-[#142E2C] border-[#DCEAE7] hover:border-[#FF8A3D]'
+                    ? 'bg-[#36517D] text-white border-[#36517D] shadow-sm'
+                    : 'bg-white text-[#36517D] border-[#DCE5F5] hover:border-[#7D71C4]'
                 }`}
               >
                 <span>{st.emoji}</span>
@@ -341,8 +341,8 @@ export default function DashboardTab({
         <section className="glass-card rounded-[30px] p-5 flex flex-col justify-between gap-3">
           <div className="space-y-2.5">
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-black text-[#142E2C]">
-                <Briefcase className="w-4 h-4 text-[#FF8A3D]" />
+              <span className="inline-flex items-center gap-1.5 text-xs font-black text-[#36517D]">
+                <Briefcase className="w-4 h-4 text-[#7D71C4]" />
                 Öğrenci İşleri & Ofisler
               </span>
               <span
@@ -353,7 +353,7 @@ export default function DashboardTab({
                 {isLunchBreakActive ? '⛔ Öğle Arası Kapalı' : '🟢 Açık'}
               </span>
             </div>
-            <p className="text-xs text-[#3A5A58] leading-relaxed font-medium">
+            <p className="text-xs text-[#5B6E8C] leading-relaxed font-medium">
               {isLunchBreakActive
                 ? '11:40 – 12:20 öğle arasında Öğrenci İşleri kapalıdır ve hocalar ofislerinde bulunmamaktadır.'
                 : `${STUDENT_AFFAIRS_INFO.workHours} • Hoca ofis saatleri departman bazlı güncel.`}
@@ -362,7 +362,7 @@ export default function DashboardTab({
           <button
             type="button"
             onClick={() => onNavigateTab('calendar', 'office')}
-            className="w-full py-2.5 px-3 rounded-2xl bg-white hover:bg-[#142E2C] hover:text-white text-[#142E2C] border border-[#DCEAE7] text-xs font-black flex items-center justify-center gap-1 transition"
+            className="w-full py-2.5 px-3 rounded-2xl bg-white hover:bg-[#36517D] hover:text-white text-[#36517D] border border-[#DCE5F5] text-xs font-black flex items-center justify-center gap-1 transition"
           >
             <span>Öğrenci İşleri & Hoca Ofis Saatleri</span>
             <ChevronRight className="w-3.5 h-3.5" />
@@ -374,7 +374,7 @@ export default function DashboardTab({
           className={`rounded-[30px] p-5 border flex flex-col justify-between gap-3 ${
             escalatorState.isWorking
               ? 'glass-card border-emerald-500/40'
-              : 'bg-gradient-to-br from-[#FF8A3D] to-[#D95B16] text-white border-amber-300/40'
+              : 'bg-gradient-to-br from-[#7E72C4] to-[#6356AC] text-white border-amber-300/40'
           }`}
         >
           <div className="space-y-2">
@@ -383,7 +383,7 @@ export default function DashboardTab({
                 className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-black ${
                   escalatorState.isWorking
                     ? 'bg-emerald-600 text-white'
-                    : 'bg-[#142E2C] text-[#FF8A3D]'
+                    : 'bg-[#36517D] text-[#E6E2FF]'
                 }`}
               >
                 <Wrench className="w-3.5 h-3.5" />
@@ -406,14 +406,14 @@ export default function DashboardTab({
             <button
               type="button"
               onClick={() => onUpdateEscalator(!escalatorState.isWorking)}
-              className="py-2 px-2.5 rounded-xl bg-[#142E2C] text-white text-[11px] font-black transition"
+              className="py-2 px-2.5 rounded-xl bg-[#36517D] text-white text-[11px] font-black transition"
             >
               {escalatorState.isWorking ? '🛠️ Arıza Bildir' : '✅ Çalışıyor İşaretle'}
             </button>
             <button
               type="button"
               onClick={() => onNavigateTab('safety')}
-              className="py-2 px-2.5 rounded-xl bg-white text-[#142E2C] text-[11px] font-black transition"
+              className="py-2 px-2.5 rounded-xl bg-white text-[#36517D] text-[11px] font-black transition"
             >
               Arıza Merkezi →
             </button>
@@ -421,7 +421,7 @@ export default function DashboardTab({
         </section>
 
         {/* Acil Revir & Bahçe Güvenliği Özeti */}
-        <section className="rounded-[30px] p-5 bg-gradient-to-br from-rose-600 via-red-600 to-[#FF8A3D] text-white border border-rose-300/40 flex flex-col justify-between gap-3">
+        <section className="rounded-[30px] p-5 bg-gradient-to-br from-[#E26B82] via-[#E87989] to-[#F08B74] text-white border border-rose-300/40 flex flex-col justify-between gap-3">
           <div className="space-y-2">
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white text-rose-700 text-[10px] font-black uppercase">
@@ -448,7 +448,7 @@ export default function DashboardTab({
             <button
               type="button"
               onClick={() => onNavigateTab('safety')}
-              className="py-2 px-2.5 rounded-xl bg-[#142E2C] text-white text-[11px] font-black transition"
+              className="py-2 px-2.5 rounded-xl bg-[#36517D] text-white text-[11px] font-black transition"
             >
               🛡️ Güvenlik Bildir
             </button>
@@ -462,12 +462,12 @@ export default function DashboardTab({
           <div className="space-y-3.5">
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-2xl bg-[#142E2C] text-[#A9C6C1] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-2xl bg-[#36517D] text-[#DCE8FF] flex items-center justify-center shrink-0">
                   <Library className="w-5 h-5" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <h3 className="text-sm sm:text-base font-black text-[#142E2C]">
+                    <h3 className="text-sm sm:text-base font-black text-[#36517D]">
                       ABÜ Kütüphane & 4 Özel Oda
                     </h3>
                     <span
@@ -476,7 +476,7 @@ export default function DashboardTab({
                       %{occupancyPercent} • {occMeta.label}
                     </span>
                   </div>
-                  <p className="text-xs text-[#3A5A58] font-medium">
+                  <p className="text-xs text-[#5B6E8C] font-medium">
                     {libraryData.currentUsers} / {libraryData.totalCapacity} koltuk dolu
                   </p>
                 </div>
@@ -484,14 +484,14 @@ export default function DashboardTab({
               <button
                 type="button"
                 onClick={() => onNavigateTab('library')}
-                className="text-xs font-black text-[#FF8A3D] hover:underline inline-flex items-center gap-0.5"
+                className="text-xs font-black text-[#7D71C4] hover:underline inline-flex items-center gap-0.5"
               >
                 <span>Kütüphane Sekmesi</span>
                 <ChevronRight className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="w-full h-3 rounded-full bg-[#142E2C]/10 overflow-hidden p-0.5">
+            <div className="w-full h-3 rounded-full bg-[#36517D]/10 overflow-hidden p-0.5">
               <div
                 className={`h-full rounded-full bg-gradient-to-r ${occMeta.barClass} transition-all duration-500`}
                 style={{ width: `${occupancyPercent}%` }}
@@ -511,7 +511,7 @@ export default function DashboardTab({
                   }`}
                 >
                   <div className="flex items-center justify-between gap-1 mb-1">
-                    <span className="text-xs font-black text-[#142E2C]">
+                    <span className="text-xs font-black text-[#36517D]">
                       {room.name}
                     </span>
                     <span
@@ -522,7 +522,7 @@ export default function DashboardTab({
                       {room.isAvailable ? 'Müsait' : 'Dolu'}
                     </span>
                   </div>
-                  <p className="text-[11px] font-semibold text-[#3A5A58] truncate">
+                  <p className="text-[11px] font-semibold text-[#5B6E8C] truncate">
                     {room.capacity}
                   </p>
                 </button>
@@ -535,19 +535,19 @@ export default function DashboardTab({
           <div className="space-y-3">
             <div className="flex items-start justify-between gap-2">
               <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-2xl bg-[#FF8A3D] text-white flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-2xl bg-[#7D71C4] text-white flex items-center justify-center shrink-0">
                   <Utensils className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-sm sm:text-base font-black text-[#142E2C]">
+                  <h3 className="text-sm sm:text-base font-black text-[#36517D]">
                     Günün Yemekhane Menüsü
                   </h3>
-                  <p className="text-xs text-[#3A5A58] font-medium">
+                  <p className="text-xs text-[#5B6E8C] font-medium">
                     {todayMenu.dateText} • {todayMenu.totalCalories} kcal
                   </p>
                 </div>
               </div>
-              <span className="px-3 py-1 rounded-full bg-[#142E2C] text-[#FF8A3D] text-xs font-black">
+              <span className="px-3 py-1 rounded-full bg-[#36517D] text-[#E6E2FF] text-xs font-black">
                 300 TL
               </span>
             </div>
@@ -560,10 +560,10 @@ export default function DashboardTab({
                 >
                   <span className="text-base">{item.icon}</span>
                   <div className="min-w-0">
-                    <p className="text-[11px] font-black text-[#142E2C] truncate">
+                    <p className="text-[11px] font-black text-[#36517D] truncate">
                       {item.name}
                     </p>
-                    <p className="text-[10px] font-bold text-[#3A5A58]">
+                    <p className="text-[10px] font-bold text-[#5B6E8C]">
                       {item.calories} kcal
                     </p>
                   </div>
@@ -576,14 +576,14 @@ export default function DashboardTab({
             <button
               type="button"
               onClick={() => onNavigateTab('cafeteria')}
-              className="py-2.5 px-3 rounded-2xl bg-white hover:bg-[#142E2C] hover:text-white text-[#142E2C] border border-[#DCEAE7] text-xs font-black transition"
+              className="py-2.5 px-3 rounded-2xl bg-white hover:bg-[#36517D] hover:text-white text-[#36517D] border border-[#DCE5F5] text-xs font-black transition"
             >
               Yemekhane Sekmesi
             </button>
             <button
               type="button"
               onClick={onOpenCafeteriaModal}
-              className="py-2.5 px-3 rounded-2xl bg-[#142E2C] hover:bg-[#FF8A3D] text-white text-xs font-black inline-flex items-center justify-center gap-1 transition"
+              className="py-2.5 px-3 rounded-2xl bg-[#36517D] hover:bg-[#7D71C4] text-white text-xs font-black inline-flex items-center justify-center gap-1 transition"
             >
               <BarChart3 className="w-3.5 h-3.5" />
               <span>Kalori Detayı</span>
@@ -596,14 +596,14 @@ export default function DashboardTab({
       <section className="glass-card rounded-[32px] p-5 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#142E2C] text-[#FF8A3D] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-2xl bg-[#36517D] text-[#E6E2FF] flex items-center justify-center shrink-0">
               <Coffee className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-sm sm:text-base font-black text-[#142E2C]">
+              <h3 className="text-sm sm:text-base font-black text-[#36517D]">
                 ABÜ Bahçe Fırsatları (Coffee Hub & MigrosJet)
               </h3>
-              <p className="text-xs text-[#3A5A58] font-medium">
+              <p className="text-xs text-[#5B6E8C] font-medium">
                 Kampüs içi anlaşmalı öğrenci indirimleri
               </p>
             </div>
@@ -612,7 +612,7 @@ export default function DashboardTab({
           <button
             type="button"
             onClick={() => setShowAddDealForm((prev) => !prev)}
-            className="px-3.5 py-2 rounded-full bg-[#FF8A3D] hover:bg-[#E66B1F] text-white text-xs font-black inline-flex items-center gap-1 transition"
+            className="px-3.5 py-2 rounded-full bg-[#7D71C4] hover:bg-[#675AB2] text-white text-xs font-black inline-flex items-center gap-1 transition"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Fırsat Paylaş</span>
@@ -622,13 +622,13 @@ export default function DashboardTab({
         {showAddDealForm && (
           <form
             onSubmit={handleCreateDeal}
-            className="glass-tile p-4 rounded-3xl space-y-2.5 border border-[#FF8A3D]/40"
+            className="glass-tile p-4 rounded-3xl space-y-2.5 border border-[#7D71C4]/40"
           >
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <select
                 value={dealVendor}
                 onChange={(e) => setDealVendor(e.target.value)}
-                className="px-3 py-2 rounded-2xl bg-[#F6FAF9] border border-[#DCEAE7] text-xs font-bold text-[#142E2C]"
+                className="px-3 py-2 rounded-2xl bg-[#F6F8FF] border border-[#DCE5F5] text-xs font-bold text-[#36517D]"
               >
                 <option value="Coffee Hub">☕ Coffee Hub</option>
                 <option value="MigrosJet">🛒 MigrosJet</option>
@@ -638,27 +638,27 @@ export default function DashboardTab({
                 value={dealTag}
                 onChange={(e) => setDealTag(e.target.value)}
                 placeholder="Etiket (Örn: %50 İNDİRİM)"
-                className="px-3 py-2 rounded-2xl bg-[#F6FAF9] border border-[#DCEAE7] text-xs font-bold text-[#142E2C]"
+                className="px-3 py-2 rounded-2xl bg-[#F6F8FF] border border-[#DCE5F5] text-xs font-bold text-[#36517D]"
               />
               <input
                 type="text"
                 value={dealTitle}
                 onChange={(e) => setDealTitle(e.target.value)}
                 placeholder="Kampanya Başlığı..."
-                className="px-3 py-2 rounded-2xl bg-[#F6FAF9] border border-[#DCEAE7] text-xs font-semibold text-[#142E2C]"
+                className="px-3 py-2 rounded-2xl bg-[#F6F8FF] border border-[#DCE5F5] text-xs font-semibold text-[#36517D]"
               />
             </div>
             <div className="flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setShowAddDealForm(false)}
-                className="px-3 py-1.5 rounded-xl bg-[#F6FAF9] text-xs font-bold text-[#3A5A58]"
+                className="px-3 py-1.5 rounded-xl bg-[#F6F8FF] text-xs font-bold text-[#5B6E8C]"
               >
                 Vazgeç
               </button>
               <button
                 type="submit"
-                className="px-4 py-1.5 rounded-xl bg-[#142E2C] text-white text-xs font-black"
+                className="px-4 py-1.5 rounded-xl bg-[#36517D] text-white text-xs font-black"
               >
                 Ekle
               </button>
@@ -679,21 +679,21 @@ export default function DashboardTab({
                   >
                     {deal.vendorBadge}
                   </span>
-                  <span className="px-2 py-0.5 rounded-full bg-[#FF8A3D]/20 text-[#B84A0E] text-[10px] font-black">
+                  <span className="px-2 py-0.5 rounded-full bg-[#7D71C4]/20 text-[#55479C] text-[10px] font-black">
                     {deal.accentTag}
                   </span>
                 </div>
-                <h4 className="text-xs sm:text-sm font-black text-[#142E2C] leading-snug">
+                <h4 className="text-xs sm:text-sm font-black text-[#36517D] leading-snug">
                   {deal.title}
                 </h4>
               </div>
 
-              <div className="pt-2 border-t border-[#142E2C]/10 flex items-center justify-between text-[11px] text-[#3A5A58]">
+              <div className="pt-2 border-t border-[#36517D]/10 flex items-center justify-between text-[11px] text-[#5B6E8C]">
                 <span className="truncate font-semibold">⏰ {deal.validUntil}</span>
                 <button
                   type="button"
                   onClick={() => onLikeGardenDeal(deal.id)}
-                  className="px-2.5 py-1 rounded-full bg-[#F6FAF9] hover:bg-[#FF8A3D] hover:text-white text-[#142E2C] font-extrabold inline-flex items-center gap-1 transition"
+                  className="px-2.5 py-1 rounded-full bg-[#F6F8FF] hover:bg-[#7D71C4] hover:text-white text-[#36517D] font-extrabold inline-flex items-center gap-1 transition"
                 >
                   <ThumbsUp className="w-3 h-3" />
                   <span>{deal.likes}</span>
@@ -708,14 +708,14 @@ export default function DashboardTab({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <section className="lg:col-span-6 glass-card rounded-[32px] p-5 space-y-3.5 flex flex-col justify-between">
           <div className="flex items-center justify-between">
-            <span className="text-sm font-black text-[#142E2C] flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-[#FF8A3D]" />
+            <span className="text-sm font-black text-[#36517D] flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-[#7D71C4]" />
               Ayın Kitabı & Ayın Filmi ({cultureData.monthTitle})
             </span>
             <button
               type="button"
               onClick={() => onNavigateTab('clubs_social', 'culture')}
-              className="text-xs font-black text-[#FF8A3D] hover:underline inline-flex items-center gap-0.5"
+              className="text-xs font-black text-[#7D71C4] hover:underline inline-flex items-center gap-0.5"
             >
               <span>Puan Ver & Yorumla</span>
               <ChevronRight className="w-4 h-4" />
@@ -725,34 +725,34 @@ export default function DashboardTab({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="p-3.5 rounded-2xl glass-tile space-y-1">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-black uppercase text-[#3A5A58] flex items-center gap-1">
-                  <BookOpen className="w-3.5 h-3.5 text-[#FF8A3D]" /> Kitap
+                <span className="text-[10px] font-black uppercase text-[#5B6E8C] flex items-center gap-1">
+                  <BookOpen className="w-3.5 h-3.5 text-[#7D71C4]" /> Kitap
                 </span>
-                <span className="text-[11px] font-black text-[#FF8A3D]">
+                <span className="text-[11px] font-black text-[#7D71C4]">
                   ★ {bookAvg}
                 </span>
               </div>
-              <p className="text-xs font-black text-[#142E2C] truncate">
+              <p className="text-xs font-black text-[#36517D] truncate">
                 {cultureData.book.title}
               </p>
-              <p className="text-[11px] text-[#3A5A58] truncate">
+              <p className="text-[11px] text-[#5B6E8C] truncate">
                 {cultureData.book.creator}
               </p>
             </div>
 
             <div className="p-3.5 rounded-2xl glass-tile space-y-1">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-black uppercase text-[#3A5A58] flex items-center gap-1">
-                  <Film className="w-3.5 h-3.5 text-[#FF8A3D]" /> Film
+                <span className="text-[10px] font-black uppercase text-[#5B6E8C] flex items-center gap-1">
+                  <Film className="w-3.5 h-3.5 text-[#7D71C4]" /> Film
                 </span>
-                <span className="text-[11px] font-black text-[#FF8A3D]">
+                <span className="text-[11px] font-black text-[#7D71C4]">
                   ★ {movieAvg}
                 </span>
               </div>
-              <p className="text-xs font-black text-[#142E2C] truncate">
+              <p className="text-xs font-black text-[#36517D] truncate">
                 {cultureData.movie.title}
               </p>
-              <p className="text-[11px] text-[#3A5A58] truncate">
+              <p className="text-[11px] text-[#5B6E8C] truncate">
                 {cultureData.movie.creator}
               </p>
             </div>
@@ -761,14 +761,14 @@ export default function DashboardTab({
 
         <section className="lg:col-span-6 glass-card rounded-[32px] p-5 space-y-3.5 flex flex-col justify-between">
           <div className="flex items-center justify-between">
-            <span className="text-sm font-black text-[#142E2C] flex items-center gap-2">
-              <Users className="w-4 h-4 text-[#FF8A3D]" />
+            <span className="text-sm font-black text-[#36517D] flex items-center gap-2">
+              <Users className="w-4 h-4 text-[#7D71C4]" />
               ABÜ Ortak Ağı ({allStudentsWithCurrent.length} Öğrenci)
             </span>
             <button
               type="button"
               onClick={() => onNavigateTab('clubs_social', 'network')}
-              className="text-xs font-black text-[#FF8A3D] hover:underline inline-flex items-center gap-0.5"
+              className="text-xs font-black text-[#7D71C4] hover:underline inline-flex items-center gap-0.5"
             >
               <span>Tüm Ağ & Blog</span>
               <ChevronRight className="w-4 h-4" />
@@ -785,20 +785,20 @@ export default function DashboardTab({
                   key={stu.id}
                   type="button"
                   onClick={() => onOpenNetworkModal(stu)}
-                  className="shrink-0 p-2.5 pr-3.5 rounded-2xl glass-tile hover:border-[#FF8A3D] transition flex items-center gap-2.5 text-left"
+                  className="shrink-0 p-2.5 pr-3.5 rounded-2xl glass-tile hover:border-[#7D71C4] transition flex items-center gap-2.5 text-left"
                 >
                   <div
                     className={`w-9 h-9 rounded-xl bg-gradient-to-br ${
-                      stu.avatarBg || 'from-[#142E2C] to-[#3A5A58]'
+                      stu.avatarBg || 'from-[#436294] to-[#7D74C4]'
                     } text-white font-black text-xs flex items-center justify-center shrink-0`}
                   >
                     {stu.initials}
                   </div>
                   <div>
-                    <p className="text-xs font-black text-[#142E2C] leading-tight">
+                    <p className="text-xs font-black text-[#36517D] leading-tight">
                       {stu.name.split(' ')[0]}
                     </p>
-                    <p className="text-[10px] font-bold text-[#3A5A58]">
+                    <p className="text-[10px] font-bold text-[#5B6E8C]">
                       {st.emoji} {stu.status}
                     </p>
                   </div>

@@ -71,7 +71,7 @@ export default function AuthScreen({ onLogin }) {
       grade,
       status: initialStatus,
       titleBadges: selectedBadges,
-      avatarBg: 'from-[#142E2C] to-[#3A5A58]',
+      avatarBg: 'from-[#436294] to-[#7D74C4]',
       initials,
       bio: `${department} öğrencisi • Ankara Bilim Üniversitesi Camp’Us ortak ağı üyesi.`,
       locationNote: 'ABÜ Maltepe Kampüsü',
@@ -82,10 +82,10 @@ export default function AuthScreen({ onLogin }) {
   return (
     <div className="min-h-screen flex items-center justify-center px-4 py-8">
       <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-        {/* Left Hero Column (Desktop Bento Preview) */}
-        <div className="lg:col-span-5 text-white space-y-5 text-center lg:text-left">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#142E2C] border border-white/25 text-xs font-bold text-[#A9C6C1]">
-            <Sparkles className="w-4 h-4 text-[#FF8A3D]" />
+        {/* Left Hero Column (Airy Pastel Sky & Lavender Branding) */}
+        <div className="lg:col-span-5 text-[#233554] space-y-5 text-center lg:text-left">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#DCE5F5] text-xs font-bold text-[#36517D] shadow-sm">
+            <Sparkles className="w-4 h-4 text-[#7D71C4]" />
             <span>Ankara Bilim Üniversitesi • Resmi Kampüs PWA</span>
           </div>
 
@@ -93,37 +93,37 @@ export default function AuthScreen({ onLogin }) {
             <img
               src="./icon-512.png"
               alt="Camp’Us ABÜ Logo"
-              className="w-24 h-24 rounded-[28px] shadow-2xl border-2 border-white/30"
+              className="w-24 h-24 rounded-[28px] shadow-lg border-2 border-white"
             />
             <div>
-              <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-white">
-                Camp<span className="text-[#FF8A3D]">’</span>
-                <span className="text-[#A9C6C1]">Us</span>{' '}
-                <span className="text-xl sm:text-2xl font-extrabold px-2.5 py-1 rounded-2xl bg-[#FF8A3D] text-white align-middle">
+              <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-[#233554]">
+                Camp<span className="text-[#7D71C4]">’</span>
+                <span className="text-[#436294]">Us</span>{' '}
+                <span className="text-xl sm:text-2xl font-extrabold px-2.5 py-1 rounded-2xl bg-[#7D71C4] text-white align-middle">
                   ABÜ
                 </span>
               </h1>
-              <p className="text-sm text-white/85 mt-1.5 font-medium">
+              <p className="text-sm text-[#5B6E8C] mt-1.5 font-semibold">
                 Ankara Bilim Üniversitesi Kampüs Yaşamı & Sosyal İletişim Platformu
               </p>
             </div>
           </div>
 
-          <p className="text-sm text-white/85 leading-relaxed max-w-md mx-auto lg:mx-0">
-            Takip etme şartı olmadan <span className="font-bold text-[#FF8A3D]">@ogrenci.ankarabilim.edu.tr</span> uzantılı tüm ABÜ öğrencileriyle ortak ağda buluş; yürüyen merdiven alarmını, bahçe Coffee Hub & MigrosJet indirimlerini ve kütüphane odalarını canlı takip et!
+          <p className="text-sm text-[#36517D] leading-relaxed max-w-md mx-auto lg:mx-0 font-medium">
+            Takip etme şartı olmadan <span className="font-bold text-[#7D71C4]">@ogrenci.ankarabilim.edu.tr</span> uzantılı tüm ABÜ öğrencileriyle ortak ağda buluş; kampüs akışını, bahçe Coffee Hub & MigrosJet indirimlerini ve kütüphane odalarını canlı takip et!
           </p>
 
           <div className="grid grid-cols-2 gap-3 text-left">
-            <div className="glass-petrol p-3.5 rounded-3xl">
-              <p className="text-xs font-extrabold text-[#FF8A3D]">🚨 Canlı Merdiven & Bahçe</p>
-              <p className="text-[11px] text-white/80 mt-0.5">
-                Yürüyen merdiven arıza alarmı, bahçe güvenlik bildirimi ve Coffee Hub / MigrosJet fırsatları.
+            <div className="glass-card p-3.5 rounded-3xl">
+              <p className="text-xs font-extrabold text-[#7D71C4]">☁️ Canlı Kampüs & Bahçe</p>
+              <p className="text-[11px] text-[#5B6E8C] mt-0.5 font-medium">
+                Teknik bakım & güvenlik takip merkezi, acil revir ve Coffee Hub / MigrosJet fırsatları.
               </p>
             </div>
-            <div className="glass-petrol p-3.5 rounded-3xl">
-              <p className="text-xs font-extrabold text-[#A9C6C1]">🏅 Topluluk Görev Rozetleri</p>
-              <p className="text-[11px] text-white/80 mt-0.5">
-                MIS, IEEE, Sinema ve tüm ABÜ kulüp yöneticileri için özel unvan rozetleri ve yönetim paneli.
+            <div className="glass-card p-3.5 rounded-3xl">
+              <p className="text-xs font-extrabold text-[#36517D]">🏅 Topluluk Görev Rozetleri</p>
+              <p className="text-[11px] text-[#5B6E8C] mt-0.5 font-medium">
+                MIS, IEEE, Sinema ve tüm ABÜ kulüp yöneticileri için özel unvan rozetleri ve SKS paneli.
               </p>
             </div>
           </div>
@@ -131,16 +131,16 @@ export default function AuthScreen({ onLogin }) {
 
         {/* Right Glassmorphic Login Card */}
         <div className="lg:col-span-7 glass-card rounded-[32px] p-5 sm:p-7 space-y-5">
-          <div className="flex items-center justify-between border-b border-[#142E2C]/10 pb-3.5">
+          <div className="flex items-center justify-between border-b border-[#36517D]/10 pb-3.5">
             <div>
-              <h2 className="text-lg sm:text-xl font-black text-[#142E2C]">
+              <h2 className="text-lg sm:text-xl font-black text-[#36517D]">
                 ABÜ Öğrenci Girişi (.edu.tr)
               </h2>
-              <p className="text-xs text-[#3A5A58] font-medium">
+              <p className="text-xs text-[#5B6E8C] font-medium">
                 @ogrenci.ankarabilim.edu.tr veya @ankarabilim.edu.tr hesabınızla katılın
               </p>
             </div>
-            <span className="px-3 py-1 rounded-full bg-[#142E2C] text-white text-[11px] font-bold">
+            <span className="px-3 py-1 rounded-full bg-[#36517D] text-white text-[11px] font-bold">
               Takip Şartsız Ağ
             </span>
           </div>
@@ -148,27 +148,27 @@ export default function AuthScreen({ onLogin }) {
           <form onSubmit={handleSubmit} className="space-y-3.5" noValidate>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-extrabold text-[#142E2C] mb-1">
+                <label className="block text-xs font-extrabold text-[#36517D] mb-1">
                   Ad Soyad
                 </label>
                 <div className="relative">
-                  <User className="w-4 h-4 text-[#3A5A58] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <User className="w-4 h-4 text-[#5B6E8C] absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     placeholder="Örn: Ece Nur Özkan"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full pl-10 pr-3 py-2.5 rounded-2xl bg-white/80 border border-[#142E2C]/15 text-xs font-semibold text-[#142E2C] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#FF8A3D]"
+                    className="w-full pl-10 pr-3 py-2.5 rounded-2xl bg-white/80 border border-[#36517D]/15 text-xs font-semibold text-[#36517D] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#7D71C4]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-extrabold text-[#142E2C] mb-1">
+                <label className="block text-xs font-extrabold text-[#36517D] mb-1">
                   ABÜ E-Posta (@ogrenci.ankarabilim.edu.tr)
                 </label>
                 <div className="relative">
-                  <Mail className="w-4 h-4 text-[#3A5A58] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Mail className="w-4 h-4 text-[#5B6E8C] absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="email"
                     placeholder="ad.soyad@ogrenci.ankarabilim.edu.tr"
@@ -177,7 +177,7 @@ export default function AuthScreen({ onLogin }) {
                       setEmail(e.target.value);
                       if (error) setError('');
                     }}
-                    className="w-full pl-10 pr-3 py-2.5 rounded-2xl bg-white/80 border border-[#142E2C]/15 text-xs font-semibold text-[#142E2C] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#FF8A3D]"
+                    className="w-full pl-10 pr-3 py-2.5 rounded-2xl bg-white/80 border border-[#36517D]/15 text-xs font-semibold text-[#36517D] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#7D71C4]"
                   />
                 </div>
               </div>
@@ -185,27 +185,27 @@ export default function AuthScreen({ onLogin }) {
 
             <div className="grid grid-cols-3 gap-2.5">
               <div className="col-span-2">
-                <label className="block text-xs font-extrabold text-[#142E2C] mb-1">
+                <label className="block text-xs font-extrabold text-[#36517D] mb-1">
                   Fakülte / Bölüm
                 </label>
                 <div className="relative">
-                  <BookOpen className="w-4 h-4 text-[#3A5A58] absolute left-3 top-1/2 -translate-y-1/2" />
+                  <BookOpen className="w-4 h-4 text-[#5B6E8C] absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     value={department}
                     onChange={(e) => setDepartment(e.target.value)}
-                    className="w-full pl-9 pr-3 py-2 rounded-2xl bg-white/80 border border-[#142E2C]/15 text-xs font-semibold text-[#142E2C]"
+                    className="w-full pl-9 pr-3 py-2 rounded-2xl bg-white/80 border border-[#36517D]/15 text-xs font-semibold text-[#36517D]"
                   />
                 </div>
               </div>
               <div>
-                <label className="block text-xs font-extrabold text-[#142E2C] mb-1">
+                <label className="block text-xs font-extrabold text-[#36517D] mb-1">
                   Sınıf
                 </label>
                 <select
                   value={grade}
                   onChange={(e) => setGrade(e.target.value)}
-                  className="w-full px-2.5 py-2 rounded-2xl bg-white/80 border border-[#142E2C]/15 text-xs font-semibold text-[#142E2C]"
+                  className="w-full px-2.5 py-2 rounded-2xl bg-white/80 border border-[#36517D]/15 text-xs font-semibold text-[#36517D]"
                 >
                   <option>Hazırlık</option>
                   <option>1. Sınıf</option>
@@ -218,8 +218,8 @@ export default function AuthScreen({ onLogin }) {
 
             {/* Title Badges Selector */}
             <div>
-              <label className="block text-xs font-extrabold text-[#142E2C] mb-1.5 flex items-center gap-1.5">
-                <Award className="w-4 h-4 text-[#FF8A3D]" />
+              <label className="block text-xs font-extrabold text-[#36517D] mb-1.5 flex items-center gap-1.5">
+                <Award className="w-4 h-4 text-[#7D71C4]" />
                 <span>Topluluk Görev Rozetlerin (İsteğe Bağlı Seç):</span>
               </label>
               <div className="flex flex-wrap gap-1.5">
@@ -232,8 +232,8 @@ export default function AuthScreen({ onLogin }) {
                       onClick={() => toggleBadge(b.label)}
                       className={`px-2.5 py-1 rounded-full text-[11px] font-extrabold border transition ${
                         active
-                          ? 'bg-[#FF8A3D] text-white border-[#FF8A3D] shadow-sm'
-                          : 'bg-white/70 text-[#142E2C] border-[#142E2C]/15 hover:bg-white'
+                          ? 'bg-[#7D71C4] text-white border-[#7D71C4] shadow-sm'
+                          : 'bg-white/70 text-[#36517D] border-[#36517D]/15 hover:bg-white'
                       }`}
                     >
                       {active ? '✓ ' : '+ '}
@@ -246,7 +246,7 @@ export default function AuthScreen({ onLogin }) {
 
             {/* Status Selector */}
             <div>
-              <label className="block text-xs font-extrabold text-[#142E2C] mb-1.5">
+              <label className="block text-xs font-extrabold text-[#36517D] mb-1.5">
                 Anlık Kampüs Durumun (Status Badge)
               </label>
               <div className="grid grid-cols-5 gap-1.5">
@@ -259,8 +259,8 @@ export default function AuthScreen({ onLogin }) {
                       onClick={() => setInitialStatus(st.id)}
                       className={`flex flex-col items-center justify-center py-2 px-1 rounded-2xl border text-[11px] font-bold transition ${
                         active
-                          ? 'bg-[#142E2C] text-white border-[#142E2C] shadow-md'
-                          : 'bg-white/70 text-[#142E2C] border-[#142E2C]/15 hover:bg-white'
+                          ? 'bg-[#36517D] text-white border-[#36517D] shadow-md'
+                          : 'bg-white/70 text-[#36517D] border-[#36517D]/15 hover:bg-white'
                       }`}
                     >
                       <span className="text-base leading-none mb-1">{st.emoji}</span>
@@ -280,7 +280,7 @@ export default function AuthScreen({ onLogin }) {
 
             <button
               type="submit"
-              className="w-full py-3 px-4 rounded-2xl bg-[#FF8A3D] hover:bg-[#E66B1F] text-white font-black text-sm shadow-lg flex items-center justify-center gap-2 transition"
+              className="w-full py-3 px-4 rounded-2xl bg-[#7D71C4] hover:bg-[#675AB2] text-white font-black text-sm shadow-lg flex items-center justify-center gap-2 transition"
             >
               <ShieldCheck className="w-4 h-4" />
               <span>ABÜ Ortak Kampüs Ağına Giriş Yap</span>
@@ -289,8 +289,8 @@ export default function AuthScreen({ onLogin }) {
           </form>
 
           {/* Quick Demo ABÜ Accounts */}
-          <div className="pt-3 border-t border-[#142E2C]/10">
-            <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#3A5A58] mb-2">
+          <div className="pt-3 border-t border-[#36517D]/10">
+            <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#5B6E8C] mb-2">
               Hızlı Test İçin Kayıtlı Ankara Bilim Üniversitesi Hesapları:
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -299,7 +299,7 @@ export default function AuthScreen({ onLogin }) {
                   key={stu.id}
                   type="button"
                   onClick={() => onLogin(stu)}
-                  className="p-2.5 rounded-2xl bg-white/80 hover:bg-white border border-[#142E2C]/15 text-left transition flex items-center gap-2.5 group"
+                  className="p-2.5 rounded-2xl bg-white/80 hover:bg-white border border-[#36517D]/15 text-left transition flex items-center gap-2.5 group"
                 >
                   <div
                     className={`w-9 h-9 rounded-2xl bg-gradient-to-br ${stu.avatarBg} text-white font-bold text-xs flex items-center justify-center shrink-0`}
@@ -307,10 +307,10 @@ export default function AuthScreen({ onLogin }) {
                     {stu.initials}
                   </div>
                   <div className="min-w-0">
-                    <p className="text-xs font-extrabold text-[#142E2C] truncate group-hover:text-[#FF8A3D]">
+                    <p className="text-xs font-extrabold text-[#36517D] truncate group-hover:text-[#7D71C4]">
                       {stu.name}
                     </p>
-                    <p className="text-[10px] font-bold text-[#FF8A3D] truncate">
+                    <p className="text-[10px] font-bold text-[#7D71C4] truncate">
                       {stu.titleBadges?.[0] || stu.department}
                     </p>
                   </div>

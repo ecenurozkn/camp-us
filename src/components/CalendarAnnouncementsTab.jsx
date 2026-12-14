@@ -104,7 +104,7 @@ export default function CalendarAnnouncementsTab({
         onAddAnnouncement({
           id: syncedId,
           category: 'Erasmus & Uluslararası',
-          badgeColor: 'bg-[#FF8A3D] text-white',
+          badgeColor: 'bg-[#7D71C4] text-white',
           title:
             '[ankarabilim.edu.tr Güncel] 2026-2027 Güz Dönemi Ara Sınav (Vize) Kuralları ve Erasmus+ Dil Sınavı Salon Listesi',
           department: 'Ankara Bilim Üniversitesi Öğrenci İşleri & Erasmus Ofisi',
@@ -140,8 +140,8 @@ export default function CalendarAnnouncementsTab({
       category: annCategory,
       badgeColor:
         annCategory === 'Konferans'
-          ? 'bg-[#FF8A3D] text-white'
-          : 'bg-[#142E2C] text-white',
+          ? 'bg-[#7D71C4] text-white'
+          : 'bg-[#36517D] text-white',
       title: annTitle.trim(),
       department: annDept.trim() || 'ABÜ Öğrenci Toplulukları',
       date: 'Bugün',
@@ -182,20 +182,20 @@ export default function CalendarAnnouncementsTab({
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2 flex-wrap">
-              <h2 className="text-lg sm:text-xl font-black text-[#142E2C]">
+              <h2 className="text-lg sm:text-xl font-black text-[#36517D]">
                 ABÜ Akademik Takvim, Ofis Saatleri & Duyurular
               </h2>
               <a
                 href="https://ankarabilim.edu.tr"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#142E2C] text-[#A9C6C1] text-[11px] font-bold hover:text-white transition"
+                className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#36517D] text-[#DCE8FF] text-[11px] font-bold hover:text-white transition"
               >
                 <span>ankarabilim.edu.tr</span>
-                <ExternalLink className="w-3 h-3 text-[#FF8A3D]" />
+                <ExternalLink className="w-3 h-3 text-[#7D71C4]" />
               </a>
             </div>
-            <p className="text-xs text-[#3A5A58] font-medium mt-0.5">
+            <p className="text-xs text-[#5B6E8C] font-medium mt-0.5">
               {lastSyncText} • Dersler: 09.00 - 18.10 • Öğle Arası: 11.40 - 12.20
             </p>
           </div>
@@ -207,7 +207,7 @@ export default function CalendarAnnouncementsTab({
               className={`px-3.5 py-2.5 rounded-full text-xs font-black inline-flex items-center gap-1.5 transition shadow-sm ${
                 isLunchBreakActive
                   ? 'bg-amber-500 text-white'
-                  : 'bg-white text-[#142E2C] border border-[#142E2C]/15'
+                  : 'bg-white text-[#36517D] border border-[#36517D]/15'
               }`}
             >
               <Clock className="w-3.5 h-3.5" />
@@ -222,10 +222,10 @@ export default function CalendarAnnouncementsTab({
               type="button"
               onClick={handleSyncFromAbuWebsite}
               disabled={isSyncingAbu}
-              className="px-4 py-2.5 rounded-full bg-[#142E2C] hover:bg-[#1D3534] text-white text-xs font-extrabold inline-flex items-center gap-2 shadow-md transition"
+              className="px-4 py-2.5 rounded-full bg-[#36517D] hover:bg-[#2C4369] text-white text-xs font-extrabold inline-flex items-center gap-2 shadow-md transition"
             >
               <RefreshCw
-                className={`w-3.5 h-3.5 text-[#FF8A3D] ${
+                className={`w-3.5 h-3.5 text-[#7D71C4] ${
                   isSyncingAbu ? 'animate-spin' : ''
                 }`}
               />
@@ -239,7 +239,7 @@ export default function CalendarAnnouncementsTab({
             <button
               type="button"
               onClick={() => setShowAddAnnForm((prev) => !prev)}
-              className="px-4 py-2.5 rounded-full bg-[#FF8A3D] hover:bg-[#E66B1F] text-white text-xs font-extrabold inline-flex items-center gap-1.5 shadow-md transition"
+              className="px-4 py-2.5 rounded-full bg-[#7D71C4] hover:bg-[#675AB2] text-white text-xs font-extrabold inline-flex items-center gap-1.5 shadow-md transition"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Manuel Duyuru Ekle</span>
@@ -257,16 +257,16 @@ export default function CalendarAnnouncementsTab({
         {showAddAnnForm && (
           <form
             onSubmit={handleManualAnnouncementSubmit}
-            className="glass-tile p-4 rounded-3xl space-y-3 border border-[#FF8A3D]/40"
+            className="glass-tile p-4 rounded-3xl space-y-3 border border-[#7D71C4]/40"
           >
-            <h4 className="text-xs font-black text-[#142E2C]">
+            <h4 className="text-xs font-black text-[#36517D]">
               Topluluk Yöneticisi / İdari Manuel Duyuru Ekleme Paneli:
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               <select
                 value={annCategory}
                 onChange={(e) => setAnnCategory(e.target.value)}
-                className="px-3 py-2 rounded-2xl bg-white border border-[#142E2C]/15 text-xs font-bold text-[#142E2C]"
+                className="px-3 py-2 rounded-2xl bg-white border border-[#36517D]/15 text-xs font-bold text-[#36517D]"
               >
                 <option>ABÜ Rektörlük</option>
                 <option>Konferans</option>
@@ -278,14 +278,14 @@ export default function CalendarAnnouncementsTab({
                 value={annDept}
                 onChange={(e) => setAnnDept(e.target.value)}
                 placeholder="Birim / Topluluk Adı"
-                className="px-3 py-2 rounded-2xl bg-white border border-[#142E2C]/15 text-xs font-semibold text-[#142E2C]"
+                className="px-3 py-2 rounded-2xl bg-white border border-[#36517D]/15 text-xs font-semibold text-[#36517D]"
               />
               <input
                 type="text"
                 value={annLocation}
                 onChange={(e) => setAnnLocation(e.target.value)}
                 placeholder="Konum (Örn: Konferans Salonu A)"
-                className="px-3 py-2 rounded-2xl bg-white border border-[#142E2C]/15 text-xs font-semibold text-[#142E2C]"
+                className="px-3 py-2 rounded-2xl bg-white border border-[#36517D]/15 text-xs font-semibold text-[#36517D]"
               />
             </div>
             <input
@@ -293,26 +293,26 @@ export default function CalendarAnnouncementsTab({
               value={annTitle}
               onChange={(e) => setAnnTitle(e.target.value)}
               placeholder="Duyuru veya Konferans Başlığı..."
-              className="w-full px-3.5 py-2 rounded-2xl bg-white border border-[#142E2C]/15 text-xs font-bold text-[#142E2C]"
+              className="w-full px-3.5 py-2 rounded-2xl bg-white border border-[#36517D]/15 text-xs font-bold text-[#36517D]"
             />
             <textarea
               rows={2}
               value={annSummary}
               onChange={(e) => setAnnSummary(e.target.value)}
               placeholder="Duyuru içeriği ve detayları..."
-              className="w-full p-3 rounded-2xl bg-white border border-[#142E2C]/15 text-xs text-[#142E2C]"
+              className="w-full p-3 rounded-2xl bg-white border border-[#36517D]/15 text-xs text-[#36517D]"
             />
             <div className="flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setShowAddAnnForm(false)}
-                className="px-3 py-1.5 rounded-xl bg-white text-xs font-bold text-[#3A5A58]"
+                className="px-3 py-1.5 rounded-xl bg-white text-xs font-bold text-[#5B6E8C]"
               >
                 Vazgeç
               </button>
               <button
                 type="submit"
-                className="px-4 py-1.5 rounded-xl bg-[#142E2C] text-white text-xs font-extrabold"
+                className="px-4 py-1.5 rounded-xl bg-[#36517D] text-white text-xs font-extrabold"
               >
                 Duyuru Panosuna Ekle
               </button>
@@ -321,7 +321,7 @@ export default function CalendarAnnouncementsTab({
         )}
 
         {/* Sub-view Switcher */}
-        <div className="flex items-center gap-1.5 overflow-x-auto bg-[#142E2C]/10 p-1.5 rounded-2xl">
+        <div className="flex items-center gap-1.5 overflow-x-auto bg-[#36517D]/10 p-1.5 rounded-2xl">
           {[
             { id: 'all', label: 'Tümü' },
             { id: 'schedule', label: '📚 Ders Programım' },
@@ -336,8 +336,8 @@ export default function CalendarAnnouncementsTab({
               onClick={() => setActiveSubView(tab.id)}
               className={`py-2 px-3.5 rounded-xl text-xs font-black whitespace-nowrap transition ${
                 activeSubView === tab.id
-                  ? 'bg-[#142E2C] text-white shadow-sm'
-                  : 'text-[#142E2C] hover:bg-white'
+                  ? 'bg-[#36517D] text-white shadow-sm'
+                  : 'text-[#36517D] hover:bg-white'
               }`}
             >
               {tab.label}
@@ -364,14 +364,14 @@ export default function CalendarAnnouncementsTab({
             <div className="lg:col-span-5 space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-10 h-10 rounded-2xl bg-[#142E2C] text-[#FF8A3D] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-2xl bg-[#36517D] text-[#E6E2FF] flex items-center justify-center shrink-0">
                     <Building className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-sm sm:text-base font-black text-[#142E2C]">
+                    <h3 className="text-sm sm:text-base font-black text-[#36517D]">
                       {STUDENT_AFFAIRS_INFO.unitName}
                     </h3>
-                    <p className="text-xs text-[#3A5A58] font-medium">
+                    <p className="text-xs text-[#5B6E8C] font-medium">
                       Mesai: {STUDENT_AFFAIRS_INFO.workingHours} • Öğle Arası:{' '}
                       {STUDENT_AFFAIRS_INFO.lunchBreakHours}
                     </p>
@@ -394,7 +394,7 @@ export default function CalendarAnnouncementsTab({
                 className={`p-4 rounded-2xl border ${
                   isLunchBreakActive
                     ? 'bg-rose-500/15 border-rose-500/40 text-rose-950'
-                    : 'bg-white/80 border-[#142E2C]/15 text-[#142E2C]'
+                    : 'bg-white/80 border-[#36517D]/15 text-[#36517D]'
                 }`}
               >
                 <p className="text-xs font-black">
@@ -405,7 +405,7 @@ export default function CalendarAnnouncementsTab({
               </div>
 
               <div className="space-y-1.5">
-                <p className="text-[11px] font-black uppercase tracking-wider text-[#3A5A58]">
+                <p className="text-[11px] font-black uppercase tracking-wider text-[#5B6E8C]">
                   ABÜ Günlük Ders & Öğle Arası Çizelgesi (09.00 - 18.10)
                 </p>
                 {ABU_SCHEDULE_RULES.dailyBlocks.map((b) => (
@@ -414,13 +414,13 @@ export default function CalendarAnnouncementsTab({
                     className={`px-3.5 py-2 rounded-2xl text-xs flex items-center justify-between ${
                       b.type === 'lunch'
                         ? 'bg-amber-500/20 border border-amber-500/40 text-amber-950 font-black'
-                        : 'glass-tile text-[#142E2C] font-bold'
+                        : 'glass-tile text-[#36517D] font-bold'
                     }`}
                   >
                     <span>
                       {b.label} ({b.time})
                     </span>
-                    <span className="text-[11px] text-[#3A5A58]">{b.detail}</span>
+                    <span className="text-[11px] text-[#5B6E8C]">{b.detail}</span>
                   </div>
                 ))}
               </div>
@@ -430,14 +430,14 @@ export default function CalendarAnnouncementsTab({
             <div className="lg:col-span-7 space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-10 h-10 rounded-2xl bg-[#FF8A3D] text-white flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-2xl bg-[#7D71C4] text-white flex items-center justify-center shrink-0">
                     <GraduationCap className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-sm sm:text-base font-black text-[#142E2C]">
+                    <h3 className="text-sm sm:text-base font-black text-[#36517D]">
                       Akademik Kadro / Hocaların Ofis Saatleri
                     </h3>
-                    <p className="text-xs text-[#3A5A58] font-medium">
+                    <p className="text-xs text-[#5B6E8C] font-medium">
                       Not: 11.40 - 12.20 öğle arasında hocalar ofislerinde bulunmamaktadır
                     </p>
                   </div>
@@ -460,8 +460,8 @@ export default function CalendarAnnouncementsTab({
                     onClick={() => setSelectedDeptFilter(dept)}
                     className={`px-3 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap border transition ${
                       selectedDeptFilter === dept
-                        ? 'bg-[#142E2C] text-white border-[#142E2C]'
-                        : 'bg-white/75 text-[#142E2C] border-[#142E2C]/15'
+                        ? 'bg-[#36517D] text-white border-[#36517D]'
+                        : 'bg-white/75 text-[#36517D] border-[#36517D]/15'
                     }`}
                   >
                     {dept}
@@ -477,7 +477,7 @@ export default function CalendarAnnouncementsTab({
                   >
                     <div className="space-y-1">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="px-2.5 py-0.5 rounded-full bg-[#142E2C]/10 text-[#142E2C] text-[10px] font-black">
+                        <span className="px-2.5 py-0.5 rounded-full bg-[#36517D]/10 text-[#36517D] text-[10px] font-black">
                           {prof.department}
                         </span>
                         <span
@@ -490,13 +490,13 @@ export default function CalendarAnnouncementsTab({
                           {isLunchBreakActive ? '☕ Öğle Arasında' : '✅ Ofis Günü'}
                         </span>
                       </div>
-                      <h4 className="text-xs sm:text-sm font-black text-[#142E2C]">
+                      <h4 className="text-xs sm:text-sm font-black text-[#36517D]">
                         {prof.name}
                       </h4>
-                      <p className="text-[11px] font-bold text-[#3A5A58]">
+                      <p className="text-[11px] font-bold text-[#5B6E8C]">
                         📍 {prof.officeRoom}
                       </p>
-                      <p className="text-[11px] font-extrabold text-[#142E2C]">
+                      <p className="text-[11px] font-extrabold text-[#36517D]">
                         🕒 {prof.officeDays} • {prof.officeHours}
                       </p>
                     </div>
@@ -515,13 +515,13 @@ export default function CalendarAnnouncementsTab({
       {(activeSubView === 'all' || activeSubView === 'academic') && (
         <section className="space-y-3">
           <div className="flex items-center justify-between px-1">
-            <div className="flex items-center gap-2 text-white">
-              <BellRing className="w-4 h-4 text-[#FF8A3D]" />
+            <div className="flex items-center gap-2 text-[#233554]">
+              <BellRing className="w-4 h-4 text-[#7D71C4]" />
               <h3 className="text-sm sm:text-base font-black">
                 ABÜ Akademik & İdari Sabit Bilgi Kartları (Geri Sayımlı)
               </h3>
             </div>
-            <span className="text-[11px] font-black text-[#142E2C] bg-white/85 px-3 py-1 rounded-full">
+            <span className="text-[11px] font-black text-[#36517D] bg-white/85 px-3 py-1 rounded-full">
               ankarabilim.edu.tr Verisi
             </span>
           </div>
@@ -536,22 +536,22 @@ export default function CalendarAnnouncementsTab({
                 >
                   <div className="space-y-2">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="px-3 py-0.5 rounded-full bg-[#142E2C] text-[#FF8A3D] text-[10px] font-black">
+                      <span className="px-3 py-0.5 rounded-full bg-[#36517D] text-[#E6E2FF] text-[10px] font-black">
                         {alert.statusBadge}
                       </span>
-                      <span className="text-xs font-extrabold text-[#3A5A58]">
+                      <span className="text-xs font-extrabold text-[#5B6E8C]">
                         📅 {alert.dateText}
                       </span>
                     </div>
 
-                    <h4 className="text-sm sm:text-base font-black text-[#142E2C]">
+                    <h4 className="text-sm sm:text-base font-black text-[#36517D]">
                       “{alert.question}”
                     </h4>
 
-                    <p className="text-xs font-extrabold text-[#FF8A3D]">
+                    <p className="text-xs font-extrabold text-[#7D71C4]">
                       {alert.answerTitle}
                     </p>
-                    <p className="text-xs text-[#1D3534] leading-relaxed">
+                    <p className="text-xs text-[#2C4369] leading-relaxed">
                       {alert.answerDetail}
                     </p>
                   </div>
@@ -559,14 +559,14 @@ export default function CalendarAnnouncementsTab({
                   <div className="space-y-2 pt-1">
                     <div className="flex items-center justify-between p-3 rounded-2xl glass-tile">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-9 h-9 rounded-xl bg-[#FF8A3D] text-white flex items-center justify-center shrink-0">
+                        <div className="w-9 h-9 rounded-xl bg-[#7D71C4] text-white flex items-center justify-center shrink-0">
                           <Timer className="w-4 h-4" />
                         </div>
                         <div>
-                          <p className="text-[10px] font-extrabold uppercase text-[#3A5A58]">
+                          <p className="text-[10px] font-extrabold uppercase text-[#5B6E8C]">
                             {alert.countdownLabel}
                           </p>
-                          <p className="text-xs sm:text-sm font-black text-[#142E2C]">
+                          <p className="text-xs sm:text-sm font-black text-[#36517D]">
                             {alert.countdownDays} Gün {alert.countdownHours} Saat Kaldı
                           </p>
                         </div>
@@ -577,7 +577,7 @@ export default function CalendarAnnouncementsTab({
                         onClick={() =>
                           setExpandedAlertId(isExpanded ? null : alert.id)
                         }
-                        className="text-xs font-black text-[#142E2C] hover:text-[#FF8A3D] inline-flex items-center gap-0.5"
+                        className="text-xs font-black text-[#36517D] hover:text-[#7D71C4] inline-flex items-center gap-0.5"
                       >
                         <span>Detay</span>
                         {isExpanded ? (
@@ -589,8 +589,8 @@ export default function CalendarAnnouncementsTab({
                     </div>
 
                     {isExpanded && (
-                      <div className="p-3 rounded-2xl bg-[#142E2C] text-[#A9C6C1] text-xs leading-relaxed">
-                        <strong className="text-[#FF8A3D]">Not:</strong> {alert.extraNotes}
+                      <div className="p-3 rounded-2xl bg-[#36517D] text-[#DCE8FF] text-xs leading-relaxed">
+                        <strong className="text-[#7D71C4]">Not:</strong> {alert.extraNotes}
                       </div>
                     )}
                   </div>
@@ -611,14 +611,14 @@ export default function CalendarAnnouncementsTab({
           >
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-2xl bg-[#FF8A3D] text-white flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-2xl bg-[#7D71C4] text-white flex items-center justify-center shrink-0">
                   <PartyPopper className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-sm sm:text-base font-black text-[#142E2C]">
+                  <h3 className="text-sm sm:text-base font-black text-[#36517D]">
                     ABÜ Sosyal Faaliyet Takvimi
                   </h3>
-                  <p className="text-xs text-[#3A5A58] font-medium">
+                  <p className="text-xs text-[#5B6E8C] font-medium">
                     Halloween Partisi, Gelecek Ay Sinema Günü ve Mayıs Bahar Şenliği
                   </p>
                 </div>
@@ -639,8 +639,8 @@ export default function CalendarAnnouncementsTab({
                   onClick={() => setSocialViewPeriod(period.id)}
                   className={`px-3 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap border transition ${
                     socialViewPeriod === period.id
-                      ? 'bg-[#142E2C] text-white border-[#142E2C]'
-                      : 'bg-white/70 text-[#142E2C] border-[#142E2C]/15'
+                      ? 'bg-[#36517D] text-white border-[#36517D]'
+                      : 'bg-white/70 text-[#36517D] border-[#36517D]/15'
                   }`}
                 >
                   {period.label}
@@ -675,20 +675,20 @@ export default function CalendarAnnouncementsTab({
                         >
                           {ev.monthName} • {ev.category}
                         </span>
-                        <span className="text-[11px] font-bold text-[#3A5A58]">
+                        <span className="text-[11px] font-bold text-[#5B6E8C]">
                           👥 {ev.attendeesCount + (isJoined ? 1 : 0)} Katılımcı
                         </span>
                       </div>
 
-                      <h4 className="text-sm font-black text-[#142E2C]">
+                      <h4 className="text-sm font-black text-[#36517D]">
                         {ev.title}
                       </h4>
-                      <p className="text-xs text-[#3A5A58] leading-relaxed">
+                      <p className="text-xs text-[#5B6E8C] leading-relaxed">
                         {ev.description}
                       </p>
 
                       <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                        <span className="text-[11px] font-bold text-[#142E2C]">
+                        <span className="text-[11px] font-bold text-[#36517D]">
                           🕒 {ev.time} • 📍 {ev.location}
                         </span>
                         <button
@@ -696,8 +696,8 @@ export default function CalendarAnnouncementsTab({
                           onClick={() => toggleRsvp(ev.id)}
                           className={`px-3 py-1 rounded-full text-[11px] font-black transition ${
                             isJoined
-                              ? 'bg-[#142E2C] text-white'
-                              : 'bg-[#FF8A3D] text-white'
+                              ? 'bg-[#36517D] text-white'
+                              : 'bg-[#7D71C4] text-white'
                           }`}
                         >
                           {isJoined ? '✓ Takvimimde' : '+ Takvime Ekle'}
@@ -718,14 +718,14 @@ export default function CalendarAnnouncementsTab({
             } glass-card rounded-[32px] p-5 space-y-4`}
           >
             <div className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-2xl bg-[#142E2C] text-[#FF8A3D] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-2xl bg-[#36517D] text-[#E6E2FF] flex items-center justify-center shrink-0">
                 <Megaphone className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-sm sm:text-base font-black text-[#142E2C]">
+                <h3 className="text-sm sm:text-base font-black text-[#36517D]">
                   ABÜ Duyuru & Konferans Panosu
                 </h3>
-                <p className="text-xs text-[#3A5A58] font-medium">
+                <p className="text-xs text-[#5B6E8C] font-medium">
                   ankarabilim.edu.tr ve topluluk duyuruları
                 </p>
               </div>
@@ -745,8 +745,8 @@ export default function CalendarAnnouncementsTab({
                   onClick={() => setAnnouncementCategory(cat)}
                   className={`px-3 py-1 rounded-full text-[11px] font-extrabold whitespace-nowrap border transition ${
                     announcementCategory === cat
-                      ? 'bg-[#FF8A3D] text-white border-[#FF8A3D]'
-                      : 'bg-white/70 text-[#142E2C] border-[#142E2C]/15'
+                      ? 'bg-[#7D71C4] text-white border-[#7D71C4]'
+                      : 'bg-white/70 text-[#36517D] border-[#36517D]/15'
                   }`}
                 >
                   {cat}
@@ -766,17 +766,17 @@ export default function CalendarAnnouncementsTab({
                     >
                       {ann.category}
                     </span>
-                    <span className="text-[11px] font-bold text-[#3A5A58]">
+                    <span className="text-[11px] font-bold text-[#5B6E8C]">
                       {ann.date} • {ann.time}
                     </span>
                   </div>
-                  <h4 className="text-xs sm:text-sm font-black text-[#142E2C]">
+                  <h4 className="text-xs sm:text-sm font-black text-[#36517D]">
                     {ann.title}
                   </h4>
-                  <p className="text-xs text-[#3A5A58] leading-relaxed">
+                  <p className="text-xs text-[#5B6E8C] leading-relaxed">
                     {ann.summary}
                   </p>
-                  <div className="flex items-center justify-between text-[11px] font-bold text-[#142E2C] pt-1">
+                  <div className="flex items-center justify-between text-[11px] font-bold text-[#36517D] pt-1">
                     <span>🏛️ {ann.department}</span>
                     <span>📍 {ann.location}</span>
                   </div>

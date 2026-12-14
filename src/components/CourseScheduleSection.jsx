@@ -65,19 +65,19 @@ export default function CourseScheduleSection({
     <section className="glass-card rounded-[32px] p-5 sm:p-6 space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-2xl bg-[#142E2C] text-[#FF8A3D] flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-2xl bg-[#36517D] text-[#E6E2FF] flex items-center justify-center shrink-0">
             <BookOpenCheck className="w-5 h-5" />
           </div>
           <div>
             <div className="flex items-center gap-2 flex-wrap">
-              <h3 className="text-base sm:text-lg font-black text-[#142E2C]">
+              <h3 className="text-base sm:text-lg font-black text-[#36517D]">
                 Kişisel Ders Programım & Devamsızlık Sayacı
               </h3>
-              <span className="px-2.5 py-0.5 rounded-full bg-[#142E2C] text-[#A9C6C1] text-[10px] font-black">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#36517D] text-[#DCE8FF] text-[10px] font-black">
                 ABÜ {ABU_SCHEDULE_RULES.classStart} – {ABU_SCHEDULE_RULES.classEnd}
               </span>
             </div>
-            <p className="text-xs text-[#3A5A58] font-medium">
+            <p className="text-xs text-[#5B6E8C] font-medium">
               Sabah/Öğleden Sonra oturumları ve 11:40 – 12:20 öğle arası kuralına göre otomatik hizalanır
             </p>
           </div>
@@ -86,7 +86,7 @@ export default function CourseScheduleSection({
         <button
           type="button"
           onClick={() => setShowAddForm((prev) => !prev)}
-          className="px-4 py-2 rounded-full bg-[#FF8A3D] hover:bg-[#E66B1F] text-white text-xs font-black inline-flex items-center gap-1.5 self-start sm:self-center shadow-sm transition"
+          className="px-4 py-2 rounded-full bg-[#7D71C4] hover:bg-[#675AB2] text-white text-xs font-black inline-flex items-center gap-1.5 self-start sm:self-center shadow-sm transition"
         >
           <Plus className="w-4 h-4" />
           <span>Ders Ekle</span>
@@ -98,11 +98,11 @@ export default function CourseScheduleSection({
         className={`p-3.5 rounded-2xl border text-xs font-bold flex flex-wrap items-center justify-between gap-2 ${
           isLunchBreakActive
             ? 'bg-amber-500/20 border-amber-500/40 text-amber-950'
-            : 'bg-white border-[#DCEAE7] text-[#142E2C]'
+            : 'bg-white border-[#DCE5F5] text-[#36517D]'
         }`}
       >
         <span className="flex items-center gap-1.5">
-          <Clock className="w-4 h-4 text-[#FF8A3D] shrink-0" />
+          <Clock className="w-4 h-4 text-[#7D71C4] shrink-0" />
           <span>
             ABÜ Ders Akışı: <strong>Sabah Dersleri (09:00 - 11:40)</strong> •{' '}
             <strong>Öğle Arası (11:40 - 12:20)</strong> •{' '}
@@ -115,9 +115,9 @@ export default function CourseScheduleSection({
       {showAddForm && (
         <form
           onSubmit={handleSubmit}
-          className="glass-tile p-4 rounded-3xl space-y-3 border border-[#FF8A3D]/40"
+          className="glass-tile p-4 rounded-3xl space-y-3 border border-[#7D71C4]/40"
         >
-          <p className="text-xs font-black text-[#142E2C]">
+          <p className="text-xs font-black text-[#36517D]">
             Programına Yeni Ders Ekle:
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -126,19 +126,19 @@ export default function CourseScheduleSection({
               value={code}
               onChange={(e) => setCode(e.target.value)}
               placeholder="Ders Kodu (Örn: MIS 310)"
-              className="px-3 py-2 rounded-2xl bg-[#F6FAF9] border border-[#DCEAE7] text-xs font-bold text-[#142E2C]"
+              className="px-3 py-2 rounded-2xl bg-[#F6F8FF] border border-[#DCE5F5] text-xs font-bold text-[#36517D]"
             />
             <input
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Ders Adı"
-              className="px-3 py-2 rounded-2xl bg-[#F6FAF9] border border-[#DCEAE7] text-xs font-semibold text-[#142E2C]"
+              className="px-3 py-2 rounded-2xl bg-[#F6F8FF] border border-[#DCE5F5] text-xs font-semibold text-[#36517D]"
             />
             <select
               value={day}
               onChange={(e) => setDay(e.target.value)}
-              className="px-3 py-2 rounded-2xl bg-[#F6FAF9] border border-[#DCEAE7] text-xs font-bold text-[#142E2C]"
+              className="px-3 py-2 rounded-2xl bg-[#F6F8FF] border border-[#DCE5F5] text-xs font-bold text-[#36517D]"
             >
               {days.slice(1).map((d) => (
                 <option key={d}>{d}</option>
@@ -151,14 +151,14 @@ export default function CourseScheduleSection({
                 type="time"
                 value={startTime}
                 onChange={(e) => setStartTime(e.target.value)}
-                className="flex-1 px-3 py-2 rounded-2xl bg-[#F6FAF9] border border-[#DCEAE7] text-xs font-bold text-[#142E2C]"
+                className="flex-1 px-3 py-2 rounded-2xl bg-[#F6F8FF] border border-[#DCE5F5] text-xs font-bold text-[#36517D]"
               />
-              <span className="text-xs font-black text-[#3A5A58]">-</span>
+              <span className="text-xs font-black text-[#5B6E8C]">-</span>
               <input
                 type="time"
                 value={endTime}
                 onChange={(e) => setEndTime(e.target.value)}
-                className="flex-1 px-3 py-2 rounded-2xl bg-[#F6FAF9] border border-[#DCEAE7] text-xs font-bold text-[#142E2C]"
+                className="flex-1 px-3 py-2 rounded-2xl bg-[#F6F8FF] border border-[#DCE5F5] text-xs font-bold text-[#36517D]"
               />
             </div>
             <input
@@ -166,27 +166,27 @@ export default function CourseScheduleSection({
               value={room}
               onChange={(e) => setRoom(e.target.value)}
               placeholder="Derslik / Amfi"
-              className="px-3 py-2 rounded-2xl bg-[#F6FAF9] border border-[#DCEAE7] text-xs font-semibold text-[#142E2C]"
+              className="px-3 py-2 rounded-2xl bg-[#F6F8FF] border border-[#DCE5F5] text-xs font-semibold text-[#36517D]"
             />
             <input
               type="text"
               value={instructor}
               onChange={(e) => setInstructor(e.target.value)}
               placeholder="Öğretim Üyesi"
-              className="px-3 py-2 rounded-2xl bg-[#F6FAF9] border border-[#DCEAE7] text-xs font-semibold text-[#142E2C]"
+              className="px-3 py-2 rounded-2xl bg-[#F6F8FF] border border-[#DCE5F5] text-xs font-semibold text-[#36517D]"
             />
           </div>
           <div className="flex justify-end gap-2">
             <button
               type="button"
               onClick={() => setShowAddForm(false)}
-              className="px-3.5 py-1.5 rounded-xl bg-[#F6FAF9] text-xs font-bold text-[#3A5A58]"
+              className="px-3.5 py-1.5 rounded-xl bg-[#F6F8FF] text-xs font-bold text-[#5B6E8C]"
             >
               Vazgeç
             </button>
             <button
               type="submit"
-              className="px-4 py-1.5 rounded-xl bg-[#142E2C] text-white text-xs font-black"
+              className="px-4 py-1.5 rounded-xl bg-[#36517D] text-white text-xs font-black"
             >
               Programa Kaydet
             </button>
@@ -203,8 +203,8 @@ export default function CourseScheduleSection({
             onClick={() => setSelectedDay(d)}
             className={`px-3.5 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap border transition ${
               selectedDay === d
-                ? 'bg-[#142E2C] text-white border-[#142E2C]'
-                : 'bg-white text-[#142E2C] border-[#DCEAE7]'
+                ? 'bg-[#36517D] text-white border-[#36517D]'
+                : 'bg-white text-[#36517D] border-[#DCE5F5]'
             }`}
           >
             {d}
@@ -227,8 +227,8 @@ export default function CourseScheduleSection({
               key={course.id}
               className={`p-4 rounded-3xl border flex flex-col justify-between space-y-3 ${
                 course.isNextClass
-                  ? 'bg-[#142E2C] text-white border-[#142E2C] shadow-md'
-                  : 'glass-tile text-[#142E2C]'
+                  ? 'bg-[#36517D] text-white border-[#36517D] shadow-md'
+                  : 'glass-tile text-[#36517D]'
               }`}
             >
               <div className="space-y-2">
@@ -236,8 +236,8 @@ export default function CourseScheduleSection({
                   <span
                     className={`px-2.5 py-0.5 rounded-full text-[10px] font-black ${
                       course.isNextClass
-                        ? 'bg-[#FF8A3D] text-white'
-                        : 'bg-[#142E2C] text-[#FF8A3D]'
+                        ? 'bg-[#7D71C4] text-white'
+                        : 'bg-[#36517D] text-[#E6E2FF]'
                     }`}
                   >
                     {course.code} • {course.day}
@@ -255,7 +255,7 @@ export default function CourseScheduleSection({
                   </h4>
                   <p
                     className={`text-xs font-medium mt-0.5 ${
-                      course.isNextClass ? 'text-[#A9C6C1]' : 'text-[#3A5A58]'
+                      course.isNextClass ? 'text-[#DCE8FF]' : 'text-[#5B6E8C]'
                     }`}
                   >
                     {course.instructor}
@@ -266,17 +266,17 @@ export default function CourseScheduleSection({
                   className={`p-2.5 rounded-2xl text-xs font-bold space-y-1 ${
                     course.isNextClass
                       ? 'bg-white/10 text-white'
-                      : 'bg-[#F6FAF9] text-[#142E2C]'
+                      : 'bg-[#F6F8FF] text-[#36517D]'
                   }`}
                 >
                   <p className="flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-[#FF8A3D]" />
+                    <Clock className="w-3.5 h-3.5 text-[#7D71C4]" />
                     <span>
                       {course.startTime} – {course.endTime} ({course.blockType})
                     </span>
                   </p>
                   <p className="flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-[#FF8A3D]" />
+                    <MapPin className="w-3.5 h-3.5 text-[#7D71C4]" />
                     <span>{course.room}</span>
                   </p>
                 </div>
@@ -289,7 +289,7 @@ export default function CourseScheduleSection({
                     ? 'bg-white/10 border-white/15'
                     : isDanger
                     ? 'bg-rose-500/10 border-rose-500/30'
-                    : 'bg-[#F6FAF9] border-[#DCEAE7]'
+                    : 'bg-[#F6F8FF] border-[#DCE5F5]'
                 }`}
               >
                 <div className="flex items-center justify-between text-xs font-black">
@@ -319,7 +319,7 @@ export default function CourseScheduleSection({
                 <div className="w-full h-1.5 rounded-full bg-slate-300/40 overflow-hidden">
                   <div
                     className={`h-full rounded-full transition-all ${
-                      isDanger ? 'bg-rose-500' : 'bg-[#FF8A3D]'
+                      isDanger ? 'bg-rose-500' : 'bg-[#7D71C4]'
                     }`}
                     style={{ width: `${pct}%` }}
                   />
@@ -329,7 +329,7 @@ export default function CourseScheduleSection({
                   <button
                     type="button"
                     onClick={() => onAdjustAbsence(course.id, -1)}
-                    className="w-7 h-7 rounded-xl bg-white text-[#142E2C] border border-[#DCEAE7] flex items-center justify-center hover:bg-slate-100 transition"
+                    className="w-7 h-7 rounded-xl bg-white text-[#36517D] border border-[#DCE5F5] flex items-center justify-center hover:bg-slate-100 transition"
                     title="Devamsızlık azalt"
                   >
                     <Minus className="w-3.5 h-3.5" />
@@ -337,7 +337,7 @@ export default function CourseScheduleSection({
                   <button
                     type="button"
                     onClick={() => onAdjustAbsence(course.id, 1)}
-                    className="px-2.5 h-7 rounded-xl bg-[#FF8A3D] hover:bg-[#E66B1F] text-white text-[11px] font-black inline-flex items-center gap-1 transition"
+                    className="px-2.5 h-7 rounded-xl bg-[#7D71C4] hover:bg-[#675AB2] text-white text-[11px] font-black inline-flex items-center gap-1 transition"
                   >
                     <Plus className="w-3 h-3" />
                     <span>Devamsızlık Ekle</span>

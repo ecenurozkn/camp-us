@@ -615,15 +615,15 @@ export default function App() {
           />
           <div>
             <div className="flex items-center gap-1.5">
-              <h1 className="text-base sm:text-lg font-black tracking-tight text-[#142E2C] leading-none">
-                Camp<span className="text-[#FF8A3D]">’</span>
-                <span className="text-[#3A5A58]">Us</span>
+              <h1 className="text-base sm:text-lg font-black tracking-tight text-[#36517D] leading-none">
+                Camp<span className="text-[#7D71C4]">’</span>
+                <span className="text-[#5B6E8C]">Us</span>
               </h1>
-              <span className="px-2 py-0.5 rounded-full bg-[#142E2C] text-[#FF8A3D] text-[10px] font-black">
+              <span className="px-2 py-0.5 rounded-full bg-[#36517D] text-[#E6E2FF] text-[10px] font-black">
                 ABÜ
               </span>
             </div>
-            <p className="text-[11px] font-bold text-[#3A5A58] truncate max-w-[125px] sm:max-w-[180px] mt-0.5">
+            <p className="text-[11px] font-bold text-[#5B6E8C] truncate max-w-[125px] sm:max-w-[180px] mt-0.5">
               {userRole === 'admin' ? 'SKS / Yönetim Görünümü' : currentUser.name}
             </p>
           </div>
@@ -633,7 +633,7 @@ export default function App() {
         {userRole === 'student' && (
           <nav
             aria-label="Masaüstü Gezinme Kapsülü"
-            className="hidden lg:flex items-center gap-1.5 bg-[#142E2C] p-1.5 rounded-full shadow-pill border border-white/15"
+            className="hidden lg:flex items-center gap-1.5 bg-[#36517D] p-1.5 rounded-full shadow-pill border border-white/15"
           >
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
@@ -646,7 +646,7 @@ export default function App() {
                   title={item.label}
                   className={
                     active
-                      ? 'bg-white text-[#142E2C] rounded-full px-4 py-2 font-black text-xs flex items-center gap-2 shadow-md transition-all'
+                      ? 'bg-white text-[#36517D] rounded-full px-4 py-2 font-black text-xs flex items-center gap-2 shadow-md transition-all'
                       : 'w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white/90 flex items-center justify-center transition-all'
                   }
                 >
@@ -672,12 +672,12 @@ export default function App() {
             }}
             className={`px-3 py-2 rounded-full text-xs font-black inline-flex items-center gap-1.5 shadow-sm transition border ${
               userRole === 'admin'
-                ? 'bg-[#FF8A3D] text-white border-[#FF8A3D]'
-                : 'bg-[#142E2C] hover:bg-[#1D3534] text-white border-[#142E2C]'
+                ? 'bg-[#7D71C4] text-white border-[#7D71C4]'
+                : 'bg-[#36517D] hover:bg-[#2C4369] text-white border-[#36517D]'
             }`}
             title="ABÜ SKS / Yönetim Paneli Girişi"
           >
-            <Briefcase className="w-3.5 h-3.5 text-[#FF8A3D]" />
+            <Briefcase className="w-3.5 h-3.5 text-[#E6E2FF]" />
             <span>{userRole === 'admin' ? '🎓 Öğrenci Modu' : '👔 SKS / Yönetim'}</span>
           </button>
 
@@ -687,12 +687,12 @@ export default function App() {
             onClick={() => handleNavigateTab('safety')}
             className={`px-3 py-2 rounded-full text-xs font-black inline-flex items-center gap-1.5 transition border relative ${
               userRole === 'student' && activeTab === 'safety'
-                ? 'bg-[#142E2C] text-white border-[#142E2C]'
-                : 'bg-white hover:bg-slate-50 text-[#142E2C] border-[#DCEAE7]'
+                ? 'bg-[#36517D] text-white border-[#36517D]'
+                : 'bg-white hover:bg-slate-50 text-[#36517D] border-[#DCE5F5]'
             }`}
             title="Kampüs Arıza & Bahçe Güvenlik Merkezi"
           >
-            <ShieldAlert className="w-4 h-4 text-[#FF8A3D]" />
+            <ShieldAlert className="w-4 h-4 text-[#7D71C4]" />
             <span className="hidden sm:inline">Güvenlik & Arıza</span>
             {unresolvedSafetyCount > 0 && (
               <span className="px-1.5 py-0.2 rounded-full bg-rose-600 text-white text-[10px] font-black">
@@ -705,7 +705,7 @@ export default function App() {
           <button
             type="button"
             onClick={() => setInfirmaryModalOpen(true)}
-            className="px-3 py-2 rounded-full bg-gradient-to-r from-rose-600 to-[#FF8A3D] hover:from-rose-700 hover:to-[#E66B1F] text-white text-xs font-black inline-flex items-center gap-1.5 shadow-sm transition"
+            className="px-3 py-2 rounded-full bg-gradient-to-r from-[#E26B82] to-[#F08B74] hover:from-[#D15971] hover:to-[#DF7862] text-white text-xs font-black inline-flex items-center gap-1.5 shadow-sm transition"
             title="🚨 Acil Revir / Sağlık Yardımı Çağır"
           >
             <HeartPulse className="w-4 h-4 shrink-0" />
@@ -723,24 +723,24 @@ export default function App() {
             title="Durumunu & Görev Rozetlerini Yönet"
           >
             <span>{currentStatusMeta.emoji}</span>
-            <Award className="w-3.5 h-3.5 text-[#FF8A3D]" />
+            <Award className="w-3.5 h-3.5 text-[#7D71C4]" />
           </button>
 
           {/* PWA Install Button */}
           <button
             type="button"
             onClick={handleInstallPwaClick}
-            className="w-9 h-9 rounded-full bg-[#142E2C] hover:bg-[#1D3534] text-white flex items-center justify-center shadow-sm transition"
+            className="w-9 h-9 rounded-full bg-[#36517D] hover:bg-[#2C4369] text-white flex items-center justify-center shadow-sm transition"
             title="Ana Ekrana Ekle (PWA)"
           >
-            <Smartphone className="w-3.5 h-3.5 text-[#FF8A3D]" />
+            <Smartphone className="w-3.5 h-3.5 text-[#E6E2FF]" />
           </button>
 
           {/* Reset Demo Data */}
           <button
             type="button"
             onClick={handleResetDemoData}
-            className="hidden sm:flex w-9 h-9 rounded-full bg-white hover:bg-slate-50 text-[#142E2C] items-center justify-center border border-[#DCEAE7] transition"
+            className="hidden sm:flex w-9 h-9 rounded-full bg-white hover:bg-slate-50 text-[#36517D] items-center justify-center border border-[#DCE5F5] transition"
             title="Demo Verilerini Sıfırla"
           >
             <RotateCcw className="w-3.5 h-3.5" />
@@ -884,7 +884,7 @@ export default function App() {
         <div className="fixed bottom-4 left-0 right-0 z-40 flex justify-center px-3 lg:hidden pointer-events-none pb-safe">
           <nav
             aria-label="Mobil Alt Gezinme Menüsü"
-            className="pointer-events-auto bg-[#142E2C] border border-white/20 rounded-full p-1.5 shadow-pill flex items-center gap-1.5"
+            className="pointer-events-auto bg-[#36517D] border border-white/20 rounded-full p-1.5 shadow-pill flex items-center gap-1.5"
           >
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
@@ -897,7 +897,7 @@ export default function App() {
                   title={item.label}
                   className={
                     active
-                      ? 'bg-white text-[#142E2C] rounded-full px-4 py-2.5 font-black text-xs flex items-center gap-1.5 shadow-md transition-all shrink-0'
+                      ? 'bg-white text-[#36517D] rounded-full px-4 py-2.5 font-black text-xs flex items-center gap-1.5 shadow-md transition-all shrink-0'
                       : 'w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white/90 flex items-center justify-center transition-all shrink-0'
                   }
                 >
@@ -944,7 +944,7 @@ export default function App() {
 
       {/* PWA ADD TO HOME SCREEN MODAL */}
       {showPwaGuideModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#142E2C]/75 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#36517D]/75 p-4">
           <div className="glass-card w-full max-w-md rounded-[32px] p-6 border border-white space-y-4">
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">
@@ -954,13 +954,13 @@ export default function App() {
                   className="w-16 h-16 rounded-2xl shadow-md"
                 />
                 <div>
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#FF8A3D] text-white text-[10px] font-black">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#7D71C4] text-white text-[10px] font-black">
                     ABÜ Progressive Web App
                   </span>
-                  <h3 className="text-base font-black text-[#142E2C] mt-1">
+                  <h3 className="text-base font-black text-[#36517D] mt-1">
                     Camp’Us ABÜ Ana Ekrana Ekle
                   </h3>
-                  <p className="text-xs text-[#3A5A58] font-medium">
+                  <p className="text-xs text-[#5B6E8C] font-medium">
                     Yeni “Camp’Us ABÜ” maskot ikonu ile tam ekran deneyim
                   </p>
                 </div>
@@ -968,27 +968,27 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setShowPwaGuideModal(false)}
-                className="w-8 h-8 rounded-full bg-[#142E2C]/10 flex items-center justify-center text-[#142E2C]"
+                className="w-8 h-8 rounded-full bg-[#36517D]/10 flex items-center justify-center text-[#36517D]"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="space-y-2.5 text-xs text-[#142E2C] glass-tile p-4 rounded-2xl">
+            <div className="space-y-2.5 text-xs text-[#36517D] glass-tile p-4 rounded-2xl">
               <p className="font-black flex items-center gap-1.5">
-                <Share className="w-4 h-4 text-[#FF8A3D]" />
+                <Share className="w-4 h-4 text-[#7D71C4]" />
                 <span>iOS (Safari) İçin Kurulum:</span>
               </p>
-              <p className="text-[#3A5A58]">
+              <p className="text-[#5B6E8C]">
                 Alt menüdeki <strong>Paylaş</strong> butonuna dokunun ve{' '}
                 <strong>“Ana Ekrana Ekle” (Add to Home Screen)</strong> seçeneğini seçin.
               </p>
-              <hr className="border-[#142E2C]/10 my-2" />
+              <hr className="border-[#36517D]/10 my-2" />
               <p className="font-black flex items-center gap-1.5">
-                <PlusSquare className="w-4 h-4 text-[#142E2C]" />
+                <PlusSquare className="w-4 h-4 text-[#36517D]" />
                 <span>Android (Chrome) / Bilgisayar İçin:</span>
               </p>
-              <p className="text-[#3A5A58]">
+              <p className="text-[#5B6E8C]">
                 Tarayıcı sağ üst menüsünden veya adres çubuğundaki{' '}
                 <strong>“Uygulamayı Yükle / Ana Ekrana Ekle”</strong> butonuna dokunun.
               </p>
@@ -997,7 +997,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setShowPwaGuideModal(false)}
-              className="w-full py-2.5 rounded-full bg-[#142E2C] text-white text-xs font-black"
+              className="w-full py-2.5 rounded-full bg-[#36517D] text-white text-xs font-black"
             >
               Anladım, Kapat
             </button>

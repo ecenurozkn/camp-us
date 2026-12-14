@@ -23,10 +23,10 @@ export default function EmergencyInfirmaryModal({ isOpen, onClose, currentUser }
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#142E2C]/75 p-0 sm:p-4">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#36517D]/75 p-0 sm:p-4">
       <div className="glass-card w-full max-w-lg rounded-t-[34px] sm:rounded-[34px] border-2 border-rose-400/60 max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
         {/* Urgent Red/Orange Header */}
-        <div className="px-6 pt-6 pb-5 bg-gradient-to-r from-rose-600 via-red-600 to-[#FF8A3D] text-white relative">
+        <div className="px-6 pt-6 pb-5 bg-gradient-to-r from-[#E26B82] via-[#E87989] to-[#F08B74] text-white relative">
           <button
             type="button"
             onClick={onClose}
@@ -52,13 +52,13 @@ export default function EmergencyInfirmaryModal({ isOpen, onClose, currentUser }
         <div className="p-6 overflow-y-auto space-y-5 flex-1">
           {/* Direct Call Buttons (Touch-Friendly Large Buttons) */}
           <div className="space-y-3">
-            <p className="text-xs font-black uppercase tracking-wider text-[#3A5A58]">
+            <p className="text-xs font-black uppercase tracking-wider text-[#5B6E8C]">
               Doğrudan Hızlı Arama Tuşları (Tek Dokunuş):
             </p>
 
             <a
               href={`tel:${EMERGENCY_INFIRMARY_INFO.mobileDutyPhone}`}
-              className="w-full py-4 px-5 rounded-3xl bg-gradient-to-r from-rose-600 to-[#FF8A3D] hover:from-rose-700 hover:to-[#E66B1F] text-white shadow-lg flex items-center justify-between gap-3 transition active:scale-[0.99]"
+              className="w-full py-4 px-5 rounded-3xl bg-gradient-to-r from-[#E26B82] to-[#F08B74] hover:from-[#D15971] hover:to-[#DF7862] text-white shadow-lg flex items-center justify-between gap-3 transition active:scale-[0.99]"
             >
               <div className="flex items-center gap-3.5">
                 <div className="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center shrink-0">
@@ -87,14 +87,14 @@ export default function EmergencyInfirmaryModal({ isOpen, onClose, currentUser }
                 href={`tel:${EMERGENCY_INFIRMARY_INFO.directPhone}`}
                 className="p-4 rounded-3xl glass-tile hover:bg-white border border-rose-500/30 flex items-center gap-3 transition"
               >
-                <div className="w-10 h-10 rounded-2xl bg-[#142E2C] text-[#FF8A3D] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-2xl bg-[#36517D] text-[#E6E2FF] flex items-center justify-center shrink-0">
                   <PhoneCall className="w-5 h-5" />
                 </div>
                 <div>
-                  <span className="text-[10px] font-black uppercase text-[#3A5A58] block">
+                  <span className="text-[10px] font-black uppercase text-[#5B6E8C] block">
                     Revir Odası Sabit Hat
                   </span>
-                  <span className="text-xs font-black text-[#142E2C] block">
+                  <span className="text-xs font-black text-[#36517D] block">
                     {EMERGENCY_INFIRMARY_INFO.directPhoneDisplay}
                   </span>
                 </div>
@@ -120,9 +120,9 @@ export default function EmergencyInfirmaryModal({ isOpen, onClose, currentUser }
           </div>
 
           {/* Quick Campus Location Ping to Nurse & Security */}
-          <div className="p-4 rounded-3xl glass-tile space-y-3 border border-[#142E2C]/15">
+          <div className="p-4 rounded-3xl glass-tile space-y-3 border border-[#36517D]/15">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-black text-[#142E2C] flex items-center gap-1.5">
+              <span className="text-xs font-black text-[#36517D] flex items-center gap-1.5">
                 <MapPin className="w-4 h-4 text-rose-600" />
                 <span>Revir Görevlisine Konum Bildir (Neredesiniz?)</span>
               </span>
@@ -142,8 +142,8 @@ export default function EmergencyInfirmaryModal({ isOpen, onClose, currentUser }
                   onClick={() => setSelectedSpot(spot)}
                   className={`px-3.5 py-2 rounded-2xl text-xs font-extrabold whitespace-nowrap border transition ${
                     selectedSpot === spot
-                      ? 'bg-[#142E2C] text-white border-[#142E2C]'
-                      : 'bg-white/80 text-[#142E2C] border-[#142E2C]/15'
+                      ? 'bg-[#36517D] text-white border-[#36517D]'
+                      : 'bg-white/80 text-[#36517D] border-[#36517D]/15'
                   }`}
                 >
                   📍 {spot}
@@ -162,7 +162,7 @@ export default function EmergencyInfirmaryModal({ isOpen, onClose, currentUser }
               <button
                 type="button"
                 onClick={handleSendQuickLocationAlert}
-                className="w-full py-3 px-4 rounded-2xl bg-[#142E2C] hover:bg-[#1D3534] text-white text-xs font-black transition"
+                className="w-full py-3 px-4 rounded-2xl bg-[#36517D] hover:bg-[#2C4369] text-white text-xs font-black transition"
               >
                 Görevliye “{selectedSpot}” Konumunda Yardım Çağrısı Gönder
               </button>
@@ -170,17 +170,17 @@ export default function EmergencyInfirmaryModal({ isOpen, onClose, currentUser }
           </div>
 
           {/* Campus Emergency Health Procedure */}
-          <div className="p-4 rounded-3xl bg-[#142E2C] text-white space-y-2.5">
+          <div className="p-4 rounded-3xl bg-[#36517D] text-white space-y-2.5">
             <div className="flex items-center justify-between">
-              <h3 className="text-xs font-black uppercase tracking-wider text-[#FF8A3D]">
+              <h3 className="text-xs font-black uppercase tracking-wider text-[#7D71C4]">
                 Kampüs Acil Sağlık & İlk Yardım Prosedürü
               </h3>
-              <span className="text-[11px] text-[#A9C6C1] flex items-center gap-1">
+              <span className="text-[11px] text-[#DCE8FF] flex items-center gap-1">
                 <Clock className="w-3.5 h-3.5" />
                 A-Blok Zemin Kat
               </span>
             </div>
-            <p className="text-xs text-[#A9C6C1] font-semibold">
+            <p className="text-xs text-[#DCE8FF] font-semibold">
               📍 Revir Konumu: {EMERGENCY_INFIRMARY_INFO.location}
             </p>
             <ul className="space-y-2 text-xs text-white/90 leading-relaxed pt-1">
@@ -195,13 +195,13 @@ export default function EmergencyInfirmaryModal({ isOpen, onClose, currentUser }
 
         {/* Footer */}
         <div className="px-6 py-4 bg-white/75 border-t border-white/60 flex items-center justify-between">
-          <span className="text-xs font-bold text-[#3A5A58]">
+          <span className="text-xs font-bold text-[#5B6E8C]">
             {EMERGENCY_INFIRMARY_INFO.securityDeskDisplay}
           </span>
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2.5 rounded-full bg-[#142E2C] text-white text-xs font-black"
+            className="px-5 py-2.5 rounded-full bg-[#36517D] text-white text-xs font-black"
           >
             Kapat
           </button>

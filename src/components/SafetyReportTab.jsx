@@ -60,7 +60,7 @@ export default function SafetyReportTab({
       ? 'bg-rose-600 text-white'
       : urgency.includes('Orta')
       ? 'bg-amber-500 text-slate-950'
-      : 'bg-[#142E2C] text-white';
+      : 'bg-[#36517D] text-white';
 
     onAddSafetyReport({
       id: `${ticketType}-${Date.now()}`,
@@ -118,16 +118,16 @@ export default function SafetyReportTab({
   return (
     <div className="space-y-5 pb-10">
       {/* Top Info Banner: Constructive Hybrid Flow + Quick SKS Demo Tip */}
-      <div className="glass-card rounded-[30px] p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-3 border border-[#142E2C]/15">
+      <div className="glass-card rounded-[30px] p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-3 border border-[#36517D]/15">
         <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-[#142E2C] text-[#FF8A3D] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-2xl bg-[#36517D] text-[#E6E2FF] flex items-center justify-center shrink-0">
             <Lock className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="text-sm sm:text-base font-black text-[#142E2C]">
+            <h2 className="text-sm sm:text-base font-black text-[#36517D]">
               ABÜ Yapıcı Kampüs Arıza & Güvenlik Takip Merkezi (KVKK Uyumlu)
             </h2>
-            <p className="text-xs text-[#3A5A58] font-medium mt-0.5">
+            <p className="text-xs text-[#5B6E8C] font-medium mt-0.5">
               Tüm bildirimler <strong>Alındı → İnceleniyor → Çözüldü</strong> akışıyla takip edilir. Güvenlik ihbarlarında kimliğiniz diğer öğrencilere <strong>anonim</strong> kalır; yalnızca SKS / Güvenlik yetkilileri görür.
             </p>
           </div>
@@ -135,9 +135,9 @@ export default function SafetyReportTab({
         <button
           type="button"
           onClick={onSwitchToAdminRole}
-          className="px-4 py-2 rounded-full bg-[#142E2C] hover:bg-[#FF8A3D] text-white text-xs font-black inline-flex items-center gap-1.5 shrink-0 self-start md:self-center transition shadow-sm"
+          className="px-4 py-2 rounded-full bg-[#36517D] hover:bg-[#7D71C4] text-white text-xs font-black inline-flex items-center gap-1.5 shrink-0 self-start md:self-center transition shadow-sm"
         >
-          <Sparkles className="w-3.5 h-3.5 text-[#FF8A3D]" />
+          <Sparkles className="w-3.5 h-3.5 text-[#7D71C4]" />
           <span>SKS Panelinde Canlı Onayla</span>
           <ArrowRight className="w-3.5 h-3.5" />
         </button>
@@ -162,7 +162,7 @@ export default function SafetyReportTab({
                 )}
               </div>
               <div>
-                <span className="px-2.5 py-0.5 rounded-full bg-[#FF8A3D] text-white text-[10px] font-black uppercase">
+                <span className="px-2.5 py-0.5 rounded-full bg-[#7D71C4] text-white text-[10px] font-black uppercase">
                   Yeni Bildirim / Talep Oluştur
                 </span>
                 <h3 className="text-base sm:text-lg font-black mt-1">
@@ -174,14 +174,14 @@ export default function SafetyReportTab({
             </div>
 
             {/* Ticket Type Toggle */}
-            <div className="grid grid-cols-2 gap-2 bg-[#0F2422] p-1.5 rounded-2xl">
+            <div className="grid grid-cols-2 gap-2 bg-[#2B4166] p-1.5 rounded-2xl">
               <button
                 type="button"
                 onClick={() => handleSelectTicketType('safety')}
                 className={`py-2.5 px-3 rounded-xl text-xs font-black flex items-center justify-center gap-1.5 transition ${
                   ticketType === 'safety'
                     ? 'bg-rose-600 text-white shadow-sm'
-                    : 'text-[#A9C6C1] hover:text-white'
+                    : 'text-[#DCE8FF] hover:text-white'
                 }`}
               >
                 <ShieldAlert className="w-4 h-4" />
@@ -192,8 +192,8 @@ export default function SafetyReportTab({
                 onClick={() => handleSelectTicketType('technical')}
                 className={`py-2.5 px-3 rounded-xl text-xs font-black flex items-center justify-center gap-1.5 transition ${
                   ticketType === 'technical'
-                    ? 'bg-[#FF8A3D] text-white shadow-sm'
-                    : 'text-[#A9C6C1] hover:text-white'
+                    ? 'bg-[#7D71C4] text-white shadow-sm'
+                    : 'text-[#DCE8FF] hover:text-white'
                 }`}
               >
                 <Wrench className="w-4 h-4" />
@@ -204,8 +204,8 @@ export default function SafetyReportTab({
             <form onSubmit={handleSubmit} className="space-y-3.5">
               {/* Location Selector */}
               <div>
-                <label className="block text-xs font-extrabold text-[#A9C6C1] mb-1.5 flex items-center gap-1">
-                  <MapPin className="w-3.5 h-3.5 text-[#FF8A3D]" />
+                <label className="block text-xs font-extrabold text-[#DCE8FF] mb-1.5 flex items-center gap-1">
+                  <MapPin className="w-3.5 h-3.5 text-[#7D71C4]" />
                   <span>1. Konum Seçin:</span>
                 </label>
                 <div className="grid grid-cols-2 gap-1.5">
@@ -218,7 +218,7 @@ export default function SafetyReportTab({
                         onClick={() => setLocation(loc)}
                         className={`py-2 px-2.5 rounded-2xl text-[11px] font-extrabold text-left border transition truncate ${
                           active
-                            ? 'bg-[#FF8A3D] text-white border-[#FF8A3D] shadow-md'
+                            ? 'bg-[#7D71C4] text-white border-[#7D71C4] shadow-md'
                             : 'bg-white/10 text-white/90 border-white/15 hover:bg-white/20'
                         }`}
                       >
@@ -231,13 +231,13 @@ export default function SafetyReportTab({
 
               {/* Category */}
               <div>
-                <label className="block text-xs font-extrabold text-[#A9C6C1] mb-1">
+                <label className="block text-xs font-extrabold text-[#DCE8FF] mb-1">
                   2. Bildirim Kategorisi:
                 </label>
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-2xl bg-[#0F2422] border border-white/20 text-xs font-bold text-white focus:outline-none focus:border-[#FF8A3D]"
+                  className="w-full px-3.5 py-2.5 rounded-2xl bg-[#2B4166] border border-white/20 text-xs font-bold text-white focus:outline-none focus:border-[#7D71C4]"
                 >
                   {ticketType === 'safety' ? (
                     <>
@@ -259,7 +259,7 @@ export default function SafetyReportTab({
 
               {/* Urgency */}
               <div>
-                <label className="block text-xs font-extrabold text-[#A9C6C1] mb-1.5">
+                <label className="block text-xs font-extrabold text-[#DCE8FF] mb-1.5">
                   3. Öncelik Seviyesi:
                 </label>
                 <div className="grid grid-cols-3 gap-2">
@@ -295,7 +295,7 @@ export default function SafetyReportTab({
 
               {/* Description */}
               <div>
-                <label className="block text-xs font-extrabold text-[#A9C6C1] mb-1">
+                <label className="block text-xs font-extrabold text-[#DCE8FF] mb-1">
                   4. Kısa Açıklama:
                 </label>
                 <textarea
@@ -307,12 +307,12 @@ export default function SafetyReportTab({
                       ? 'Örn: Coffee Hub önündeki masalarda dışarıdan gelen bir kişi öğrencileri rahatsız ediyor, güvenlik devriyesi yönlendirilebilir mi?'
                       : 'Örn: A-Blok 2. kat yürüyen merdiven durdu veya A-304 amfisinde projektör kablosu çalışmıyor.'
                   }
-                  className="w-full p-3.5 rounded-2xl bg-[#0F2422] border border-white/20 text-xs text-white placeholder:text-white/50 focus:outline-none focus:border-[#FF8A3D]"
+                  className="w-full p-3.5 rounded-2xl bg-[#2B4166] border border-white/20 text-xs text-white placeholder:text-white/50 focus:outline-none focus:border-[#7D71C4]"
                 />
               </div>
 
-              <div className="p-2.5 rounded-2xl bg-white/10 border border-white/15 text-[11px] text-[#A9C6C1] flex items-center gap-2">
-                <Lock className="w-4 h-4 text-[#FF8A3D] shrink-0" />
+              <div className="p-2.5 rounded-2xl bg-white/10 border border-white/15 text-[11px] text-[#DCE8FF] flex items-center gap-2">
+                <Lock className="w-4 h-4 text-[#7D71C4] shrink-0" />
                 <span>
                   KVKK Koruması: Adınız diğer öğrencilere{' '}
                   <strong className="text-white">gizli (anonim)</strong> tutulur; sadece yetkili ABÜ birimi görebilir.
@@ -328,7 +328,7 @@ export default function SafetyReportTab({
 
               <button
                 type="submit"
-                className="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-rose-600 to-[#FF8A3D] hover:from-rose-700 hover:to-[#E66B1F] text-white font-black text-xs sm:text-sm shadow-lg flex items-center justify-center gap-2 transition"
+                className="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-[#E26B82] to-[#F08B74] hover:from-[#D15971] hover:to-[#DF7862] text-white font-black text-xs sm:text-sm shadow-lg flex items-center justify-center gap-2 transition"
               >
                 <Send className="w-4 h-4" />
                 <span>
@@ -340,9 +340,9 @@ export default function SafetyReportTab({
             </form>
 
             {/* Security Hotline */}
-            <div className="pt-3 border-t border-white/15 flex flex-wrap items-center justify-between gap-2 text-xs text-[#A9C6C1]">
+            <div className="pt-3 border-t border-white/15 flex flex-wrap items-center justify-between gap-2 text-xs text-[#DCE8FF]">
               <span className="flex items-center gap-1.5 font-bold">
-                <PhoneCall className="w-4 h-4 text-[#FF8A3D]" />
+                <PhoneCall className="w-4 h-4 text-[#7D71C4]" />
                 ABÜ Güvenlik & Danışma:
               </span>
               <span className="font-black text-white bg-white/15 px-3 py-1 rounded-full">
@@ -357,15 +357,15 @@ export default function SafetyReportTab({
           <div className="glass-card rounded-[32px] p-5 sm:p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h3 className="text-base sm:text-lg font-black text-[#142E2C]">
+                <h3 className="text-base sm:text-lg font-black text-[#36517D]">
                   Canlı Kampüs Bildirim & Çözüm Akışı ({visibleReports.length})
                 </h3>
-                <p className="text-xs text-[#3A5A58] font-medium">
+                <p className="text-xs text-[#5B6E8C] font-medium">
                   Güvenlik onaylı uyarılar ve teknik bakım taleplerinin anlık durumu
                 </p>
               </div>
 
-              <div className="flex items-center gap-1 bg-[#142E2C]/10 p-1 rounded-2xl">
+              <div className="flex items-center gap-1 bg-[#36517D]/10 p-1 rounded-2xl">
                 {[
                   { id: 'all', label: 'Tümü' },
                   { id: 'safety', label: '🛡️ Güvenlik' },
@@ -377,8 +377,8 @@ export default function SafetyReportTab({
                     onClick={() => setFilterType(f.id)}
                     className={`px-3 py-1.5 rounded-xl text-xs font-black transition ${
                       filterType === f.id
-                        ? 'bg-[#142E2C] text-white shadow-sm'
-                        : 'text-[#142E2C] hover:bg-white'
+                        ? 'bg-[#36517D] text-white shadow-sm'
+                        : 'text-[#36517D] hover:bg-white'
                     }`}
                   >
                     {f.label}
@@ -396,16 +396,16 @@ export default function SafetyReportTab({
               }`}
             >
               <div>
-                <p className="text-xs font-black text-[#142E2C]">
+                <p className="text-xs font-black text-[#36517D]">
                   {escalatorState.isWorking
                     ? '✅ A-Blok Yürüyen Merdivenler Aktif Çalışıyor'
                     : '🛠️ A-Blok Yürüyen Merdivenler Bakımda (Teknik Ekip Yönlendirildi)'}
                 </p>
-                <p className="text-[11px] text-[#3A5A58] font-semibold mt-0.5">
+                <p className="text-[11px] text-[#5B6E8C] font-semibold mt-0.5">
                   {escalatorState.note}
                 </p>
               </div>
-              <span className="px-3 py-1 rounded-full bg-[#142E2C] text-white text-[11px] font-black">
+              <span className="px-3 py-1 rounded-full bg-[#36517D] text-white text-[11px] font-black">
                 {escalatorState.assignedTeam}
               </span>
             </div>
@@ -421,7 +421,7 @@ export default function SafetyReportTab({
                       rep.isResolved
                         ? 'bg-emerald-500/10 border-emerald-500/30'
                         : rep.isApprovedForStudents
-                        ? 'bg-white border-[#142E2C]/15 shadow-sm'
+                        ? 'bg-white border-[#36517D]/15 shadow-sm'
                         : 'bg-amber-500/10 border-amber-500/40'
                     }`}
                   >
@@ -453,20 +453,20 @@ export default function SafetyReportTab({
                           </span>
                         )}
 
-                        <span className="px-2.5 py-1 rounded-full bg-[#142E2C] text-white text-[11px] font-extrabold">
+                        <span className="px-2.5 py-1 rounded-full bg-[#36517D] text-white text-[11px] font-extrabold">
                           📍 {rep.location}
                         </span>
                       </div>
-                      <span className="text-xs font-bold text-[#3A5A58]">
+                      <span className="text-xs font-bold text-[#5B6E8C]">
                         {rep.time}
                       </span>
                     </div>
 
                     <div>
-                      <h4 className="text-sm font-black text-[#142E2C]">
+                      <h4 className="text-sm font-black text-[#36517D]">
                         {rep.category}
                       </h4>
-                      <p className="text-xs sm:text-sm text-[#1D3534] leading-relaxed mt-1">
+                      <p className="text-xs sm:text-sm text-[#2C4369] leading-relaxed mt-1">
                         {rep.description}
                       </p>
                     </div>
@@ -482,8 +482,8 @@ export default function SafetyReportTab({
                               completed
                                 ? idx === 2
                                   ? 'bg-emerald-600 text-white border-emerald-600'
-                                  : 'bg-[#142E2C] text-white border-[#142E2C]'
-                                : 'bg-[#F6FAF9] text-[#3A5A58] border-[#DCEAE7]'
+                                  : 'bg-[#36517D] text-white border-[#36517D]'
+                                : 'bg-[#F6F8FF] text-[#5B6E8C] border-[#DCE5F5]'
                             }`}
                           >
                             {st.label}
@@ -492,15 +492,15 @@ export default function SafetyReportTab({
                       })}
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#142E2C]/10 text-xs">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#36517D]/10 text-xs">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="font-bold text-[#3A5A58] inline-flex items-center gap-1">
-                          <Lock className="w-3.5 h-3.5 text-[#142E2C]" />
+                        <span className="font-bold text-[#5B6E8C] inline-flex items-center gap-1">
+                          <Lock className="w-3.5 h-3.5 text-[#36517D]" />
                           <span>
                             Bildiren: Anonim ABÜ Öğrencisi (KVKK Korumalı)
                           </span>
                         </span>
-                        <span className="px-2 py-0.5 rounded-full bg-[#142E2C]/10 text-[#142E2C] text-[10px] font-black">
+                        <span className="px-2 py-0.5 rounded-full bg-[#36517D]/10 text-[#36517D] text-[10px] font-black">
                           🏢 {rep.assignedUnit}
                         </span>
                       </div>
@@ -508,7 +508,7 @@ export default function SafetyReportTab({
                       <button
                         type="button"
                         onClick={() => onConfirmSafetyReport(rep.id)}
-                        className="px-3 py-1.5 rounded-full bg-[#142E2C]/10 hover:bg-[#142E2C] hover:text-white text-[#142E2C] text-[11px] font-extrabold inline-flex items-center gap-1 transition"
+                        className="px-3 py-1.5 rounded-full bg-[#36517D]/10 hover:bg-[#36517D] hover:text-white text-[#36517D] text-[11px] font-extrabold inline-flex items-center gap-1 transition"
                       >
                         <Eye className="w-3.5 h-3.5" />
                         <span>Ben de Doğruluyorum ({rep.confirmedCount})</span>

@@ -58,12 +58,12 @@ export const AVAILABLE_TITLE_BADGES = [
   {
     id: 'badge-mis-pres',
     label: 'MIS Topluluğu Başkanı',
-    color: 'bg-[#FF8A3D] text-white border-[#FF8A3D]',
+    color: 'bg-[#7D71C4] text-white border-[#7D71C4]',
   },
   {
     id: 'badge-ieee-social',
     label: 'IEEE Sosyal Medya Ekibi Üyesi',
-    color: 'bg-[#142E2C] text-[#A9C6C1] border-[#3A5A58]',
+    color: 'bg-[#36517D] text-[#DCE8FF] border-[#5B6E8C]',
   },
   {
     id: 'badge-cinema-coord',
@@ -343,7 +343,7 @@ export const INITIAL_GARDEN_DEALS = [
     id: 'deal-1',
     vendor: 'Coffee Hub',
     vendorBadge: '☕ Coffee Hub Bahçe',
-    vendorColor: 'from-[#142E2C] to-[#2B524F]',
+    vendorColor: 'from-[#436294] to-[#5E7EB3]',
     accentTag: '%50 İNDİRİM',
     title: 'İkinci Kahve %50 İndirimli / Sandviç + Americano 140 TL',
     description:
@@ -356,7 +356,7 @@ export const INITIAL_GARDEN_DEALS = [
     id: 'deal-2',
     vendor: 'MigrosJet',
     vendorBadge: '🛒 MigrosJet Kampüs',
-    vendorColor: 'from-[#FF8A3D] to-[#D95B16]',
+    vendorColor: 'from-[#7E72C4] to-[#6356AC]',
     accentTag: '2 AL 1 ÖDE',
     title: 'Öğrenci Kartına Özel Soğuk Kahve ve Atıştırmalıklarda 2 Al 1 Öde',
     description:
@@ -369,7 +369,7 @@ export const INITIAL_GARDEN_DEALS = [
     id: 'deal-3',
     vendor: 'Coffee Hub',
     vendorBadge: '☕ Coffee Hub Bahçe',
-    vendorColor: 'from-[#294A48] to-[#3A5A58]',
+    vendorColor: 'from-[#5A75A8] to-[#7B74C4]',
     accentTag: 'TERMOS FIRSATI',
     title: 'Kendi Termosunu Getirene Filtre Kahve Dolumu 55 TL',
     description:
@@ -382,7 +382,7 @@ export const INITIAL_GARDEN_DEALS = [
     id: 'deal-4',
     vendor: 'MigrosJet',
     vendorBadge: '🛒 MigrosJet Kampüs',
-    vendorColor: 'from-[#E07026] to-[#B84A0E]',
+    vendorColor: 'from-[#7B92CE] to-[#5C72B4]',
     accentTag: 'SABAH MENÜSÜ',
     title: 'Fırından Sıcak Kruvasan + Kutu İçecek 65 TL',
     description:
@@ -475,7 +475,7 @@ export const INITIAL_SAFETY_REPORTS = [
     location: 'A-Blok Derslikler / Amfiler',
     category: 'Teknik Arıza • Amfi A-304 Projektör & Priz Bakımı',
     urgency: 'Bilgilendirme ℹ️',
-    urgencyColor: 'bg-[#142E2C] text-white',
+    urgencyColor: 'bg-[#36517D] text-white',
     description:
       'A-304 amfisindeki arka sıra duvar prizleri ve HDMI bağlantı kablosu teknik ekip tarafından yenilendi.',
     reportedBy: 'Caner Yıldız',
@@ -581,7 +581,7 @@ export const INITIAL_STUDENTS = [
     grade: '3. Sınıf',
     status: 'Kütüphanede',
     titleBadges: ['MIS Topluluğu Başkanı', 'ABÜ Kampüs Temsilcisi'],
-    avatarBg: 'from-[#142E2C] to-[#3A5A58]',
+    avatarBg: 'from-[#436294] to-[#7D74C4]',
     initials: 'EN',
     bio: 'Ankara Bilim Üniversitesi MIS Topluluğu Başkanı. Veri bilimi, yazılım mimarisi ve kampüs sosyal projeleri geliştiricisi.',
     locationNote: 'ABÜ Merkez Kütüphane • 2. Kat Çalışma Alanı',
@@ -595,7 +595,7 @@ export const INITIAL_STUDENTS = [
     grade: '4. Sınıf',
     status: 'Okulda',
     titleBadges: ['IEEE Sosyal Medya Ekibi Üyesi', 'Yazılım & AI Kulübü Başkan Yrd.'],
-    avatarBg: 'from-[#FF8A3D] to-[#D95B16]',
+    avatarBg: 'from-[#7E72C4] to-[#6356AC]',
     initials: 'MD',
     bio: 'ABÜ IEEE Öğrenci Kolu ve AI Topluluğu aktif yöneticisi. Bahçe Coffee Hub müdavimi.',
     locationNote: 'Bahçe • Coffee Hub Önü',
@@ -697,7 +697,7 @@ export const INITIAL_CULTURE_PICKS = {
     originalTitle: 'Brave New World',
     creator: 'Aldous Huxley',
     meta: '272 Sayfa • Distopya & Felsefe • ABÜ Kütüphane Rafı: PR6015.U9',
-    coverGradient: 'from-[#142E2C] via-[#264D4A] to-[#3A5A58]',
+    coverGradient: 'from-[#36517D] via-[#264D4A] to-[#5B6E8C]',
     badgeText: 'ABÜ Kitap Kulübü Seçimi',
     discussionInfo: 'Kitap Söyleşisi: 25 Kasım Çarşamba, 17:00 • ABÜ Konferans Salonu B',
     summary:
@@ -736,7 +736,7 @@ export const INITIAL_CULTURE_PICKS = {
     originalTitle: 'Dead Poets Society (1989)',
     creator: 'Yön: Peter Weir • Başrol: Robin Williams',
     meta: '128 dk • Dram / İlham Verici • IMDb: 8.1',
-    coverGradient: 'from-[#C85A17] via-[#FF8A3D] to-[#142E2C]',
+    coverGradient: 'from-[#C85A17] via-[#7D71C4] to-[#36517D]',
     badgeText: 'ABÜ Sinema Kulübü Gösterimi',
     discussionInfo: 'Ücretsiz Gösterim: Bu Cuma 18:30 • ABÜ Amfi-1 Cep Sineması',
     summary:
@@ -1068,7 +1068,7 @@ export const INITIAL_ANNOUNCEMENTS = [
   {
     id: 'ann-1',
     category: 'ABÜ Rektörlük',
-    badgeColor: 'bg-[#142E2C] text-white',
+    badgeColor: 'bg-[#36517D] text-white',
     title: 'Ankara Bilim Üniversitesi Vize Haftası Kütüphane Saatleri ve Bahçe Etkinlik Alanı Düzenlemesi',
     department: 'ABÜ Rektörlük & Öğrenci Dekanlığı',
     date: '3 Kasım 2026',
@@ -1082,7 +1082,7 @@ export const INITIAL_ANNOUNCEMENTS = [
   {
     id: 'ann-2',
     category: 'Konferans',
-    badgeColor: 'bg-[#FF8A3D] text-white',
+    badgeColor: 'bg-[#7D71C4] text-white',
     title: 'ABÜ MIS & IEEE Ortak Zirvesi: Üretken Yapay Zeka ve Dijital Dönüşüm Günleri',
     department: 'Yönetim Bilişim Sistemleri (MIS) & IEEE ABÜ',
     date: '11 Kasım 2026 Çarşamba',
@@ -1139,7 +1139,7 @@ export const SOCIAL_CALENDAR_EVENTS = [
     description:
       'Balkabağı dekorları, kostüm yarışması, Coffee Hub sıcak tarçınlı içecek ikramı ve açık havada gerilim filmi gösterimi.',
     emoji: '🎃',
-    color: 'from-[#FF8A3D] to-[#C84B15]',
+    color: 'from-[#7D71C4] to-[#C84B15]',
     bgSoft: 'bg-amber-500/15 text-amber-950 border-amber-500/30',
     attendeesCount: 285,
   },
@@ -1157,7 +1157,7 @@ export const SOCIAL_CALENDAR_EVENTS = [
     description:
       'Vize haftası öncesi stres atmak için okul müzik gruplarımızın canlı akustik performansları ve açık mikrofon etkinliği.',
     emoji: '🎸',
-    color: 'from-[#142E2C] to-[#3A5A58]',
+    color: 'from-[#436294] to-[#7D74C4]',
     bgSoft: 'bg-teal-500/15 text-teal-950 border-teal-500/30',
     attendeesCount: 194,
   },
@@ -1230,7 +1230,7 @@ export const INITIAL_CLUBS = [
     instagram: '@abumisclub',
     roomLocation: 'A-Blok Kat 2 • Topluluk Odası 204',
     icon: '💻',
-    gradient: 'from-[#142E2C] to-[#3A5A58]',
+    gradient: 'from-[#436294] to-[#7D74C4]',
     description:
       'Veri bilimi, ürün yönetimi, iş analitiği, UI/UX ve yazılım teknolojilerini iş dünyasıyla buluşturan Ankara Bilim Üniversitesi’nin öncü topluluğu.',
     events: [
@@ -1261,7 +1261,7 @@ export const INITIAL_CLUBS = [
     instagram: '@ieeeankarabilim',
     roomLocation: 'A-Blok Kat 2 • Oda 206',
     icon: '⚡',
-    gradient: 'from-[#FF8A3D] to-[#C85A17]',
+    gradient: 'from-[#7D71C4] to-[#C85A17]',
     description:
       'Computer Society, RAS, WIE ve AESS komiteleriyle hackathonlar, teknik geziler ve yapay zeka bootcamp’leri düzenleyen mühendislik topluluğu.',
     events: [
@@ -1405,7 +1405,7 @@ export const INITIAL_FEED_POSTS = [
     authorEmail: 'ecenur.ozkan@ogrenci.ankarabilim.edu.tr',
     department: 'Yönetim Bilişim Sistemleri (MIS) • 3. Sınıf',
     authorInitials: 'EN',
-    avatarBg: 'from-[#142E2C] to-[#3A5A58]',
+    avatarBg: 'from-[#436294] to-[#7D74C4]',
     authorStatus: 'Kütüphanede',
     authorBadges: ['MIS Topluluğu Başkanı', 'ABÜ Kampüs Temsilcisi'],
     mood: { emoji: '🦵', label: 'Merdiven Mağduru', color: 'bg-red-500/15 text-red-900 border-red-500/30' },
@@ -1441,7 +1441,7 @@ export const INITIAL_FEED_POSTS = [
     authorEmail: 'mert.demir@ogrenci.ankarabilim.edu.tr',
     department: 'Yazılım Mühendisliği • 4. Sınıf',
     authorInitials: 'MD',
-    avatarBg: 'from-[#FF8A3D] to-[#D95B16]',
+    avatarBg: 'from-[#7E72C4] to-[#6356AC]',
     authorStatus: 'Okulda',
     authorBadges: ['IEEE Sosyal Medya Ekibi Üyesi', 'Yazılım & AI Kulübü Başkan Yrd.'],
     mood: { emoji: '☕', label: 'Coffee Hub Molasında', color: 'bg-orange-500/15 text-orange-900 border-orange-500/30' },

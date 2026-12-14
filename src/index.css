@@ -5,9 +5,13 @@
 @layer base {
   html,
   body {
-    background: linear-gradient(155deg, #3A5A58 0%, #527973 48%, #1D3534 100%);
+    background:
+      radial-gradient(circle at 12% 10%, rgba(169, 206, 255, 0.45) 0%, transparent 45%),
+      radial-gradient(circle at 88% 14%, rgba(206, 193, 255, 0.48) 0%, transparent 42%),
+      radial-gradient(circle at 50% 92%, rgba(214, 232, 255, 0.42) 0%, transparent 50%),
+      linear-gradient(155deg, #EAF3FF 0%, #F3F0FF 52%, #FAF9FF 100%);
     background-attachment: fixed;
-    color: #142E2C;
+    color: #233554;
     min-height: 100vh;
     -webkit-tap-highlight-color: transparent;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
@@ -15,24 +19,24 @@
 }
 
 @layer components {
-  /* Crisp, Clean Light Card Surface (No Blur / No Dark Overlay) */
+  /* Crisp, Airy Pastel Card Surface (Zero Blur, Soft Sky Border) */
   .glass-card {
-    background: #F6FAF9;
-    border: 1px solid #D5E4E1;
-    box-shadow: 0 12px 30px -8px rgba(15, 36, 34, 0.14);
-  }
-
-  /* Clean Inner Tile Surface (No Blur) */
-  .glass-tile {
     background: #FFFFFF;
-    border: 1px solid #DCEAE7;
+    border: 1px solid #DCE5F5;
+    box-shadow: 0 12px 30px -10px rgba(67, 98, 148, 0.13);
   }
 
-  /* Deep Petrol Solid Card (No Blur / No Darkening) */
+  /* Soft Cloud Inner Tile */
+  .glass-tile {
+    background: #F6F8FF;
+    border: 1px solid #E3E9F8;
+  }
+
+  /* Serene Sky-Indigo & Soft Lavender Hero Surface */
   .glass-petrol {
-    background: linear-gradient(145deg, #142E2C 0%, #1D3534 100%);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    box-shadow: 0 16px 36px -10px rgba(9, 22, 21, 0.35);
+    background: linear-gradient(135deg, #436294 0%, #5B78B4 55%, #8477CC 100%);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 0 16px 36px -10px rgba(67, 98, 148, 0.28);
   }
 }
 
@@ -41,7 +45,7 @@
   padding-bottom: env(safe-area-inset-bottom, 0.75rem);
 }
 
-/* Custom sleek scrollbar */
+/* Custom sleek pastel scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -52,10 +56,10 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(20, 46, 44, 0.28);
+  background: rgba(91, 110, 140, 0.26);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(20, 46, 44, 0.48);
+  background: rgba(67, 98, 148, 0.48);
 }

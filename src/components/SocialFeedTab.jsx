@@ -44,7 +44,7 @@ export default function SocialFeedTab({
       authorEmail: currentUser.email,
       department: `${currentUser.department} • ${currentUser.grade || 'Lisans'}`,
       authorInitials: currentUser.initials,
-      avatarBg: currentUser.avatarBg || 'from-[#142E2C] to-[#3A5A58]',
+      avatarBg: currentUser.avatarBg || 'from-[#436294] to-[#7D74C4]',
       authorStatus: currentUser.status,
       authorBadges: currentUser.titleBadges || [],
       mood: selectedMood,
@@ -105,14 +105,14 @@ export default function SocialFeedTab({
         <section className="glass-card rounded-[32px] p-5 space-y-4">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-2xl bg-[#142E2C] text-[#FF8A3D] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-2xl bg-[#36517D] text-[#E6E2FF] flex items-center justify-center shrink-0">
                 <PenLine className="w-5 h-5" />
               </div>
               <div>
-                <h2 className="text-sm sm:text-base font-black text-[#142E2C]">
+                <h2 className="text-sm sm:text-base font-black text-[#36517D]">
                   ABÜ Sosyal Akış & Blog Paylaş
                 </h2>
-                <p className="text-xs text-[#3A5A58] font-medium">
+                <p className="text-xs text-[#5B6E8C] font-medium">
                   Görev rozetlerin ve duygu durumunla ortak ağda paylaş
                 </p>
               </div>
@@ -122,13 +122,13 @@ export default function SocialFeedTab({
           {/* Active User Title Badges Preview */}
           {currentUser.titleBadges?.length > 0 && (
             <div className="flex flex-wrap items-center gap-1.5 p-2.5 rounded-2xl glass-tile">
-              <span className="text-[10px] font-black uppercase text-[#3A5A58] mr-1">
+              <span className="text-[10px] font-black uppercase text-[#5B6E8C] mr-1">
                 Aktif Unvanların:
               </span>
               {currentUser.titleBadges.map((badge) => (
                 <span
                   key={badge}
-                  className="px-2.5 py-0.5 rounded-full bg-[#FF8A3D] text-white text-[10px] font-black"
+                  className="px-2.5 py-0.5 rounded-full bg-[#7D71C4] text-white text-[10px] font-black"
                 >
                   🏅 {badge}
                 </span>
@@ -138,8 +138,8 @@ export default function SocialFeedTab({
 
           <form onSubmit={handlePublishPost} className="space-y-3">
             <div>
-              <label className="block text-[11px] font-black uppercase tracking-wider text-[#3A5A58] mb-1.5 flex items-center gap-1">
-                <SmilePlus className="w-3.5 h-3.5 text-[#FF8A3D]" />
+              <label className="block text-[11px] font-black uppercase tracking-wider text-[#5B6E8C] mb-1.5 flex items-center gap-1">
+                <SmilePlus className="w-3.5 h-3.5 text-[#7D71C4]" />
                 <span>Duygu Durumu Seç:</span>
               </label>
               <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
@@ -152,8 +152,8 @@ export default function SocialFeedTab({
                       onClick={() => setSelectedMood(mood)}
                       className={`px-3 py-1.5 rounded-2xl border text-xs font-extrabold whitespace-nowrap flex items-center gap-1.5 transition ${
                         active
-                          ? 'bg-[#142E2C] text-white border-[#142E2C] shadow-sm'
-                          : 'bg-white/75 text-[#142E2C] border-[#142E2C]/15 hover:bg-white'
+                          ? 'bg-[#36517D] text-white border-[#36517D] shadow-sm'
+                          : 'bg-white/75 text-[#36517D] border-[#36517D]/15 hover:bg-white'
                       }`}
                     >
                       <span>{mood.emoji}</span>
@@ -169,7 +169,7 @@ export default function SocialFeedTab({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Blog Başlığı (Örn: Bahçede Coffee Hub Molası & MIS Zirvesi...)"
-              className="w-full px-3.5 py-2.5 rounded-2xl bg-white/85 border border-[#142E2C]/15 text-xs font-bold text-[#142E2C]"
+              className="w-full px-3.5 py-2.5 rounded-2xl bg-white/85 border border-[#36517D]/15 text-xs font-bold text-[#36517D]"
             />
 
             <textarea
@@ -177,22 +177,22 @@ export default function SocialFeedTab({
               value={content}
               onChange={(e) => setContent(e.target.value)}
               placeholder={`ABÜ kampüsünde bugün neler oluyor, ${currentUser.name.split(' ')[0]}?`}
-              className="w-full p-3.5 rounded-2xl bg-white/85 border border-[#142E2C]/15 text-xs text-[#142E2C]"
+              className="w-full p-3.5 rounded-2xl bg-white/85 border border-[#36517D]/15 text-xs text-[#36517D]"
             />
 
             <div className="relative">
-              <Hash className="w-3.5 h-3.5 text-[#3A5A58] absolute left-3 top-1/2 -translate-y-1/2" />
+              <Hash className="w-3.5 h-3.5 text-[#5B6E8C] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={tagInput}
                 onChange={(e) => setTagInput(e.target.value)}
-                className="w-full pl-8 pr-3 py-2 rounded-2xl bg-white/85 border border-[#142E2C]/15 text-[11px] font-bold text-[#142E2C]"
+                className="w-full pl-8 pr-3 py-2 rounded-2xl bg-white/85 border border-[#36517D]/15 text-[11px] font-bold text-[#36517D]"
               />
             </div>
 
             <button
               type="submit"
-              className="w-full py-3 px-4 rounded-2xl bg-[#FF8A3D] hover:bg-[#E66B1F] text-white text-xs font-black shadow-md flex items-center justify-center gap-2 transition"
+              className="w-full py-3 px-4 rounded-2xl bg-[#7D71C4] hover:bg-[#675AB2] text-white text-xs font-black shadow-md flex items-center justify-center gap-2 transition"
             >
               <Sparkles className="w-4 h-4" />
               <span>ABÜ Ortak Kampüs Akışında Paylaş</span>
@@ -209,8 +209,8 @@ export default function SocialFeedTab({
             onClick={() => setMoodFilter('Tümü')}
             className={`px-3.5 py-1.5 rounded-full text-xs font-black whitespace-nowrap border transition ${
               moodFilter === 'Tümü'
-                ? 'bg-[#142E2C] text-white border-[#142E2C]'
-                : 'bg-white/80 text-[#142E2C] border-white/60'
+                ? 'bg-[#36517D] text-white border-[#36517D]'
+                : 'bg-white/80 text-[#36517D] border-white/60'
             }`}
           >
             🌐 Tüm Akış ({posts.length})
@@ -222,8 +222,8 @@ export default function SocialFeedTab({
               onClick={() => setMoodFilter(m.label)}
               className={`px-3 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap border transition ${
                 moodFilter === m.label
-                  ? 'bg-[#FF8A3D] text-white border-[#FF8A3D]'
-                  : 'bg-white/80 text-[#142E2C] border-white/60'
+                  ? 'bg-[#7D71C4] text-white border-[#7D71C4]'
+                  : 'bg-white/80 text-[#36517D] border-white/60'
               }`}
             >
               {m.emoji} {m.label}
@@ -259,14 +259,14 @@ export default function SocialFeedTab({
                   >
                     <div
                       className={`w-11 h-11 rounded-2xl bg-gradient-to-br ${
-                        post.avatarBg || 'from-[#142E2C] to-[#3A5A58]'
+                        post.avatarBg || 'from-[#436294] to-[#7D74C4]'
                       } text-white font-black text-sm flex items-center justify-center shrink-0 shadow-sm`}
                     >
                       {post.authorInitials}
                     </div>
                     <div>
                       <div className="flex items-center gap-1.5 flex-wrap">
-                        <h3 className="text-xs sm:text-sm font-black text-[#142E2C] group-hover:text-[#FF8A3D] transition">
+                        <h3 className="text-xs sm:text-sm font-black text-[#36517D] group-hover:text-[#7D71C4] transition">
                           {post.authorName}
                         </h3>
                         <span
@@ -285,8 +285,8 @@ export default function SocialFeedTab({
                               key={badge}
                               className={`px-2.5 py-0.5 rounded-full text-[10px] font-black ${
                                 idx === 0
-                                  ? 'bg-[#FF8A3D] text-white'
-                                  : 'bg-[#142E2C] text-[#A9C6C1]'
+                                  ? 'bg-[#7D71C4] text-white'
+                                  : 'bg-[#36517D] text-[#DCE8FF]'
                               }`}
                             >
                               🏅 {badge}
@@ -295,7 +295,7 @@ export default function SocialFeedTab({
                         </div>
                       )}
 
-                      <p className="text-[11px] text-[#3A5A58] font-medium mt-0.5">
+                      <p className="text-[11px] text-[#5B6E8C] font-medium mt-0.5">
                         {post.department} • {post.createdAt}
                       </p>
                     </div>
@@ -313,11 +313,11 @@ export default function SocialFeedTab({
 
                 <div className="space-y-1.5">
                   {post.title && (
-                    <h4 className="text-sm sm:text-base font-black text-[#142E2C]">
+                    <h4 className="text-sm sm:text-base font-black text-[#36517D]">
                       {post.title}
                     </h4>
                   )}
-                  <p className="text-xs sm:text-sm text-[#1D3534] leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#2C4369] leading-relaxed">
                     {post.content}
                   </p>
                 </div>
@@ -327,7 +327,7 @@ export default function SocialFeedTab({
                     {post.tags.map((tag, i) => (
                       <span
                         key={i}
-                        className="px-2.5 py-0.5 rounded-lg bg-[#142E2C]/10 text-[#142E2C] text-[11px] font-extrabold"
+                        className="px-2.5 py-0.5 rounded-lg bg-[#36517D]/10 text-[#36517D] text-[11px] font-extrabold"
                       >
                         {tag}
                       </span>
@@ -335,7 +335,7 @@ export default function SocialFeedTab({
                   </div>
                 )}
 
-                <div className="pt-2.5 border-t border-[#142E2C]/10 flex items-center justify-between">
+                <div className="pt-2.5 border-t border-[#36517D]/10 flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
@@ -343,7 +343,7 @@ export default function SocialFeedTab({
                       className={`px-3.5 py-1.5 rounded-2xl text-xs font-black inline-flex items-center gap-1.5 border transition ${
                         post.likedByMe
                           ? 'bg-rose-600 text-white border-rose-600 shadow-sm'
-                          : 'bg-white/75 text-[#142E2C] border-[#142E2C]/15'
+                          : 'bg-white/75 text-[#36517D] border-[#36517D]/15'
                       }`}
                     >
                       <Heart
@@ -357,14 +357,14 @@ export default function SocialFeedTab({
                     <button
                       type="button"
                       onClick={() => toggleCommentsSection(post.id)}
-                      className="px-3.5 py-1.5 rounded-2xl bg-white/75 text-[#142E2C] border border-[#142E2C]/15 text-xs font-black inline-flex items-center gap-1.5"
+                      className="px-3.5 py-1.5 rounded-2xl bg-white/75 text-[#36517D] border border-[#36517D]/15 text-xs font-black inline-flex items-center gap-1.5"
                     >
-                      <MessageCircle className="w-4 h-4 text-[#FF8A3D]" />
+                      <MessageCircle className="w-4 h-4 text-[#7D71C4]" />
                       <span>{post.comments.length} Yorum</span>
                     </button>
                   </div>
 
-                  <span className="text-[10px] font-bold text-[#3A5A58]">
+                  <span className="text-[10px] font-bold text-[#5B6E8C]">
                     ABÜ Ortak Ağda Açık
                   </span>
                 </div>
@@ -380,23 +380,23 @@ export default function SocialFeedTab({
                           >
                             <div className="flex items-center justify-between gap-2 flex-wrap">
                               <div className="flex items-center gap-1.5 flex-wrap">
-                                <span className="font-black text-[#142E2C]">
+                                <span className="font-black text-[#36517D]">
                                   {c.authorName}
                                 </span>
                                 {c.authorBadge && (
-                                  <span className="px-2 py-0.5 rounded-full bg-[#FF8A3D] text-white text-[9px] font-black">
+                                  <span className="px-2 py-0.5 rounded-full bg-[#7D71C4] text-white text-[9px] font-black">
                                     🏅 {c.authorBadge}
                                   </span>
                                 )}
-                                <span className="text-[10px] text-[#3A5A58]">
+                                <span className="text-[10px] text-[#5B6E8C]">
                                   ({c.department})
                                 </span>
                               </div>
-                              <span className="text-[10px] text-[#3A5A58]">
+                              <span className="text-[10px] text-[#5B6E8C]">
                                 {c.time}
                               </span>
                             </div>
-                            <p className="text-[#1D3534]">{c.text}</p>
+                            <p className="text-[#2C4369]">{c.text}</p>
                           </div>
                         ))}
                       </div>
@@ -419,12 +419,12 @@ export default function SocialFeedTab({
                           }
                         }}
                         placeholder="Yorum bırak..."
-                        className="flex-1 px-3.5 py-2 rounded-2xl bg-white/85 border border-[#142E2C]/15 text-xs text-[#142E2C]"
+                        className="flex-1 px-3.5 py-2 rounded-2xl bg-white/85 border border-[#36517D]/15 text-xs text-[#36517D]"
                       />
                       <button
                         type="button"
                         onClick={() => handleCommentSubmit(post.id)}
-                        className="p-2.5 rounded-2xl bg-[#142E2C] hover:bg-[#FF8A3D] text-white transition"
+                        className="p-2.5 rounded-2xl bg-[#36517D] hover:bg-[#7D71C4] text-white transition"
                       >
                         <Send className="w-4 h-4" />
                       </button>
