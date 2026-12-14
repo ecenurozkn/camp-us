@@ -13,6 +13,7 @@ import {
   Coffee,
   Eye,
   ArrowLeftRight,
+  LogOut,
 } from 'lucide-react';
 import { CAMPUS_STATUS_MODES } from '../data/mockCampusData';
 
@@ -30,6 +31,7 @@ export default function SksAdminPanel({
   onChangeCampusMode,
   onUpdateEscalator,
   onSwitchToStudentRole,
+  onAdminLogout,
 }) {
   const pendingApprovalCount = safetyReports.filter(
     (r) => !r.isApprovedForStudents && !r.isResolved
@@ -62,14 +64,25 @@ export default function SksAdminPanel({
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={onSwitchToStudentRole}
-            className="px-5 py-3 rounded-full bg-white hover:bg-[#FF8A3D] text-[#142E2C] hover:text-white text-xs sm:text-sm font-black inline-flex items-center gap-2 shrink-0 self-start md:self-center shadow-lg transition"
-          >
-            <ArrowLeftRight className="w-4 h-4" />
-            <span>Öğrenci Görünümüne Dön & Sonucu Gör</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2 shrink-0 self-start md:self-center">
+            <button
+              type="button"
+              onClick={onSwitchToStudentRole}
+              className="px-4 py-3 rounded-full bg-white hover:bg-[#FF8A3D] text-[#142E2C] hover:text-white text-xs sm:text-sm font-black inline-flex items-center gap-2 shadow-lg transition"
+            >
+              <ArrowLeftRight className="w-4 h-4" />
+              <span>Öğrenci Görünümüne Dön</span>
+            </button>
+            <button
+              type="button"
+              onClick={onAdminLogout}
+              className="px-4 py-3 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-black inline-flex items-center gap-1.5 shadow-lg transition"
+              title="Yönetim oturumunu kapat ve şifre kilidini etkinleştir"
+            >
+              <LogOut className="w-4 h-4" />
+              <span>Yönetim Çıkış</span>
+            </button>
+          </div>
         </div>
 
         {/* 4 EXECUTIVE KPI CARDS */}

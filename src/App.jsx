@@ -40,6 +40,7 @@ import LibraryTab from './components/LibraryTab';
 import CafeteriaTab from './components/CafeteriaTab';
 import SafetyReportTab from './components/SafetyReportTab';
 import SksAdminPanel from './components/SksAdminPanel';
+import SksAdminLoginModal from './components/SksAdminLoginModal';
 import CampusNetworkModal from './components/CampusNetworkModal';
 import CafeteriaModal from './components/CafeteriaModal';
 import EmergencyInfirmaryModal from './components/EmergencyInfirmaryModal';
@@ -114,8 +115,10 @@ export default function App() {
     loadFromStorage(STORAGE_KEYS.LUNCH_BREAK, true)
   );
 
-  // Role Toggle: 'student' | 'admin' (SKS / Yönetim Paneli)
+  // Role Toggle: 'student' | 'admin' (SKS / Yönetim Paneli — protected by credentials)
   const [userRole, setUserRole] = useState('student');
+  const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(false);
+  const [adminLoginModalOpen, setAdminLoginModalOpen] = useState(false);
 
   // Active Navigation Tab (5 main tabs + 'safety' quick access)
   const [activeTab, setActiveTab] = useState('dashboard');
@@ -235,6 +238,26 @@ export default function App() {
       );
     } catch {}
   }, [isLunchBreakActive]);
+
+  // Open SKS Admin Panel (prompts login if not authenticated)
+  const handleRequestAdminAccess = () => {
+    if (isAdminAuthenticated) {
+      setUserRole('admin');
+    } else {
+      setAdminLoginModalOpen(true);
+    }
+  };
+
+  const handleAdminLoginSuccess = () => {
+    setIsAdminAuthenticated(true);
+    setAdminLoginModalOpen(false);
+    setUserRole('admin');
+  };
+
+  const handleAdminLogout = () => {
+    setIsAdminAuthenticated(false);
+    setUserRole('student');
+  };
 
   // Navigation helper supporting deep sub-view links
   const handleNavigateTab = (tabId, subView) => {
@@ -542,6 +565,8 @@ export default function App() {
     setAnnouncements(INITIAL_ANNOUNCEMENTS);
     setCourses(INITIAL_COURSE_SCHEDULE);
     setIsLunchBreakActive(true);
+    setIsAdminAuthenticated(false);
+    setAdminLoginModalOpen(false);
     setUserRole('student');
     setActiveTab('dashboard');
   };
@@ -635,18 +660,22 @@ export default function App() {
 
         {/* Right: Quick Action Pills (Role Toggle, Safety & Issue Center, Emergency Infirmary, Status) */}
         <div className="flex items-center gap-1.5 flex-wrap shrink-0">
-          {/* 👔 ONE-CLICK ROLE SWITCHER: ÖĞRENCİ ↔ SKS / YÖNETİM */}
+          {/* 👔 ONE-CLICK ROLE SWITCHER: ÖĞRENCİ ↔ SKS / YÖNETİM (AUTH PROTECTED) */}
           <button
             type="button"
-            onClick={() =>
-              setUserRole((prev) => (prev === 'student' ? 'admin' : 'student'))
-            }
+            onClick={() => {
+              if (userRole === 'admin') {
+                setUserRole('student');
+              } else {
+                handleRequestAdminAccess();
+              }
+            }}
             className={`px-3 py-2 rounded-full text-xs font-black inline-flex items-center gap-1.5 shadow-sm transition border ${
               userRole === 'admin'
                 ? 'bg-[#FF8A3D] text-white border-[#FF8A3D]'
                 : 'bg-[#142E2C] hover:bg-[#1D3534] text-white border-[#142E2C]'
             }`}
-            title="Sunum Demo Anahtarı: Öğrenci ↔ SKS/Yönetim Paneli"
+            title="ABÜ SKS / Yönetim Paneli Girişi"
           >
             <Briefcase className="w-3.5 h-3.5 text-[#FF8A3D]" />
             <span>{userRole === 'admin' ? '🎓 Öğrenci Modu' : '👔 SKS / Yönetim'}</span>
@@ -720,7 +749,11 @@ export default function App() {
           {/* Logout */}
           <button
             type="button"
-            onClick={() => setCurrentUser(null)}
+            onClick={() => {
+              setIsAdminAuthenticated(false);
+              setUserRole('student');
+              setCurrentUser(null);
+            }}
             className="w-9 h-9 rounded-full bg-rose-500/15 hover:bg-rose-600 hover:text-white text-rose-800 flex items-center justify-center border border-rose-500/25 transition"
             title="ABÜ Öğrenci Hesabı Değiştir"
           >
@@ -731,7 +764,7 @@ export default function App() {
 
       {/* MAIN CONTENT AREA */}
       <main className="flex-1 pt-1">
-        {userRole === 'admin' ? (
+        {userRole === 'admin' && isAdminAuthenticated ? (
           <SksAdminPanel
             safetyReports={safetyReports}
             proposals={proposals}
@@ -746,6 +779,7 @@ export default function App() {
             onChangeCampusMode={handleChangeCampusMode}
             onUpdateEscalator={handleUpdateEscalator}
             onSwitchToStudentRole={() => setUserRole('student')}
+            onAdminLogout={handleAdminLogout}
           />
         ) : (
           <>
@@ -838,7 +872,7 @@ export default function App() {
                 escalatorState={escalatorState}
                 onAddSafetyReport={handleAddSafetyReport}
                 onConfirmSafetyReport={handleConfirmSafetyReport}
-                onSwitchToAdminRole={() => setUserRole('admin')}
+                onSwitchToAdminRole={handleRequestAdminAccess}
               />
             )}
           </>
@@ -877,6 +911,12 @@ export default function App() {
       )}
 
       {/* MODALS */}
+      <SksAdminLoginModal
+        isOpen={adminLoginModalOpen}
+        onClose={() => setAdminLoginModalOpen(false)}
+        onSuccess={handleAdminLoginSuccess}
+      />
+
       <EmergencyInfirmaryModal
         isOpen={infirmaryModalOpen}
         onClose={() => setInfirmaryModalOpen(false)}
