@@ -1,19 +1,29 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   X,
   PhoneCall,
   HeartPulse,
   MapPin,
   AlertTriangle,
-  ShieldAlert,
   CheckCircle2,
   Clock,
 } from 'lucide-react';
-import { EMERGENCY_INFIRMARY_INFO } from '../data/mockCampusData';
+import { EMERGENCY_INFIRMARY_INFO, ABU_CAMPUSES } from '../data/mockCampusData';
 
-export default function EmergencyInfirmaryModal({ isOpen, onClose, currentUser }) {
-  const [selectedSpot, setSelectedSpot] = useState('A-Blok Giriş / Merdivenler');
+export default function EmergencyInfirmaryModal({
+  activeCampusId = 'maltepe',
+  isOpen,
+  onClose,
+  currentUser,
+}) {
+  const activeCampus = ABU_CAMPUSES[activeCampusId] || ABU_CAMPUSES.maltepe;
+  const spots = activeCampus.infirmarySpots;
+  const [selectedSpot, setSelectedSpot] = useState(spots[0]);
   const [pingSent, setPingSent] = useState(false);
+
+  useEffect(() => {
+    setSelectedSpot(spots[0]);
+  }, [activeCampusId]);
 
   if (!isOpen) return null;
 
@@ -129,13 +139,7 @@ export default function EmergencyInfirmaryModal({ isOpen, onClose, currentUser }
             </div>
 
             <div className="flex items-center gap-2 overflow-x-auto pb-1">
-              {[
-                'A-Blok Giriş / Merdivenler',
-                'B-Blok Stüdyo Katı',
-                'Kampüs Bahçesi / Coffee Hub',
-                'Merkez Kütüphane',
-                'Yemekhane Katı',
-              ].map((spot) => (
+              {spots.map((spot) => (
                 <button
                   key={spot}
                   type="button"
@@ -143,7 +147,7 @@ export default function EmergencyInfirmaryModal({ isOpen, onClose, currentUser }
                   className={`px-3.5 py-2 rounded-2xl text-xs font-extrabold whitespace-nowrap border transition ${
                     selectedSpot === spot
                       ? 'bg-[#36517D] text-white border-[#36517D]'
-                      : 'bg-white/80 text-[#36517D] border-[#36517D]/15'
+                      : 'bg-white text-[#36517D] border-[#DCE5F5]'
                   }`}
                 >
                   📍 {spot}
@@ -177,11 +181,11 @@ export default function EmergencyInfirmaryModal({ isOpen, onClose, currentUser }
               </h3>
               <span className="text-[11px] text-[#DCE8FF] flex items-center gap-1">
                 <Clock className="w-3.5 h-3.5" />
-                A-Blok Zemin Kat
+                {activeCampusId === 'kizilay' ? 'Kızılay Hazırlık' : 'Maltepe • 1. Kat (Zemin)'}
               </span>
             </div>
             <p className="text-xs text-[#DCE8FF] font-semibold">
-              📍 Revir Konumu: {EMERGENCY_INFIRMARY_INFO.location}
+              📍 Revir Konumu: {activeCampus.infirmaryLocation}
             </p>
             <ul className="space-y-2 text-xs text-white/90 leading-relaxed pt-1">
               {EMERGENCY_INFIRMARY_INFO.procedures.map((step, i) => (

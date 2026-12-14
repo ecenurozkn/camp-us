@@ -24,8 +24,8 @@ export default function CourseScheduleSection({
   const [day, setDay] = useState('Cuma');
   const [startTime, setStartTime] = useState('09:00');
   const [endTime, setEndTime] = useState('11:40');
-  const [room, setRoom] = useState('A-Blok Derslik 305');
-  const [instructor, setInstructor] = useState('Dr. Öğr. Üyesi Selin Yalçın');
+  const [room, setRoom] = useState('Maltepe • 1. Kat (Zemin) Derslik 105');
+  const [instructor, setInstructor] = useState('Dr. Öğr. Üyesi Irmak Uzun Bayar');
 
   const days = ['Tümü', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma'];
   const filteredCourses =
@@ -45,7 +45,7 @@ export default function CourseScheduleSection({
       dayIndex: days.indexOf(day),
       startTime,
       endTime,
-      room: room.trim() || 'A-Blok',
+      room: room.trim() || 'Maltepe • 1. Kat (Zemin)',
       blockType:
         startTime < '11:40'
           ? 'Sabah Dersleri'

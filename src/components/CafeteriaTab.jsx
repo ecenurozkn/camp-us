@@ -35,7 +35,9 @@ export default function CafeteriaTab({ onOpenCafeteriaModal }) {
                   Sabit 300 TL
                 </span>
               </div>
-              <p className="text-xs sm:text-sm text-[#5B6E8C] font-medium mt-0.5 flex items-center gap-1.5">
+              <p className="text-xs sm:text-sm text-[#5B6E8C] font-medium mt-0.5 flex items-center gap-1.5 flex-wrap">
+                <span>📍 Maltepe Kampüsü • 0. Kat (-1. Kat)</span>
+                <span>•</span>
                 <Clock className="w-3.5 h-3.5 text-[#7D71C4]" />
                 <span>{selectedMenu.dateText}</span>
                 <span>•</span>

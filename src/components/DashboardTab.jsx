@@ -30,9 +30,12 @@ import {
   CAFETERIA_MENUS,
   ABU_SCHEDULE_RULES,
   STUDENT_AFFAIRS_INFO,
+  ABU_CAMPUSES,
 } from '../data/mockCampusData';
 
 export default function DashboardTab({
+  activeCampusId = 'maltepe',
+  onChangeActiveCampus,
   currentUser,
   onUpdateMyStatus,
   campusModeId,
@@ -61,6 +64,8 @@ export default function DashboardTab({
   const [dealTag, setDealTag] = useState('%50 İNDİRİM');
   const [dealTitle, setDealTitle] = useState('');
   const [dealDesc, setDealDesc] = useState('');
+
+  const activeCampus = ABU_CAMPUSES[activeCampusId] || ABU_CAMPUSES.maltepe;
 
   const currentCampusMode =
     CAMPUS_STATUS_MODES.find((m) => m.id === campusModeId) ||
@@ -182,10 +187,12 @@ export default function DashboardTab({
                   </span>
                 </div>
                 <h2 className="text-base sm:text-lg font-black leading-snug">
-                  {currentCampusMode.title}
+                  {activeCampusId === 'kizilay'
+                    ? `ABÜ ${activeCampus.name} • ${currentCampusMode.isOpen ? 'Açık (09:00 – 18:10)' : currentCampusMode.badge}`
+                    : currentCampusMode.title}
                 </h2>
-                <p className="text-xs text-white/85 leading-relaxed">
-                  {currentCampusMode.subtitle}
+                <p className="text-xs text-white/90 leading-relaxed">
+                  📍 <strong>{activeCampus.subtitle}</strong> — {activeCampus.entrancesSummary}
                 </p>
               </div>
             </div>
@@ -355,8 +362,8 @@ export default function DashboardTab({
             </div>
             <p className="text-xs text-[#5B6E8C] leading-relaxed font-medium">
               {isLunchBreakActive
-                ? '11:40 – 12:20 öğle arasında Öğrenci İşleri kapalıdır ve hocalar ofislerinde bulunmamaktadır.'
-                : `${STUDENT_AFFAIRS_INFO.workHours} • Hoca ofis saatleri departman bazlı güncel.`}
+                ? `${activeCampus.studentAffairsLocation} • 11:40 – 12:20 öğle arasında kapalıdır; hocalar ofislerinde bulunmaz.`
+                : `${activeCampus.studentAffairsLocation} • ${STUDENT_AFFAIRS_INFO.workHours}`}
             </p>
           </div>
           <button
@@ -477,7 +484,7 @@ export default function DashboardTab({
                     </span>
                   </div>
                   <p className="text-xs text-[#5B6E8C] font-medium">
-                    {libraryData.currentUsers} / {libraryData.totalCapacity} koltuk dolu
+                    1. Kat (Zemin) • {libraryData.currentUsers} / {libraryData.totalCapacity} koltuk dolu
                   </p>
                 </div>
               </div>
@@ -543,7 +550,7 @@ export default function DashboardTab({
                     Günün Yemekhane Menüsü
                   </h3>
                   <p className="text-xs text-[#5B6E8C] font-medium">
-                    {todayMenu.dateText} • {todayMenu.totalCalories} kcal
+                    0. Kat (-1. Kat) • {todayMenu.dateText} • {todayMenu.totalCalories} kcal
                   </p>
                 </div>
               </div>

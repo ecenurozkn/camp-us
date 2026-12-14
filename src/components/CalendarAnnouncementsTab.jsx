@@ -23,10 +23,13 @@ import {
   ABU_SCHEDULE_RULES,
   STUDENT_AFFAIRS_INFO,
   PROFESSOR_OFFICE_HOURS,
+  ABU_CAMPUSES,
+  MALTEPE_FLOOR_GUIDE,
 } from '../data/mockCampusData';
 import CourseScheduleSection from './CourseScheduleSection';
 
 export default function CalendarAnnouncementsTab({
+  activeCampusId = 'maltepe',
   initialSubView = 'all',
   announcements,
   onAddAnnouncement,
@@ -332,6 +335,71 @@ export default function CalendarAnnouncementsTab({
           onAddCourse={onAddCourse}
           isLunchBreakActive={isLunchBreakActive}
         />
+      )}
+
+      {/* MALTEPE KAMPÜSÜ 0-1-2. KAT & A-B-C GİRİŞ REHBERİ + KIZILAY HAZIRLIK BİLGİSİ */}
+      {(activeSubView === 'all' || activeSubView === 'office') && (
+        <section className="glass-card rounded-[32px] p-5 sm:p-6 space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <div className="flex items-center gap-2 flex-wrap">
+                <h3 className="text-sm sm:text-base font-black text-[#36517D]">
+                  🏛️ ABÜ Kampüs & Bina Kat Rehberi (2 Kampüs)
+                </h3>
+                <span className="px-2.5 py-0.5 rounded-full bg-[#36517D] text-[#E6E2FF] text-[10px] font-black">
+                  Seçili: {(ABU_CAMPUSES[activeCampusId] || ABU_CAMPUSES.maltepe).name}
+                </span>
+              </div>
+              <p className="text-xs text-[#5B6E8C] font-medium mt-0.5">
+                Demirtepe’deki Maltepe Kampüsü tek bina olup 0 (-1), 1 (Zemin) ve 2. kattan oluşur • Kızılay’da Hazırlık Binası bulunur
+              </p>
+            </div>
+          </div>
+
+          {/* 3 Floors of Maltepe Building */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+            {MALTEPE_FLOOR_GUIDE.map((fl) => (
+              <div
+                key={fl.id}
+                className="p-4 rounded-3xl glass-tile flex flex-col justify-between space-y-2.5"
+              >
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <span className={`px-3 py-1 rounded-full text-xs font-black ${fl.colorClass}`}>
+                      {fl.floorTitle}
+                    </span>
+                    <span className="text-[11px] font-extrabold text-[#36517D]">
+                      {fl.entranceBadge}
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {fl.units.map((u) => (
+                      <span
+                        key={u}
+                        className="px-2.5 py-1 rounded-xl bg-white border border-[#DCE5F5] text-[11px] font-bold text-[#36517D]"
+                      >
+                        • {u}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                <p className="text-[11px] text-[#5B6E8C] font-medium leading-relaxed pt-1 border-t border-[#DCE5F5]">
+                  {fl.note}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {/* Kızılay Hazırlık Binası Strip */}
+          <div className="p-3.5 rounded-2xl bg-[#36517D]/10 border border-[#DCE5F5] flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span className="font-black text-[#36517D]">
+              📘 2. Kampüs — Kızılay Hazırlık Binası:
+            </span>
+            <span className="text-[#5B6E8C] font-semibold">
+              İngilizce Hazırlık Okulu • Dersler 09:00–18:10 (Öğle Arası 11:40–12:20) • Demirtepe Maltepe Kampüsüne yürüyüş mesafesinde
+            </span>
+          </div>
+        </section>
       )}
 
       {/* ÖĞRENCİ İŞLERİ, DERS SAATLERİ (09:00-18:10) VE GERÇEK ABÜ AKADEMİK KADROSU */}

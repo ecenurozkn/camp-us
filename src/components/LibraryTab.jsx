@@ -71,11 +71,11 @@ export default function LibraryTab({
                   %{occupancyPercent} • {occMeta.label}
                 </span>
               </div>
-              <p className="text-xs sm:text-sm text-[#5B6E8C] font-medium mt-0.5 flex items-center gap-1.5">
+              <p className="text-xs sm:text-sm text-[#5B6E8C] font-medium mt-0.5 flex items-center gap-1.5 flex-wrap">
+                <span>📍 Maltepe Kampüsü • 1. Kat (Zemin Kat)</span>
+                <span>•</span>
                 <Clock className="w-3.5 h-3.5 text-[#7D71C4]" />
                 <span>{libraryData.openHours}</span>
-                <span>•</span>
-                <span>{libraryData.lastUpdated}</span>
               </p>
             </div>
           </div>

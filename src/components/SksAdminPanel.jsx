@@ -385,7 +385,7 @@ export default function SksAdminPanel({
                   3. Kampüs Durumu & Teknik Kontrol
                 </h3>
                 <p className="text-xs text-[#5B6E8C] font-medium">
-                  Okul açık/tatil modunu ve A-Blok yürüyen merdiven durumunu yönetin
+                  Okul açık/tatil modunu ve Maltepe (0-1-2. Kat) yürüyen merdiven durumunu yönetin
                 </p>
               </div>
             </div>
@@ -416,7 +416,7 @@ export default function SksAdminPanel({
               <div className="flex items-center justify-between">
                 <span className="text-xs font-black text-[#36517D] flex items-center gap-1.5">
                   <Wrench className="w-4 h-4 text-[#7D71C4]" />
-                  <span>A-Blok Yürüyen Merdiven Durumu</span>
+                  <span>Maltepe Yürüyen Merdiven (0-1-2. Kat)</span>
                 </span>
                 <span
                   className={`px-2.5 py-0.5 rounded-full text-[10px] font-black text-white ${
@@ -530,7 +530,7 @@ export default function SksAdminPanel({
                   type="text"
                   value={editRoom}
                   onChange={(e) => setEditRoom(e.target.value)}
-                  placeholder="Örn: A-Blok 3. Kat Oda 308"
+                  placeholder="Örn: Maltepe • 1. Kat (Zemin) veya 2. Kat (C Girişi)"
                   className="w-full px-3 py-2 rounded-2xl bg-white border border-[#DCE5F5] text-xs font-bold text-[#36517D]"
                 />
               </div>

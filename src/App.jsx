@@ -62,6 +62,7 @@ const STORAGE_KEYS = {
   LUNCH_BREAK: 'campus_abu_lunch_break_v5',
   COURSES: 'campus_abu_courses_v5',
   PROFESSORS: 'campus_abu_professors_v5',
+  CAMPUS: 'campus_abu_campus_v5',
 };
 
 const loadFromStorage = (key, fallback) => {
@@ -133,6 +134,10 @@ export default function App() {
   });
   const [isLunchBreakActive, setIsLunchBreakActive] = useState(() =>
     loadFromStorage(STORAGE_KEYS.LUNCH_BREAK, true)
+  );
+  // Active Campus: 'maltepe' (Demirtepe Tek Bina) | 'kizilay' (Kızılay Hazırlık Binası)
+  const [activeCampusId, setActiveCampusId] = useState(() =>
+    loadFromStorage(STORAGE_KEYS.CAMPUS, 'maltepe')
   );
 
   // Role Toggle: 'student' | 'admin' (SKS / Yönetim Paneli — protected by credentials)
@@ -255,6 +260,12 @@ export default function App() {
       localStorage.setItem(STORAGE_KEYS.PROFESSORS, JSON.stringify(professors));
     } catch {}
   }, [professors]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEYS.CAMPUS, JSON.stringify(activeCampusId));
+    } catch {}
+  }, [activeCampusId]);
 
   // Live sync from Vercel Serverless /api/abu-sync (30-min cached, silent fallback)
   const handleSyncFromAbu = async ({ silent = false } = {}) => {
@@ -659,6 +670,7 @@ export default function App() {
     setAnnouncements(INITIAL_ANNOUNCEMENTS);
     setCourses(INITIAL_COURSE_SCHEDULE);
     setProfessors(PROFESSOR_OFFICE_HOURS);
+    setActiveCampusId('maltepe');
     setIsLunchBreakActive(true);
     setIsAdminAuthenticated(false);
     setAdminLoginModalOpen(false);
@@ -719,10 +731,45 @@ export default function App() {
               </span>
             </div>
             <p className="text-[11px] font-bold text-[#5B6E8C] truncate max-w-[125px] sm:max-w-[180px] mt-0.5">
-              {userRole === 'admin' ? 'SKS / Yönetim Görünümü' : currentUser.name}
+              {userRole === 'admin'
+                ? 'SKS / Yönetim Görünümü'
+                : activeCampusId === 'kizilay'
+                ? 'Kızılay Hazırlık Binası'
+                : 'Maltepe Kampüsü (Demirtepe)'}
             </p>
           </div>
         </div>
+
+        {/* Campus Switcher Pill: Maltepe (Demirtepe) ↔ Kızılay Hazırlık */}
+        {userRole === 'student' && (
+          <div
+            aria-label="Kampüs Seçici"
+            className="flex items-center bg-[#F6F8FF] border border-[#DCE5F5] p-1 rounded-full shrink-0"
+          >
+            <button
+              type="button"
+              onClick={() => setActiveCampusId('maltepe')}
+              className={`px-2.5 py-1 rounded-full text-[11px] font-black transition ${
+                activeCampusId === 'maltepe'
+                  ? 'bg-[#36517D] text-white shadow-sm'
+                  : 'text-[#5B6E8C] hover:text-[#36517D]'
+              }`}
+            >
+              🏛️ Maltepe
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveCampusId('kizilay')}
+              className={`px-2.5 py-1 rounded-full text-[11px] font-black transition ${
+                activeCampusId === 'kizilay'
+                  ? 'bg-[#7D71C4] text-white shadow-sm'
+                  : 'text-[#5B6E8C] hover:text-[#36517D]'
+              }`}
+            >
+              📘 Kızılay Hazırlık
+            </button>
+          </div>
+        )}
 
         {/* Center (Desktop lg+): 5-Tab Pill Bar (shown in Student View) */}
         {userRole === 'student' && (
@@ -884,6 +931,8 @@ export default function App() {
           <>
             {activeTab === 'dashboard' && (
               <DashboardTab
+                activeCampusId={activeCampusId}
+                onChangeActiveCampus={setActiveCampusId}
                 currentUser={currentUser}
                 onUpdateMyStatus={handleUpdateMyStatus}
                 campusModeId={campusModeId}
@@ -952,6 +1001,7 @@ export default function App() {
 
             {activeTab === 'calendar' && (
               <CalendarAnnouncementsTab
+                activeCampusId={activeCampusId}
                 initialSubView={calendarSubView}
                 announcements={announcements}
                 onAddAnnouncement={handleAddAnnouncement}
@@ -969,6 +1019,7 @@ export default function App() {
 
             {activeTab === 'safety' && (
               <SafetyReportTab
+                activeCampusId={activeCampusId}
                 safetyReports={safetyReports}
                 currentUser={currentUser}
                 escalatorState={escalatorState}
@@ -1020,6 +1071,7 @@ export default function App() {
       />
 
       <EmergencyInfirmaryModal
+        activeCampusId={activeCampusId}
         isOpen={infirmaryModalOpen}
         onClose={() => setInfirmaryModalOpen(false)}
         currentUser={currentUser}

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   ShieldAlert,
   Wrench,
@@ -13,7 +13,7 @@ import {
   ArrowRight,
   Sparkles,
 } from 'lucide-react';
-import { GARDEN_LOCATIONS } from '../data/mockCampusData';
+import { ABU_CAMPUSES } from '../data/mockCampusData';
 
 const WORKFLOW_STEPS = [
   { id: 'received', label: '1. Alındı' },
@@ -22,6 +22,7 @@ const WORKFLOW_STEPS = [
 ];
 
 export default function SafetyReportTab({
+  activeCampusId = 'maltepe',
   safetyReports,
   currentUser,
   escalatorState,
@@ -29,8 +30,10 @@ export default function SafetyReportTab({
   onConfirmSafetyReport,
   onSwitchToAdminRole,
 }) {
+  const activeCampus = ABU_CAMPUSES[activeCampusId] || ABU_CAMPUSES.maltepe;
+  const locationOptions = activeCampus.safetyLocations;
   const [ticketType, setTicketType] = useState('safety'); // 'safety' | 'technical'
-  const [location, setLocation] = useState(GARDEN_LOCATIONS[1]);
+  const [location, setLocation] = useState(locationOptions[0]);
   const [category, setCategory] = useState(
     'Bahçe Güvenliği • Dışarıdan Gelen Kişi Bildirimi'
   );
@@ -39,14 +42,22 @@ export default function SafetyReportTab({
   const [filterType, setFilterType] = useState('all'); // 'all' | 'safety' | 'technical'
   const [submittedBanner, setSubmittedBanner] = useState('');
 
+  useEffect(() => {
+    setLocation(locationOptions[0]);
+  }, [activeCampusId]);
+
   const handleSelectTicketType = (type) => {
     setTicketType(type);
     if (type === 'technical') {
-      setLocation('A-Blok Yürüyen Merdivenler');
+      setLocation(
+        activeCampusId === 'maltepe'
+          ? 'Yürüyen Merdivenler (0-1-2. Kat • A/B Tarafı)'
+          : locationOptions[1] || locationOptions[0]
+      );
       setCategory('Teknik Arıza • Yürüyen Merdiven Bakım Talebi');
       setUrgency('Orta Dikkat ⚠️');
     } else {
-      setLocation('Coffee Hub Önü');
+      setLocation(locationOptions[0]);
       setCategory('Bahçe Güvenliği • Dışarıdan Gelen Kişi Bildirimi');
       setUrgency('Yüksek Aciliyet 🚨');
     }
@@ -205,11 +216,11 @@ export default function SafetyReportTab({
               {/* Location Selector */}
               <div>
                 <label className="block text-xs font-extrabold text-[#DCE8FF] mb-1.5 flex items-center gap-1">
-                  <MapPin className="w-3.5 h-3.5 text-[#7D71C4]" />
-                  <span>1. Konum Seçin:</span>
+                  <MapPin className="w-3.5 h-3.5 text-[#E6E2FF]" />
+                  <span>1. Konum Seçin ({activeCampus.shortName}):</span>
                 </label>
                 <div className="grid grid-cols-2 gap-1.5">
-                  {GARDEN_LOCATIONS.map((loc) => {
+                  {locationOptions.map((loc) => {
                     const active = location === loc;
                     return (
                       <button
@@ -304,8 +315,8 @@ export default function SafetyReportTab({
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder={
                     ticketType === 'safety'
-                      ? 'Örn: Coffee Hub önündeki masalarda dışarıdan gelen bir kişi öğrencileri rahatsız ediyor, güvenlik devriyesi yönlendirilebilir mi?'
-                      : 'Örn: A-Blok 2. kat yürüyen merdiven durdu veya A-304 amfisinde projektör kablosu çalışmıyor.'
+                      ? 'Örn: A/B Girişi önündeki bahçe masalarında dışarıdan gelen bir kişi öğrencileri rahatsız ediyor, güvenlik devriyesi yönlendirilebilir mi?'
+                      : 'Örn: Maltepe 1. kat yürüyen merdiven durdu veya 2. Kat (C Girişi) Derslik 204 projektörü çalışmıyor.'
                   }
                   className="w-full p-3.5 rounded-2xl bg-[#2B4166] border border-white/20 text-xs text-white placeholder:text-white/50 focus:outline-none focus:border-[#7D71C4]"
                 />
@@ -398,8 +409,8 @@ export default function SafetyReportTab({
               <div>
                 <p className="text-xs font-black text-[#36517D]">
                   {escalatorState.isWorking
-                    ? '✅ A-Blok Yürüyen Merdivenler Aktif Çalışıyor'
-                    : '🛠️ A-Blok Yürüyen Merdivenler Bakımda (Teknik Ekip Yönlendirildi)'}
+                    ? '✅ Maltepe Yürüyen Merdivenler (0-1-2. Kat • A/B Tarafı) Aktif Çalışıyor'
+                    : '🛠️ Maltepe Yürüyen Merdivenler (0-1-2. Kat • A/B Tarafı) Bakımda'}
                 </p>
                 <p className="text-[11px] text-[#5B6E8C] font-semibold mt-0.5">
                   {escalatorState.note}

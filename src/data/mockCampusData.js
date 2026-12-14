@@ -189,9 +189,100 @@ export const ABU_SCHEDULE_RULES = {
   ],
 };
 
+// 0. Ankara Bilim Üniversitesi Gerçek 2 Kampüs & Maltepe Tek Bina 0-1-2. Kat / A-B-C Giriş Yapısı
+export const ABU_CAMPUSES = {
+  maltepe: {
+    id: 'maltepe',
+    shortName: 'Maltepe (Demirtepe)',
+    name: 'Maltepe Kampüsü (Demirtepe)',
+    district: 'Demirtepe, Ankara',
+    subtitle: 'Tek Bina • 0. Kat (-1), 1. Kat (Zemin) ve 2. Kat • A, B ve C Girişi',
+    entrancesSummary: 'A & B Girişi: 1. Kat (Zemin / Bahçe Önü) • C Girişi: 2. Kat',
+    infirmaryLocation: 'Maltepe Kampüsü • 1. Kat (Zemin Kat • A/B Girişi Yanı)',
+    studentAffairsLocation: 'Maltepe Kampüsü • 1. Kat (Zemin Kat • A/B Girişi)',
+    libraryLocation: 'Maltepe Kampüsü • 1. Kat (Zemin Kat)',
+    cafeteriaLocation: 'Maltepe Kampüsü • 0. Kat (-1. Kat)',
+    infirmarySpots: [
+      '1. Kat (Zemin) • A Girişi / Yürüyen Merdivenler',
+      '1. Kat (Zemin) • B Girişi / Kütüphane Önü',
+      '0. Kat (-1. Kat) • Yemekhane & Lab Sınıfları',
+      '2. Kat (C Girişi) • Kafeterya & Derslikler',
+      'Bahçe (A/B Girişi Önü) • Coffee Hub / MigrosJet',
+    ],
+    safetyLocations: [
+      'A Girişi Önü (Bahçe / Coffee Hub)',
+      'B Girişi Önü (Bahçe / MigrosJet)',
+      'C Girişi (2. Kat)',
+      'Yürüyen Merdivenler (0-1-2. Kat • A/B Tarafı)',
+      '0. Kat (-1. Kat) • Yemekhane & Lablar',
+      '1. Kat (Zemin) • Kütüphane & Öğrenci İşleri',
+      '2. Kat • Kafeterya & Derslikler',
+      'Bahçe Banklar Alanı (A/B Girişi Önü)',
+    ],
+  },
+  kizilay: {
+    id: 'kizilay',
+    shortName: 'Kızılay Hazırlık',
+    name: 'Kızılay Hazırlık Binası',
+    district: 'Kızılay, Ankara',
+    subtitle: 'İngilizce Hazırlık Okulu • Kızılay Merkez Binası',
+    entrancesSummary: 'Kızılay Ana Giriş (Zemin Kat) • Maltepe Kampüsüne Yürüyüş Mesafesi',
+    infirmaryLocation: 'Kızılay Hazırlık Binası • Giriş Danışma & İlk Yardım Noktası',
+    studentAffairsLocation: 'Kızılay Hazırlık Danışma (Resmi Evrak: Maltepe 1. Kat Öğrenci İşleri)',
+    libraryLocation: 'Kızılay Hazırlık Okuma Alanı (Merkez Kütüphane: Maltepe 1. Kat)',
+    cafeteriaLocation: 'Kızılay Kantin (Ana Yemekhane: Maltepe 0. Kat / -1. Kat)',
+    infirmarySpots: [
+      'Kızılay Ana Giriş & Danışma',
+      'Hazırlık Derslik Katları',
+      'Kızılay Kantin & Dinlenme Alanı',
+      'Bina Önü / Kızılay Cadde Çıkışı',
+    ],
+    safetyLocations: [
+      'Kızılay Ana Giriş Önü',
+      'Hazırlık Derslik Katları',
+      'Kantin & Dinlenme Alanı',
+      'Bina Yan Giriş & Çevre',
+    ],
+  },
+};
+
+export const MALTEPE_FLOOR_GUIDE = [
+  {
+    id: 'floor-2',
+    floorTitle: '2. Kat (Üst Kat)',
+    entranceBadge: '🚪 C Girişi (2. Kat)',
+    colorClass: 'bg-[#7D71C4] text-white',
+    units: ['Sınıflar', 'Kafeterya', 'Rektörlük', 'Akademisyen Odaları'],
+    note: 'C Girişi doğrudan 2. kata açılır; yürüyen merdiven ve asansör ile 1. ve 0. kata inilebilir.',
+  },
+  {
+    id: 'floor-1',
+    floorTitle: '1. Kat (Zemin Kat)',
+    entranceBadge: '🚪 A Girişi & B Girişi (Bahçe Önü)',
+    colorClass: 'bg-[#36517D] text-white',
+    units: [
+      'Revir',
+      'Öğrenci İşleri',
+      'Kütüphane (4 Özel Oda)',
+      'Lab Sınıfları',
+      'Sınıflar',
+      'Akademisyen Odaları',
+    ],
+    note: 'A ve B Girişleri doğrudan Bahçe (Coffee Hub & MigrosJet) alanına açılır; yürüyen merdiven bu taraftadır.',
+  },
+  {
+    id: 'floor-0',
+    floorTitle: '0. Kat (-1. Kat)',
+    entranceBadge: '⬇️ Yürüyen Merdiven (A/B Tarafı) & Asansör',
+    colorClass: 'bg-[#5B78B4] text-white',
+    units: ['Yemekhane (300 TL)', 'Lab Sınıfları', 'Sınıflar', 'Akademisyen Odaları'],
+    note: 'Zemin altındaki -1. kat (0. Kat) olarak numaralandırılır; günlük 300 TL yemekhane bu kattadır.',
+  },
+];
+
 export const STUDENT_AFFAIRS_INFO = {
   unitName: 'ABÜ Öğrenci İşleri Daire Başkanlığı',
-  location: 'A-Blok Zemin Kat • Banko 1-4',
+  location: 'Maltepe Kampüsü • 1. Kat (Zemin Kat • A/B Girişi)',
   workHours: '09:00 - 17:30 (Hafta İçi)',
   workingHours: '09.00 - 17.30',
   lunchBreak: '11:40 - 12:20',
@@ -343,7 +434,7 @@ export const PROFESSOR_OFFICE_HOURS = [
 export const EMERGENCY_INFIRMARY_INFO = {
   title: 'ABÜ Acil Revir & Kampüs Sağlık Yardımı',
   subtitle: 'Revir görevlisi yerinde olmadığında veya acil müdahale gerektiğinde doğrudan arayın',
-  location: 'A-Blok Zemin Kat • Revir ve İlk Yardım Odası (Danışma Yanı)',
+  location: 'Maltepe Kampüsü • 1. Kat (Zemin Kat • A/B Girişi Danışma Yanı)',
   nurseName: 'Hemşire Ayşe Yılmaz (ABÜ Kampüs Sağlık Görevlisi)',
   directPhone: '+903129201112',
   directPhoneDisplay: '0312 920 11 12 (Dahili: 1112)',
@@ -352,25 +443,25 @@ export const EMERGENCY_INFIRMARY_INFO = {
   mobileDutyDisplay: '0530 920 11 12 (Nöbetçi Sağlık Görevlisi Cep)',
   securityDeskDisplay: '0312 920 11 99 (Kampüs Güvenlik & İlk Yardım Destek)',
   procedures: [
-    '1. Revir kapısı kapalıysa vakit kaybetmeden yukarıdaki "Nöbetçi Sağlık Görevlisini Ara" butonuna dokunun; görevli kampüs içinde nöbette olabilir ve hemen yönlendirilir.',
-    '2. Bulunduğunuz katı veya bahçe noktasını (Örn: A-Blok 3. Kat, Coffee Hub Önü, Kütüphane) net şekilde belirtin.',
+    '1. Revir kapısı kapalıysa vakit kaybetmeden yukarıdaki "Nöbetçi Sağlık Görevlisini Ara" butonuna dokunun; görevli bina içinde nöbette olabilir ve hemen yönlendirilir.',
+    '2. Bulunduğunuz kampüsü, katı veya girişi (Örn: Maltepe 0. Kat Yemekhane, 1. Kat A/B Girişi, 2. Kat C Girişi veya Kızılay Hazırlık) net şekilde belirtin.',
     '3. Bayılma, ciddi yaralanma veya alerjik reaksiyon durumunda hem Kampüs Güvenliği (Dahili 1199) hem de 112 Acil Çağrı Merkezi eşzamanlı bilgilendirilir.',
-    '4. Acil İlk Yardım Çantaları: A-Blok Giriş Danışma, Merkez Kütüphane Bankosu ve B-Blok Stüdyo Katında mevcuttur.',
+    '4. Acil İlk Yardım Çantaları: Maltepe 1. Kat (A/B Girişi Danışma & Kütüphane Bankosu), 2. Kat (C Girişi) ve Kızılay Hazırlık Danışmada mevcuttur.',
   ],
 };
 
 // 4. Yürüyen Merdiven Canlı Teknik Durum & Bakım Takibi (Hibrit Öğrenci + Kurumsal Çözüm Tonu)
 export const INITIAL_ESCALATOR_STATE = {
   isWorking: false,
-  location: 'ABÜ Ana Bina (A-Blok) Yürüyen Merdivenleri',
+  location: 'Maltepe Kampüsü • Yürüyen Merdivenler (0-1-2. Kat • A/B Girişi Tarafı)',
   lastReportedBy: 'Ece Nur Özkan',
   lastUpdated: '6 dk önce',
   confirmCount: 38,
   workflowStatus: 'reviewing', // 'received' | 'reviewing' | 'resolved'
   assignedTeam: 'ABÜ Yapı İşleri & Teknik Bakım Ekibi',
-  brokenHeadline: 'A-Blok Yürüyen Merdiven Bakım Bekliyor • Teknik Ekibe İletildi 🛠️ (Bacak günü aktif 🦵)',
-  workingHeadline: 'A-Blok Yürüyen Merdiven Aktif & Sorunsuz Çalışıyor ✅',
-  note: '3. ve 4. kata çıkacak öğrenciler için asansörler aktif; teknik bakım ekibi bilgilendirildi.',
+  brokenHeadline: 'Maltepe Yürüyen Merdiven (0-1-2. Kat) Bakım Bekliyor • Teknik Ekibe İletildi 🛠️ (Bacak günü aktif 🦵)',
+  workingHeadline: 'Maltepe Yürüyen Merdiven (0-1-2. Kat) Aktif & Sorunsuz Çalışıyor ✅',
+  note: '0. Kat (Yemekhane) ile 1. ve 2. Kat (C Girişi) arasında asansörler aktif; teknik bakım ekibi bilgilendirildi.',
 };
 
 // 4. Bahçe Kampanyaları (MigrosJet & Coffee Hub)
@@ -431,26 +522,27 @@ export const INITIAL_GARDEN_DEALS = [
 
 // 5. Kampüs Arıza & Bahçe Güvenlik Takip Merkezi (KVKK Anonim Öğrenci Görünümü + SKS Onay Akışı)
 export const GARDEN_LOCATIONS = [
-  'Bahçe Ana Girişi',
-  'Coffee Hub Önü',
-  'MigrosJet Yanı',
-  'Bahçe Banklar Alanı',
-  'A-Blok Yürüyen Merdivenler',
-  'A-Blok Derslikler / Amfiler',
-  'Merkez Kütüphane',
-  'Otopark & Yan Geçiş Kapısı',
+  'A Girişi Önü (Bahçe / Coffee Hub)',
+  'B Girişi Önü (Bahçe / MigrosJet)',
+  'C Girişi (2. Kat)',
+  'Yürüyen Merdivenler (0-1-2. Kat • A/B Tarafı)',
+  '0. Kat (-1. Kat) • Yemekhane & Lablar',
+  '1. Kat (Zemin) • Kütüphane & Öğrenci İşleri',
+  '2. Kat • Kafeterya & Derslikler',
+  'Kızılay Hazırlık Binası • Giriş & Katlar',
 ];
 
 export const INITIAL_SAFETY_REPORTS = [
   {
     id: 'safe-1',
+    campusId: 'maltepe',
     ticketType: 'safety',
-    location: 'Bahçe Banklar Alanı',
+    location: 'A Girişi Önü (Bahçe / Coffee Hub)',
     category: 'Bahçe Güvenliği • Dışarıdan Gelen Kişi Bildirimi',
     urgency: 'Yüksek Aciliyet 🚨',
     urgencyColor: 'bg-rose-600 text-white',
     description:
-      'Bahçe banklar alanında öğrenci olmayan iki kişinin ısrarla broşür dağıtıp para talep ettiği bildirildi. Güvenlik devriyesi alana yönlendirildi.',
+      'A ve B Girişi önündeki bahçe banklarında öğrenci olmayan iki kişinin ısrarla broşür dağıtıp para talep ettiği bildirildi. Güvenlik devriyesi alana yönlendirildi.',
     reportedBy: 'Selin Arslan',
     reporterEmail: 'selin.arslan@ogrenci.ankarabilim.edu.tr',
     reporterRole: 'ABÜ Kampüs Temsilcisi',
@@ -465,13 +557,14 @@ export const INITIAL_SAFETY_REPORTS = [
   },
   {
     id: 'tech-1',
+    campusId: 'maltepe',
     ticketType: 'technical',
-    location: 'A-Blok Yürüyen Merdivenler',
+    location: 'Yürüyen Merdivenler (0-1-2. Kat • A/B Tarafı)',
     category: 'Teknik Arıza • Yürüyen Merdiven Bakım Talebi',
     urgency: 'Orta Dikkat ⚠️',
     urgencyColor: 'bg-amber-500 text-slate-950',
     description:
-      'A-Blok 1. kattan 2. kata çıkan yürüyen merdiven sensör arızası nedeniyle durdu. Yapı İşleri teknik ekibine bakım kaydı açıldı.',
+      'Maltepe Kampüsü 1. kat (Zemin / A-B Girişi) ile 2. kat arasındaki yürüyen merdiven sensör arızası nedeniyle durdu. Yapı İşleri teknik ekibine bakım kaydı açıldı.',
     reportedBy: 'Ece Nur Özkan',
     reporterEmail: 'ecenur.ozkan@ogrenci.ankarabilim.edu.tr',
     reporterRole: 'MIS Topluluğu Başkanı',
@@ -486,13 +579,14 @@ export const INITIAL_SAFETY_REPORTS = [
   },
   {
     id: 'safe-2',
+    campusId: 'maltepe',
     ticketType: 'safety',
-    location: 'MigrosJet Yanı',
-    category: 'Bahçe Güvenliği • Yan Giriş Kontrol Talebi',
+    location: 'B Girişi Önü (Bahçe / MigrosJet)',
+    category: 'Bahçe Güvenliği • Giriş Kontrol Talebi',
     urgency: 'Orta Dikkat ⚠️',
     urgencyColor: 'bg-amber-500 text-slate-950',
     description:
-      'MigrosJet yanındaki kapıdan kart basmadan geçiş yapıldığı iletildi. Güvenlik kontrolü bekleniyor.',
+      'B Girişi önündeki MigrosJet yanından kampüs kartı olmayan kişilerin geçiş yaptığı iletildi. Güvenlik kontrolü bekleniyor.',
     reportedBy: 'Mert Demir',
     reporterEmail: 'mert.demir@ogrenci.ankarabilim.edu.tr',
     reporterRole: 'IEEE Sosyal Medya Ekibi Üyesi',
@@ -507,13 +601,14 @@ export const INITIAL_SAFETY_REPORTS = [
   },
   {
     id: 'tech-2',
+    campusId: 'maltepe',
     ticketType: 'technical',
-    location: 'A-Blok Derslikler / Amfiler',
-    category: 'Teknik Arıza • Amfi A-304 Projektör & Priz Bakımı',
+    location: '2. Kat • Kafeterya & Derslikler',
+    category: 'Teknik Arıza • 2. Kat Derslik 204 Projektör & Priz Bakımı',
     urgency: 'Bilgilendirme ℹ️',
     urgencyColor: 'bg-[#36517D] text-white',
     description:
-      'A-304 amfisindeki arka sıra duvar prizleri ve HDMI bağlantı kablosu teknik ekip tarafından yenilendi.',
+      '2. Kat (C Girişi) Derslik 204 içindeki arka sıra duvar prizleri ve HDMI bağlantı kablosu teknik ekip tarafından yenilendi.',
     reportedBy: 'Caner Yıldız',
     reporterEmail: 'caner.yildiz@ogrenci.ankarabilim.edu.tr',
     reporterRole: 'Sinema Kulübü Etkinlik Koordinatörü',
@@ -528,7 +623,7 @@ export const INITIAL_SAFETY_REPORTS = [
   },
 ];
 
-// 6. Kişisel Öğrenci Ders Programı & Devamsızlık Takibi (ABÜ 09:00 - 18:10 & 11:40 - 12:20 Öğle Arası)
+// 6. Kişisel Öğrenci Ders Programı & Devamsızlık Takibi (ABÜ Maltepe Tek Bina 0-1-2. Kat & 09:00-18:10)
 export const INITIAL_COURSE_SCHEDULE = [
   {
     id: 'crs-1',
@@ -539,7 +634,7 @@ export const INITIAL_COURSE_SCHEDULE = [
     dayIndex: 1,
     startTime: '09:00',
     endTime: '11:40',
-    room: 'A-Blok Amfi 304',
+    room: 'Maltepe • 1. Kat (Zemin) Derslik 104',
     blockType: 'Sabah Dersleri',
     absencesUsed: 1,
     absenceLimit: 4,
@@ -554,7 +649,7 @@ export const INITIAL_COURSE_SCHEDULE = [
     dayIndex: 1,
     startTime: '13:20',
     endTime: '16:00',
-    room: 'A-Blok Bilgisayar Lab-2',
+    room: 'Maltepe • 0. Kat (-1) Bilgisayar Lab-2',
     blockType: 'Öğleden Sonra Dersleri',
     absencesUsed: 2,
     absenceLimit: 4,
@@ -569,7 +664,7 @@ export const INITIAL_COURSE_SCHEDULE = [
     dayIndex: 2,
     startTime: '10:00',
     endTime: '11:40',
-    room: 'A-Blok Derslik 402',
+    room: 'Maltepe • 1. Kat (Zemin) Lab-1',
     blockType: 'Sabah Dersleri',
     absencesUsed: 0,
     absenceLimit: 4,
@@ -584,7 +679,7 @@ export const INITIAL_COURSE_SCHEDULE = [
     dayIndex: 3,
     startTime: '12:20',
     endTime: '15:00',
-    room: 'A-Blok Amfi 301',
+    room: 'Maltepe • 2. Kat (C Girişi) Derslik 204',
     blockType: 'Öğleden Sonra Dersleri',
     absencesUsed: 3,
     absenceLimit: 4,
@@ -599,7 +694,7 @@ export const INITIAL_COURSE_SCHEDULE = [
     dayIndex: 4,
     startTime: '15:10',
     endTime: '18:00',
-    room: 'B-Blok Konferans Salonu',
+    room: 'Maltepe • 2. Kat (C Girişi) Derslik 208',
     blockType: 'Akşam Kapanış (18:00 - 18:10)',
     absencesUsed: 1,
     absenceLimit: 4,
@@ -620,7 +715,7 @@ export const INITIAL_STUDENTS = [
     avatarBg: 'from-[#436294] to-[#7D74C4]',
     initials: 'EN',
     bio: 'Ankara Bilim Üniversitesi MIS Topluluğu Başkanı. Veri bilimi, yazılım mimarisi ve kampüs sosyal projeleri geliştiricisi.',
-    locationNote: 'ABÜ Merkez Kütüphane • 2. Kat Çalışma Alanı',
+    locationNote: 'Maltepe Kampüsü • 1. Kat (Zemin) Kütüphane',
     updatedAt: 'Az önce',
   },
   {
@@ -648,7 +743,7 @@ export const INITIAL_STUDENTS = [
     avatarBg: 'from-teal-700 to-emerald-600',
     initials: 'ZK',
     bio: 'Sürdürülebilir tasarım stüdyoları, kampüs sergileri ve bağımsız sinema.',
-    locationNote: 'Güzel Sanatlar & Tasarım Stüdyosu B-204',
+    locationNote: 'Maltepe Kampüsü • 2. Kat (C Girişi) Derslik 204',
     updatedAt: '10 dk önce',
   },
   {
@@ -1264,7 +1359,7 @@ export const INITIAL_CLUBS = [
     president: 'Ece Nur Özkan',
     presidentBadge: 'MIS Topluluğu Başkanı',
     instagram: '@abumisclub',
-    roomLocation: 'A-Blok Kat 2 • Topluluk Odası 204',
+    roomLocation: 'Maltepe Kampüsü • 2. Kat (C Girişi) Oda 204',
     icon: '💻',
     gradient: 'from-[#436294] to-[#7D74C4]',
     description:
@@ -1295,7 +1390,7 @@ export const INITIAL_CLUBS = [
     president: 'Mert Demir',
     presidentBadge: 'IEEE Sosyal Medya Ekibi Üyesi',
     instagram: '@ieeeankarabilim',
-    roomLocation: 'A-Blok Kat 2 • Oda 206',
+    roomLocation: 'Maltepe Kampüsü • 2. Kat (C Girişi) Oda 206',
     icon: '⚡',
     gradient: 'from-[#7D71C4] to-[#C85A17]',
     description:
@@ -1319,7 +1414,7 @@ export const INITIAL_CLUBS = [
     president: 'Caner Yıldız',
     presidentBadge: 'Sinema Kulübü Etkinlik Koordinatörü',
     instagram: '@abusinema',
-    roomLocation: 'B-Blok Zemin Kat • Sanat Atölyesi',
+    roomLocation: 'Maltepe Kampüsü • 1. Kat (Zemin) Sanat Atölyesi',
     icon: '🎬',
     gradient: 'from-rose-600 to-orange-600',
     description:
@@ -1343,7 +1438,7 @@ export const INITIAL_CLUBS = [
     president: 'Burak Aydın',
     presidentBadge: 'Girişimcilik Topluluğu Koordinatörü',
     instagram: '@abugirisimcilik',
-    roomLocation: 'A-Blok Kat 1 • Oda 112',
+    roomLocation: 'Maltepe Kampüsü • 1. Kat (Zemin) Oda 112',
     icon: '🚀',
     gradient: 'from-emerald-700 to-teal-600',
     description:
@@ -1447,7 +1542,7 @@ export const INITIAL_FEED_POSTS = [
     mood: { emoji: '🦵', label: 'Merdiven Mağduru', color: 'bg-red-500/15 text-red-900 border-red-500/30' },
     title: 'Yürüyen Merdiven Yine Bozulmuş & MIS Zirvesi Hazırlıkları! 🚨☕',
     content:
-      'Sabah 4. kata çıkarken yürüyen merdivenin yine çalışmadığını görünce güne zorunlu bacak antrenmanıyla başladık 😅 Ana ekrandaki yürüyen merdiven alarmını aktif ettim! Bu arada 11 Kasım’daki MIS & IEEE Yapay Zeka Zirvesi için kayıtlarımız açıldı, herkesi bekliyoruz!',
+      'Sabah 2. kata çıkarken A/B Girişi tarafındaki yürüyen merdivenin yine bakımda olduğunu görünce güne zorunlu bacak antrenmanıyla başladık 😅 Arıza takip kaydını güncelledim! Bu arada MIS & IEEE Yapay Zeka Zirvesi için kayıtlarımız açıldı, herkesi bekliyoruz!',
     tags: ['#ABÜ', '#YürüyenMerdiven', '#MISTopluluğu', '#CoffeeHub'],
     createdAt: '12 dakika önce',
     likes: 48,
