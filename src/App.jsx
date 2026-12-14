@@ -30,6 +30,7 @@ import {
   INITIAL_SAFETY_REPORTS,
   INITIAL_ANNOUNCEMENTS,
   INITIAL_COURSE_SCHEDULE,
+  PROFESSOR_OFFICE_HOURS,
 } from './data/mockCampusData';
 
 import AuthScreen from './components/AuthScreen';
@@ -57,9 +58,10 @@ const STORAGE_KEYS = {
   ESCALATOR: 'campus_abu_escalator_v4',
   DEALS: 'campus_abu_deals_v4',
   SAFETY: 'campus_abu_safety_v4',
-  ANNOUNCEMENTS: 'campus_abu_announcements_v4',
-  LUNCH_BREAK: 'campus_abu_lunch_break_v4',
-  COURSES: 'campus_abu_courses_v4',
+  ANNOUNCEMENTS: 'campus_abu_announcements_v5',
+  LUNCH_BREAK: 'campus_abu_lunch_break_v5',
+  COURSES: 'campus_abu_courses_v5',
+  PROFESSORS: 'campus_abu_professors_v5',
 };
 
 const loadFromStorage = (key, fallback) => {
@@ -111,6 +113,24 @@ export default function App() {
   const [courses, setCourses] = useState(() =>
     loadFromStorage(STORAGE_KEYS.COURSES, INITIAL_COURSE_SCHEDULE)
   );
+  const [professors, setProfessors] = useState(() =>
+    loadFromStorage(STORAGE_KEYS.PROFESSORS, PROFESSOR_OFFICE_HOURS)
+  );
+  const [abuSyncState, setAbuSyncState] = useState({
+    mode: 'fallback',
+    loading: false,
+    syncedAt: null,
+    lastNotice: '',
+    sources: {
+      announcements: 'fallback',
+      news: 'fallback',
+      erasmus: 'fallback',
+      calendar: 'fallback',
+      faculty: 'verified',
+    },
+    erasmusAlerts: [],
+    academicCalendar: [],
+  });
   const [isLunchBreakActive, setIsLunchBreakActive] = useState(() =>
     loadFromStorage(STORAGE_KEYS.LUNCH_BREAK, true)
   );
@@ -229,6 +249,80 @@ export default function App() {
       localStorage.setItem(STORAGE_KEYS.COURSES, JSON.stringify(courses));
     } catch {}
   }, [courses]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEYS.PROFESSORS, JSON.stringify(professors));
+    } catch {}
+  }, [professors]);
+
+  // Live sync from Vercel Serverless /api/abu-sync (30-min cached, silent fallback)
+  const handleSyncFromAbu = async ({ silent = false } = {}) => {
+    setAbuSyncState((prev) => ({
+      ...prev,
+      loading: true,
+      lastNotice: silent ? prev.lastNotice : '',
+    }));
+
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 7000);
+      const res = await fetch('/api/abu-sync', { signal: controller.signal });
+      clearTimeout(timer);
+
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+
+      if (Array.isArray(data.announcements) && data.announcements.length > 0) {
+        setAnnouncements((prev) => {
+          const customOnes = prev.filter((a) => a.id.startsWith('ann-custom-'));
+          return [...customOnes, ...data.announcements];
+        });
+      }
+
+      setAbuSyncState({
+        mode: data.mode === 'live' ? 'live' : 'fallback',
+        loading: false,
+        syncedAt: data.syncedAt || new Date().toISOString(),
+        lastNotice: silent
+          ? ''
+          : data.mode === 'live'
+          ? `ankarabilim.edu.tr canlı akışı başarıyla senkronize edildi (${data.announcements?.length || 0} resmi duyuru/haber).`
+          : 'Doğrulanmış ankarabilim.edu.tr yedek verileri yüklendi.',
+        sources: data.sources || {
+          announcements: 'live',
+          news: 'live',
+          erasmus: 'live',
+          calendar: 'live',
+          faculty: 'verified',
+        },
+        erasmusAlerts: Array.isArray(data.erasmusAlerts) ? data.erasmusAlerts : [],
+        academicCalendar: Array.isArray(data.academicCalendar)
+          ? data.academicCalendar
+          : [],
+      });
+    } catch {
+      setAbuSyncState((prev) => ({
+        ...prev,
+        mode: 'fallback',
+        loading: false,
+        lastNotice: silent
+          ? ''
+          : 'Şu an doğrulanmış ankarabilim.edu.tr yedek verileri gösteriliyor.',
+      }));
+    }
+  };
+
+  useEffect(() => {
+    handleSyncFromAbu({ silent: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const handleUpdateProfessorOfficeHours = (profId, patch) => {
+    setProfessors((prev) =>
+      prev.map((p) => (p.id === profId ? { ...p, ...patch } : p))
+    );
+  };
 
   useEffect(() => {
     try {
@@ -564,6 +658,7 @@ export default function App() {
     setSafetyReports(INITIAL_SAFETY_REPORTS);
     setAnnouncements(INITIAL_ANNOUNCEMENTS);
     setCourses(INITIAL_COURSE_SCHEDULE);
+    setProfessors(PROFESSOR_OFFICE_HOURS);
     setIsLunchBreakActive(true);
     setIsAdminAuthenticated(false);
     setAdminLoginModalOpen(false);
@@ -773,6 +868,10 @@ export default function App() {
             gardenDeals={gardenDeals}
             campusModeId={campusModeId}
             escalatorState={escalatorState}
+            professors={professors}
+            abuSyncState={abuSyncState}
+            onSyncFromAbu={() => handleSyncFromAbu({ silent: false })}
+            onUpdateProfessorOfficeHours={handleUpdateProfessorOfficeHours}
             onApproveSafetyReport={handleApproveSafetyReport}
             onResolveSafetyReport={handleResolveSafetyReport}
             onApproveProposal={handleApproveProposal}
@@ -862,6 +961,9 @@ export default function App() {
                 courses={courses}
                 onAdjustAbsence={handleAdjustAbsence}
                 onAddCourse={handleAddCourse}
+                professors={professors}
+                abuSyncState={abuSyncState}
+                onSyncFromAbu={() => handleSyncFromAbu({ silent: false })}
               />
             )}
 

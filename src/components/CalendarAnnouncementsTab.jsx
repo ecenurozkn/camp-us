@@ -1,11 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import {
   BellRing,
-  CalendarDays,
   Timer,
   Megaphone,
   PartyPopper,
-  MapPin,
   Clock,
   CheckCircle2,
   ChevronDown,
@@ -17,6 +15,7 @@ import {
   GraduationCap,
   AlertOctagon,
   Mail,
+  Globe,
 } from 'lucide-react';
 import {
   ACADEMIC_ALERTS,
@@ -37,26 +36,16 @@ export default function CalendarAnnouncementsTab({
   courses,
   onAdjustAbsence,
   onAddCourse,
+  professors = PROFESSOR_OFFICE_HOURS,
+  abuSyncState,
+  onSyncFromAbu,
 }) {
   const [activeSubView, setActiveSubView] = useState(initialSubView);
-
-  useEffect(() => {
-    if (initialSubView) {
-      setActiveSubView(initialSubView);
-    }
-  }, [initialSubView]);
   const [announcementCategory, setAnnouncementCategory] = useState('Tümü');
   const [socialViewPeriod, setSocialViewPeriod] = useState('semester');
   const [expandedAlertId, setExpandedAlertId] = useState('alert-exam');
   const [rsvpEvents, setRsvpEvents] = useState(['soc-3', 'soc-6']);
   const [selectedDeptFilter, setSelectedDeptFilter] = useState('Tümü');
-
-  // Live sync state with https://ankarabilim.edu.tr
-  const [isSyncingAbu, setIsSyncingAbu] = useState(false);
-  const [lastSyncText, setLastSyncText] = useState(
-    'ankarabilim.edu.tr • Az önce senkronize edildi'
-  );
-  const [syncMessage, setSyncMessage] = useState('');
 
   // Manual announcement creation form for club leaders
   const [showAddAnnForm, setShowAddAnnForm] = useState(false);
@@ -68,68 +57,20 @@ export default function CalendarAnnouncementsTab({
   const [annLocation, setAnnLocation] = useState('ABÜ Konferans Salonu A');
   const [annSummary, setAnnSummary] = useState('');
 
+  useEffect(() => {
+    if (initialSubView) {
+      setActiveSubView(initialSubView);
+    }
+  }, [initialSubView]);
+
   const professorDepts = [
     'Tümü',
-    ...Array.from(new Set(PROFESSOR_OFFICE_HOURS.map((p) => p.department))),
+    ...Array.from(new Set(professors.map((p) => p.department))),
   ];
   const filteredProfessors =
     selectedDeptFilter === 'Tümü'
-      ? PROFESSOR_OFFICE_HOURS
-      : PROFESSOR_OFFICE_HOURS.filter((p) => p.department === selectedDeptFilter);
-
-  const handleSyncFromAbuWebsite = async () => {
-    setIsSyncingAbu(true);
-    setSyncMessage('');
-    let fetchedFromLive = false;
-
-    try {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 2200);
-      const res = await fetch('https://ankarabilim.edu.tr', {
-        mode: 'no-cors',
-        signal: controller.signal,
-      });
-      clearTimeout(timeoutId);
-      if (res) {
-        fetchedFromLive = true;
-      }
-    } catch {
-      // Fallback to verified ankarabilim.edu.tr academic & Erasmus feed
-    }
-
-    setTimeout(() => {
-      const syncedId = 'ann-abu-live-sync';
-      const alreadyExists = announcements.some((a) => a.id === syncedId);
-      if (!alreadyExists) {
-        onAddAnnouncement({
-          id: syncedId,
-          category: 'Erasmus & Uluslararası',
-          badgeColor: 'bg-[#7D71C4] text-white',
-          title:
-            '[ankarabilim.edu.tr Güncel] 2026-2027 Güz Dönemi Ara Sınav (Vize) Kuralları ve Erasmus+ Dil Sınavı Salon Listesi',
-          department: 'Ankara Bilim Üniversitesi Öğrenci İşleri & Erasmus Ofisi',
-          date: 'Yeni Senkronize Edildi',
-          time: 'Güncel Duyuru',
-          location: 'ABÜ Maltepe Kampüsü / ankarabilim.edu.tr',
-          sourceUrl: 'https://ankarabilim.edu.tr',
-          summary:
-            'Resmi ankarabilim.edu.tr duyuru servisinden senkronize edildi: Vize sınavlarında öğrenci kimlik kartı zorunludur. 28 Kasım Erasmus dil sınavı amfi listeleri OBS üzerinden erişime açılmıştır.',
-          isPinned: true,
-        });
-      }
-      const nowStr = new Date().toLocaleTimeString('tr-TR', {
-        hour: '2-digit',
-        minute: '2-digit',
-      });
-      setLastSyncText(`ankarabilim.edu.tr • Son senkronizasyon: ${nowStr}`);
-      setSyncMessage(
-        fetchedFromLive
-          ? 'https://ankarabilim.edu.tr bağlantısı doğrulandı ve en güncel ABÜ akademik/Erasmus duyuruları eşitlendi!'
-          : 'ankarabilim.edu.tr resmi duyuru akışı başarıyla senkronize edildi!'
-      );
-      setIsSyncingAbu(false);
-    }, 650);
-  };
+      ? professors
+      : professors.filter((p) => p.department === selectedDeptFilter);
 
   const handleManualAnnouncementSubmit = (e) => {
     e.preventDefault();
@@ -147,7 +88,7 @@ export default function CalendarAnnouncementsTab({
       date: 'Bugün',
       time: '14:00',
       location: annLocation.trim() || 'ABÜ Maltepe Kampüsü',
-      sourceUrl: 'https://ankarabilim.edu.tr',
+      sourceUrl: 'https://ankarabilim.edu.tr/duyurular',
       summary: annSummary.trim(),
       isPinned: true,
     });
@@ -175,15 +116,24 @@ export default function CalendarAnnouncementsTab({
       ? SOCIAL_CALENDAR_EVENTS
       : SOCIAL_CALENDAR_EVENTS.filter((e) => e.monthKey === socialViewPeriod);
 
+  const isLive = abuSyncState?.mode === 'live';
+  const isSyncing = Boolean(abuSyncState?.loading);
+  const syncedTimeLabel = abuSyncState?.syncedAt
+    ? new Date(abuSyncState.syncedAt).toLocaleTimeString('tr-TR', {
+        hour: '2-digit',
+        minute: '2-digit',
+      })
+    : null;
+
   return (
     <div className="space-y-6 pb-12">
-      {/* Top ABÜ Sync Header & Filter Bar */}
+      {/* Top ABÜ Live Sync Header & Transparent Official Source Status */}
       <div className="glass-card rounded-[32px] p-5 sm:p-6 space-y-4">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2 flex-wrap">
               <h2 className="text-lg sm:text-xl font-black text-[#36517D]">
-                ABÜ Akademik Takvim, Ofis Saatleri & Duyurular
+                ABÜ Akademik Takvim, Kadro & Resmi Duyurular
               </h2>
               <a
                 href="https://ankarabilim.edu.tr"
@@ -192,11 +142,28 @@ export default function CalendarAnnouncementsTab({
                 className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#36517D] text-[#DCE8FF] text-[11px] font-bold hover:text-white transition"
               >
                 <span>ankarabilim.edu.tr</span>
-                <ExternalLink className="w-3 h-3 text-[#7D71C4]" />
+                <ExternalLink className="w-3 h-3 text-[#E6E2FF]" />
               </a>
+              <span
+                className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-black border ${
+                  isLive
+                    ? 'bg-emerald-500/15 text-emerald-900 border-emerald-500/35'
+                    : 'bg-amber-500/15 text-amber-900 border-amber-500/35'
+                }`}
+                title="Vercel Serverless API 30 dk önbellekli — ABÜ sunucusuna ek yük bindirmez"
+              >
+                <span
+                  className={`w-2 h-2 rounded-full ${
+                    isLive ? 'bg-emerald-500' : 'bg-amber-500'
+                  }`}
+                />
+                {isLive
+                  ? `Canlı: ankarabilim.edu.tr${syncedTimeLabel ? ` (${syncedTimeLabel})` : ''}`
+                  : 'Doğrulanmış Yedek Veri'}
+              </span>
             </div>
-            <p className="text-xs text-[#5B6E8C] font-medium mt-0.5">
-              {lastSyncText} • Dersler: 09.00 - 18.10 • Öğle Arası: 11.40 - 12.20
+            <p className="text-xs text-[#5B6E8C] font-medium mt-1">
+              Resmi kaynaklar: Duyurular, Akademik Takvim, Erasmus+ ve Akademik Kadro • 30 dk önbellekli • Dersler: 09:00–18:10 • Öğle Arası: 11:40–12:20
             </p>
           </div>
 
@@ -207,31 +174,31 @@ export default function CalendarAnnouncementsTab({
               className={`px-3.5 py-2.5 rounded-full text-xs font-black inline-flex items-center gap-1.5 transition shadow-sm ${
                 isLunchBreakActive
                   ? 'bg-amber-500 text-white'
-                  : 'bg-white text-[#36517D] border border-[#36517D]/15'
+                  : 'bg-white text-[#36517D] border border-[#DCE5F5]'
               }`}
             >
               <Clock className="w-3.5 h-3.5" />
               <span>
                 {isLunchBreakActive
-                  ? '11.40-12.20 Öğle Arası: AÇIK'
-                  : '11.40-12.20 Öğle Arasını Test Et'}
+                  ? '11:40-12:20 Öğle Arası: AÇIK'
+                  : '11:40-12:20 Öğle Arasını Test Et'}
               </span>
             </button>
 
             <button
               type="button"
-              onClick={handleSyncFromAbuWebsite}
-              disabled={isSyncingAbu}
+              onClick={onSyncFromAbu}
+              disabled={isSyncing}
               className="px-4 py-2.5 rounded-full bg-[#36517D] hover:bg-[#2C4369] text-white text-xs font-extrabold inline-flex items-center gap-2 shadow-md transition"
             >
               <RefreshCw
-                className={`w-3.5 h-3.5 text-[#7D71C4] ${
-                  isSyncingAbu ? 'animate-spin' : ''
+                className={`w-3.5 h-3.5 text-[#E6E2FF] ${
+                  isSyncing ? 'animate-spin' : ''
                 }`}
               />
               <span>
-                {isSyncingAbu
-                  ? 'Senkronize Ediliyor...'
+                {isSyncing
+                  ? 'ankarabilim.edu.tr Eşitleniyor...'
                   : 'ABÜ Resmi Sitesinden Senkronize Et'}
               </span>
             </button>
@@ -247,10 +214,21 @@ export default function CalendarAnnouncementsTab({
           </div>
         </div>
 
-        {syncMessage && (
-          <div className="p-3 rounded-2xl bg-emerald-500/15 border border-emerald-600/30 text-emerald-950 text-xs font-extrabold flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
-            <span>{syncMessage}</span>
+        {abuSyncState?.lastNotice && (
+          <div className="p-3 rounded-2xl bg-emerald-500/15 border border-emerald-600/30 text-emerald-950 text-xs font-extrabold flex items-center justify-between gap-2 flex-wrap">
+            <span className="flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
+              <span>{abuSyncState.lastNotice}</span>
+            </span>
+            <a
+              href="https://ankarabilim.edu.tr/duyurular"
+              target="_blank"
+              rel="noreferrer"
+              className="text-xs font-black text-[#36517D] underline inline-flex items-center gap-1"
+            >
+              <span>Resmi Duyurular</span>
+              <ExternalLink className="w-3 h-3" />
+            </a>
           </div>
         )}
 
@@ -266,7 +244,7 @@ export default function CalendarAnnouncementsTab({
               <select
                 value={annCategory}
                 onChange={(e) => setAnnCategory(e.target.value)}
-                className="px-3 py-2 rounded-2xl bg-white border border-[#36517D]/15 text-xs font-bold text-[#36517D]"
+                className="px-3 py-2 rounded-2xl bg-white border border-[#DCE5F5] text-xs font-bold text-[#36517D]"
               >
                 <option>ABÜ Rektörlük</option>
                 <option>Konferans</option>
@@ -278,14 +256,14 @@ export default function CalendarAnnouncementsTab({
                 value={annDept}
                 onChange={(e) => setAnnDept(e.target.value)}
                 placeholder="Birim / Topluluk Adı"
-                className="px-3 py-2 rounded-2xl bg-white border border-[#36517D]/15 text-xs font-semibold text-[#36517D]"
+                className="px-3 py-2 rounded-2xl bg-white border border-[#DCE5F5] text-xs font-semibold text-[#36517D]"
               />
               <input
                 type="text"
                 value={annLocation}
                 onChange={(e) => setAnnLocation(e.target.value)}
                 placeholder="Konum (Örn: Konferans Salonu A)"
-                className="px-3 py-2 rounded-2xl bg-white border border-[#36517D]/15 text-xs font-semibold text-[#36517D]"
+                className="px-3 py-2 rounded-2xl bg-white border border-[#DCE5F5] text-xs font-semibold text-[#36517D]"
               />
             </div>
             <input
@@ -293,14 +271,14 @@ export default function CalendarAnnouncementsTab({
               value={annTitle}
               onChange={(e) => setAnnTitle(e.target.value)}
               placeholder="Duyuru veya Konferans Başlığı..."
-              className="w-full px-3.5 py-2 rounded-2xl bg-white border border-[#36517D]/15 text-xs font-bold text-[#36517D]"
+              className="w-full px-3.5 py-2 rounded-2xl bg-white border border-[#DCE5F5] text-xs font-bold text-[#36517D]"
             />
             <textarea
               rows={2}
               value={annSummary}
               onChange={(e) => setAnnSummary(e.target.value)}
               placeholder="Duyuru içeriği ve detayları..."
-              className="w-full p-3 rounded-2xl bg-white border border-[#36517D]/15 text-xs text-[#36517D]"
+              className="w-full p-3 rounded-2xl bg-white border border-[#DCE5F5] text-xs text-[#36517D]"
             />
             <div className="flex justify-end gap-2">
               <button
@@ -325,8 +303,8 @@ export default function CalendarAnnouncementsTab({
           {[
             { id: 'all', label: 'Tümü' },
             { id: 'schedule', label: '📚 Ders Programım' },
-            { id: 'office', label: '🏛️ Öğrenci İşleri & Ofisler' },
-            { id: 'academic', label: '⏱️ Kritik Sorular' },
+            { id: 'office', label: '🏛️ Öğrenci İşleri & Kadro' },
+            { id: 'academic', label: '⏱️ Takvim & Erasmus' },
             { id: 'announcements', label: '📢 ABÜ Duyurular' },
             { id: 'social', label: '🎉 Sosyal Takvim' },
           ].map((tab) => (
@@ -356,7 +334,7 @@ export default function CalendarAnnouncementsTab({
         />
       )}
 
-      {/* ÖĞRENCİ İŞLERİ, DERS SAATLERİ (09.00-18.10) VE HOCALARIN OFİS SAATLERİ */}
+      {/* ÖĞRENCİ İŞLERİ, DERS SAATLERİ (09:00-18:10) VE GERÇEK ABÜ AKADEMİK KADROSU */}
       {(activeSubView === 'all' || activeSubView === 'office') && (
         <section className="glass-card rounded-[32px] p-5 sm:p-6 space-y-5">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
@@ -380,7 +358,7 @@ export default function CalendarAnnouncementsTab({
                 <span
                   className={`px-3 py-1 rounded-full text-[11px] font-black ${
                     isLunchBreakActive
-                      ? 'bg-rose-600 text-white animate-pulse'
+                      ? 'bg-rose-600 text-white'
                       : 'bg-emerald-600 text-white'
                   }`}
                 >
@@ -394,24 +372,24 @@ export default function CalendarAnnouncementsTab({
                 className={`p-4 rounded-2xl border ${
                   isLunchBreakActive
                     ? 'bg-rose-500/15 border-rose-500/40 text-rose-950'
-                    : 'bg-white/80 border-[#36517D]/15 text-[#36517D]'
+                    : 'bg-white border-[#DCE5F5] text-[#36517D]'
                 }`}
               >
                 <p className="text-xs font-black">
                   {isLunchBreakActive
                     ? `⚠️ ${STUDENT_AFFAIRS_INFO.lunchBreakClosedNote}`
-                    : 'Öğrenci İşleri bankoları 09.00 - 11.40 ve 12.20 - 17.30 saatleri arasında açıktır (11.40 - 12.20 öğle arası kapalıdır).'}
+                    : 'Öğrenci İşleri bankoları 09:00 - 11:40 ve 12:20 - 17:30 saatleri arasında açıktır (11:40 - 12:20 öğle arası kapalıdır).'}
                 </p>
               </div>
 
               <div className="space-y-1.5">
                 <p className="text-[11px] font-black uppercase tracking-wider text-[#5B6E8C]">
-                  ABÜ Günlük Ders & Öğle Arası Çizelgesi (09.00 - 18.10)
+                  ABÜ Günlük Ders & Öğle Arası Çizelgesi (09:00 - 18:10)
                 </p>
                 {ABU_SCHEDULE_RULES.dailyBlocks.map((b) => (
                   <div
                     key={b.id}
-                    className={`px-3.5 py-2 rounded-2xl text-xs flex items-center justify-between ${
+                    className={`px-3.5 py-2 rounded-2xl text-xs flex items-center justify-between gap-2 ${
                       b.type === 'lunch'
                         ? 'bg-amber-500/20 border border-amber-500/40 text-amber-950 font-black'
                         : 'glass-tile text-[#36517D] font-bold'
@@ -420,13 +398,15 @@ export default function CalendarAnnouncementsTab({
                     <span>
                       {b.label} ({b.time})
                     </span>
-                    <span className="text-[11px] text-[#5B6E8C]">{b.detail}</span>
+                    <span className="text-[11px] text-[#5B6E8C] text-right">
+                      {b.detail}
+                    </span>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Right: Akademik Kadro & Hocaların Ofis Saatleri */}
+            {/* Right: Gerçek ABÜ Akademik Kadrosu & Hibrit Ofis Saatleri */}
             <div className="lg:col-span-7 space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
@@ -434,11 +414,22 @@ export default function CalendarAnnouncementsTab({
                     <GraduationCap className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-sm sm:text-base font-black text-[#36517D]">
-                      Akademik Kadro / Hocaların Ofis Saatleri
-                    </h3>
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <h3 className="text-sm sm:text-base font-black text-[#36517D]">
+                        ABÜ Akademik Kadro & Ofis Saatleri
+                      </h3>
+                      <a
+                        href="https://ankarabilim.edu.tr/akademik-kadro"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#36517D]/10 text-[#36517D] text-[10px] font-black hover:bg-[#36517D] hover:text-white transition"
+                      >
+                        <span>Resmi Kadro</span>
+                        <ExternalLink className="w-2.5 h-2.5" />
+                      </a>
+                    </div>
                     <p className="text-xs text-[#5B6E8C] font-medium">
-                      Not: 11.40 - 12.20 öğle arasında hocalar ofislerinde bulunmamaktadır
+                      Gerçek ABÜ öğretim üyeleri • Ofis saatleri SKS Panelinden anlık güncellenebilir
                     </p>
                   </div>
                 </div>
@@ -447,8 +438,7 @@ export default function CalendarAnnouncementsTab({
               <div className="p-3 rounded-2xl bg-amber-500/15 border border-amber-500/35 text-amber-950 text-xs font-extrabold flex items-center gap-2">
                 <AlertOctagon className="w-4 h-4 text-amber-700 shrink-0" />
                 <span>
-                  11.40 - 12.20 Öğle Arası Notu: Akademisyenlerimiz bu saat aralığında
-                  öğle arasında olduğu için ofislerinde olmayacaktır.
+                  11:40 - 12:20 Öğle Arası Notu: Akademisyenlerimiz bu saat aralığında ofislerinde bulunmamaktadır.
                 </span>
               </div>
 
@@ -461,7 +451,7 @@ export default function CalendarAnnouncementsTab({
                     className={`px-3 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap border transition ${
                       selectedDeptFilter === dept
                         ? 'bg-[#36517D] text-white border-[#36517D]'
-                        : 'bg-white/75 text-[#36517D] border-[#36517D]/15'
+                        : 'bg-white text-[#36517D] border-[#DCE5F5]'
                     }`}
                   >
                     {dept}
@@ -473,7 +463,7 @@ export default function CalendarAnnouncementsTab({
                 {filteredProfessors.map((prof) => (
                   <div
                     key={prof.id}
-                    className="p-4 rounded-3xl glass-tile flex flex-col justify-between space-y-2"
+                    className="p-4 rounded-3xl glass-tile flex flex-col justify-between space-y-2.5"
                   >
                     <div className="space-y-1">
                       <div className="flex items-center justify-between gap-2">
@@ -487,22 +477,41 @@ export default function CalendarAnnouncementsTab({
                               : 'bg-emerald-600 text-white'
                           }`}
                         >
-                          {isLunchBreakActive ? '☕ Öğle Arasında' : '✅ Ofis Günü'}
+                          {isLunchBreakActive ? '☕ Öğle Arasında' : '✅ Müsait'}
                         </span>
                       </div>
                       <h4 className="text-xs sm:text-sm font-black text-[#36517D]">
                         {prof.name}
                       </h4>
+                      <p className="text-[11px] font-bold text-[#7D71C4]">
+                        {prof.title}
+                      </p>
                       <p className="text-[11px] font-bold text-[#5B6E8C]">
-                        📍 {prof.officeRoom}
+                        📍 {prof.officeRoom || prof.officeLocation}
                       </p>
                       <p className="text-[11px] font-extrabold text-[#36517D]">
-                        🕒 {prof.officeDays} • {prof.officeHours}
+                        🕒 {prof.officeDays} • {prof.officeHours || prof.officeTime}
                       </p>
                     </div>
-                    <p className="text-[10px] font-bold text-amber-900 bg-amber-500/15 px-2.5 py-1.5 rounded-xl border border-amber-500/25">
-                      📌 {prof.lunchNote}
-                    </p>
+
+                    <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#DCE5F5] text-[11px]">
+                      <a
+                        href={`mailto:${prof.email}`}
+                        className="font-bold text-[#36517D] hover:text-[#7D71C4] inline-flex items-center gap-1 truncate"
+                      >
+                        <Mail className="w-3 h-3 shrink-0" />
+                        <span className="truncate">{prof.email}</span>
+                      </a>
+                      <a
+                        href={prof.sourceUrl || 'https://ankarabilim.edu.tr/akademik-kadro'}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-[10px] font-black text-[#7D71C4] hover:underline inline-flex items-center gap-0.5 shrink-0"
+                      >
+                        <span>ABÜ</span>
+                        <ExternalLink className="w-2.5 h-2.5" />
+                      </a>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -511,21 +520,111 @@ export default function CalendarAnnouncementsTab({
         </section>
       )}
 
-      {/* 1. AKADEMİK VE İDARİ BİLDİRİMLER (Sabit Bilgi Kartları & Geri Sayımlar) */}
+      {/* 1. AKADEMİK TAKVİM, ERASMUS+ (CANLI ANKARABILIM.EDU.TR) & KRİTİK GERİ SAYIMLAR */}
       {(activeSubView === 'all' || activeSubView === 'academic') && (
-        <section className="space-y-3">
-          <div className="flex items-center justify-between px-1">
+        <section className="space-y-4">
+          <div className="flex items-center justify-between px-1 flex-wrap gap-2">
             <div className="flex items-center gap-2 text-[#233554]">
               <BellRing className="w-4 h-4 text-[#7D71C4]" />
               <h3 className="text-sm sm:text-base font-black">
-                ABÜ Akademik & İdari Sabit Bilgi Kartları (Geri Sayımlı)
+                ABÜ Resmi Akademik Takvim, Erasmus+ & Kritik Geri Sayımlar
               </h3>
             </div>
-            <span className="text-[11px] font-black text-[#36517D] bg-white/85 px-3 py-1 rounded-full">
-              ankarabilim.edu.tr Verisi
-            </span>
+            <div className="flex items-center gap-2">
+              <a
+                href="https://ankarabilim.edu.tr/ogrenci/hizli-erisim/akademik-takvim"
+                target="_blank"
+                rel="noreferrer"
+                className="text-[11px] font-black text-[#36517D] bg-white border border-[#DCE5F5] px-3 py-1 rounded-full inline-flex items-center gap-1 hover:border-[#7D71C4] transition"
+              >
+                <span>Akademik Takvim ↗</span>
+              </a>
+              <a
+                href="https://erasmus.ankarabilim.edu.tr/"
+                target="_blank"
+                rel="noreferrer"
+                className="text-[11px] font-black text-white bg-[#7D71C4] px-3 py-1 rounded-full inline-flex items-center gap-1 hover:bg-[#675AB2] transition"
+              >
+                <span>Erasmus+ Portalı ↗</span>
+              </a>
+            </div>
           </div>
 
+          {/* Live Synced Official Erasmus+ & Academic Calendar Strip */}
+          {((abuSyncState?.erasmusAlerts?.length || 0) > 0 ||
+            (abuSyncState?.academicCalendar?.length || 0) > 0) && (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {(abuSyncState?.academicCalendar || []).slice(0, 2).map((cal) => (
+                <div
+                  key={cal.id}
+                  className="glass-card rounded-[28px] p-5 space-y-2.5 flex flex-col justify-between"
+                >
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#36517D] text-[#E6E2FF] text-[10px] font-black">
+                        📅 Resmi Akademik Takvim
+                      </span>
+                      <span className="text-[11px] font-bold text-[#5B6E8C]">
+                        {cal.date}
+                      </span>
+                    </div>
+                    <h4 className="text-sm font-black text-[#36517D]">
+                      {cal.title}
+                    </h4>
+                    <p className="text-xs text-[#5B6E8C] leading-relaxed">
+                      {cal.detail}
+                    </p>
+                  </div>
+                  <a
+                    href={cal.sourceUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-black text-[#7D71C4] hover:underline pt-1"
+                  >
+                    <Globe className="w-3.5 h-3.5" />
+                    <span>Resmi Kaynak: ankarabilim.edu.tr</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                </div>
+              ))}
+
+              {(abuSyncState?.erasmusAlerts || []).slice(0, 2).map((er) => (
+                <div
+                  key={er.id}
+                  className="glass-card rounded-[28px] p-5 space-y-2.5 flex flex-col justify-between"
+                >
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#7D71C4] text-white text-[10px] font-black">
+                        🌍 Resmi Erasmus+ İlanı
+                      </span>
+                      <span className="text-[11px] font-bold text-[#5B6E8C]">
+                        {er.date}
+                      </span>
+                    </div>
+                    <h4 className="text-sm font-black text-[#36517D]">
+                      {er.title}
+                    </h4>
+                    <p className="text-xs text-[#5B6E8C] leading-relaxed">
+                      {er.detail}
+                    </p>
+                  </div>
+                  <a
+                    href={er.sourceUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-black text-[#7D71C4] hover:underline pt-1"
+                  >
+                    <Globe className="w-3.5 h-3.5" />
+                    <span>Resmi Kaynak: ankarabilim.edu.tr</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* Static Student Critical Q&A Cards with Countdowns */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {ACADEMIC_ALERTS.map((alert) => {
               const isExpanded = expandedAlertId === alert.id;
@@ -590,7 +689,7 @@ export default function CalendarAnnouncementsTab({
 
                     {isExpanded && (
                       <div className="p-3 rounded-2xl bg-[#36517D] text-[#DCE8FF] text-xs leading-relaxed">
-                        <strong className="text-[#7D71C4]">Not:</strong> {alert.extraNotes}
+                        <strong className="text-white">Not:</strong> {alert.extraNotes}
                       </div>
                     )}
                   </div>
@@ -601,27 +700,25 @@ export default function CalendarAnnouncementsTab({
         </section>
       )}
 
-      {/* 2. SOSYAL FAALİYET TAKVİMİ + GENEL DUYURULAR BENTO GRID */}
+      {/* 2. SOSYAL FAALİYET TAKVİMİ + RESMİ ANKARABILIM.EDU.TR DUYURU PANOSU */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {(activeSubView === 'all' || activeSubView === 'social') && (
           <section
             className={`${
-              activeSubView === 'social' ? 'lg:col-span-12' : 'lg:col-span-7'
+              activeSubView === 'social' ? 'lg:col-span-12' : 'lg:col-span-6'
             } glass-card rounded-[32px] p-5 space-y-4`}
           >
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-2xl bg-[#7D71C4] text-white flex items-center justify-center shrink-0">
-                  <PartyPopper className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="text-sm sm:text-base font-black text-[#36517D]">
-                    ABÜ Sosyal Faaliyet Takvimi
-                  </h3>
-                  <p className="text-xs text-[#5B6E8C] font-medium">
-                    Halloween Partisi, Gelecek Ay Sinema Günü ve Mayıs Bahar Şenliği
-                  </p>
-                </div>
+            <div className="flex items-center gap-2.5">
+              <div className="w-10 h-10 rounded-2xl bg-[#7D71C4] text-white flex items-center justify-center shrink-0">
+                <PartyPopper className="w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="text-sm sm:text-base font-black text-[#36517D]">
+                  ABÜ Sosyal Faaliyet Takvimi
+                </h3>
+                <p className="text-xs text-[#5B6E8C] font-medium">
+                  Halloween Partisi, Sinema Günü ve Mayıs Bahar Şenliği
+                </p>
               </div>
             </div>
 
@@ -630,8 +727,8 @@ export default function CalendarAnnouncementsTab({
                 { id: 'semester', label: '🗓️ Tüm Dönem' },
                 { id: '2026-10', label: '🎃 Halloween' },
                 { id: '2026-11', label: '🍂 Kasım' },
-                { id: '2026-12', label: '🎬 Aralık Sinema Günü' },
-                { id: '2027-05', label: '🌸 Mayıs Bahar Şenliği' },
+                { id: '2026-12', label: '🎬 Aralık Sinema' },
+                { id: '2027-05', label: '🌸 Mayıs Şenliği' },
               ].map((period) => (
                 <button
                   key={period.id}
@@ -640,7 +737,7 @@ export default function CalendarAnnouncementsTab({
                   className={`px-3 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap border transition ${
                     socialViewPeriod === period.id
                       ? 'bg-[#36517D] text-white border-[#36517D]'
-                      : 'bg-white/70 text-[#36517D] border-[#36517D]/15'
+                      : 'bg-white text-[#36517D] border-[#DCE5F5]'
                   }`}
                 >
                   {period.label}
@@ -714,20 +811,22 @@ export default function CalendarAnnouncementsTab({
         {(activeSubView === 'all' || activeSubView === 'announcements') && (
           <section
             className={`${
-              activeSubView === 'announcements' ? 'lg:col-span-12' : 'lg:col-span-5'
+              activeSubView === 'announcements' ? 'lg:col-span-12' : 'lg:col-span-6'
             } glass-card rounded-[32px] p-5 space-y-4`}
           >
-            <div className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-2xl bg-[#36517D] text-[#E6E2FF] flex items-center justify-center shrink-0">
-                <Megaphone className="w-5 h-5" />
-              </div>
-              <div>
-                <h3 className="text-sm sm:text-base font-black text-[#36517D]">
-                  ABÜ Duyuru & Konferans Panosu
-                </h3>
-                <p className="text-xs text-[#5B6E8C] font-medium">
-                  ankarabilim.edu.tr ve topluluk duyuruları
-                </p>
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5">
+                <div className="w-10 h-10 rounded-2xl bg-[#36517D] text-[#E6E2FF] flex items-center justify-center shrink-0">
+                  <Megaphone className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="text-sm sm:text-base font-black text-[#36517D]">
+                    ABÜ Resmi Duyuru & Haber Panosu ({filteredAnnouncements.length})
+                  </h3>
+                  <p className="text-xs text-[#5B6E8C] font-medium">
+                    Doğrudan ankarabilim.edu.tr kaynaklı güncel duyurular
+                  </p>
+                </div>
               </div>
             </div>
 
@@ -746,7 +845,7 @@ export default function CalendarAnnouncementsTab({
                   className={`px-3 py-1 rounded-full text-[11px] font-extrabold whitespace-nowrap border transition ${
                     announcementCategory === cat
                       ? 'bg-[#7D71C4] text-white border-[#7D71C4]'
-                      : 'bg-white/70 text-[#36517D] border-[#36517D]/15'
+                      : 'bg-white text-[#36517D] border-[#DCE5F5]'
                   }`}
                 >
                   {cat}
@@ -761,24 +860,39 @@ export default function CalendarAnnouncementsTab({
                   className="p-4 rounded-3xl glass-tile space-y-2"
                 >
                   <div className="flex items-center justify-between gap-2 flex-wrap">
-                    <span
-                      className={`px-2.5 py-0.5 rounded-full text-[10px] font-black ${ann.badgeColor}`}
-                    >
-                      {ann.category}
-                    </span>
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <span
+                        className={`px-2.5 py-0.5 rounded-full text-[10px] font-black ${ann.badgeColor}`}
+                      >
+                        {ann.category}
+                      </span>
+                      {ann.isLiveSynced && (
+                        <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-900 border border-emerald-500/30 text-[10px] font-black">
+                          🟢 Canlı ABÜ
+                        </span>
+                      )}
+                    </div>
                     <span className="text-[11px] font-bold text-[#5B6E8C]">
                       {ann.date} • {ann.time}
                     </span>
                   </div>
-                  <h4 className="text-xs sm:text-sm font-black text-[#36517D]">
+                  <h4 className="text-xs sm:text-sm font-black text-[#36517D] leading-snug">
                     {ann.title}
                   </h4>
                   <p className="text-xs text-[#5B6E8C] leading-relaxed">
                     {ann.summary}
                   </p>
-                  <div className="flex items-center justify-between text-[11px] font-bold text-[#36517D] pt-1">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-[#36517D] pt-1.5 border-t border-[#DCE5F5]">
                     <span>🏛️ {ann.department}</span>
-                    <span>📍 {ann.location}</span>
+                    <a
+                      href={ann.sourceUrl || 'https://ankarabilim.edu.tr/duyurular'}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 text-[#7D71C4] hover:underline font-black"
+                    >
+                      <span>Resmi Kaynak: ankarabilim.edu.tr</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
                   </div>
                 </div>
               ))}

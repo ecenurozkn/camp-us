@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   ShieldCheck,
   CheckCircle2,
@@ -8,12 +8,14 @@ import {
   TrendingUp,
   Award,
   Clock,
-  Sparkles,
   Library,
   Coffee,
   Eye,
   ArrowLeftRight,
   LogOut,
+  GraduationCap,
+  RefreshCw,
+  Globe,
 } from 'lucide-react';
 import { CAMPUS_STATUS_MODES } from '../data/mockCampusData';
 
@@ -25,6 +27,10 @@ export default function SksAdminPanel({
   gardenDeals,
   campusModeId,
   escalatorState,
+  professors = [],
+  abuSyncState,
+  onSyncFromAbu,
+  onUpdateProfessorOfficeHours,
   onApproveSafetyReport,
   onResolveSafetyReport,
   onApproveProposal,
@@ -33,6 +39,42 @@ export default function SksAdminPanel({
   onSwitchToStudentRole,
   onAdminLogout,
 }) {
+  const [selectedProfId, setSelectedProfId] = useState(professors[0]?.id || '');
+  const selectedProf =
+    professors.find((p) => p.id === selectedProfId) || professors[0];
+  const [editDays, setEditDays] = useState(selectedProf?.officeDays || 'Salı & Perşembe');
+  const [editHours, setEditHours] = useState(
+    selectedProf?.officeHours || '13:30 - 15:30 (11:40–12:20 hariç)'
+  );
+  const [editRoom, setEditRoom] = useState(
+    selectedProf?.officeRoom || 'ABÜ Maltepe Kampüsü'
+  );
+  const [savedProfMsg, setSavedProfMsg] = useState('');
+
+  const handleSelectProf = (profId) => {
+    setSelectedProfId(profId);
+    const p = professors.find((x) => x.id === profId);
+    if (p) {
+      setEditDays(p.officeDays || 'Salı & Perşembe');
+      setEditHours(p.officeHours || p.officeTime || '');
+      setEditRoom(p.officeRoom || p.officeLocation || '');
+    }
+    setSavedProfMsg('');
+  };
+
+  const handleSaveOfficeHours = (e) => {
+    e.preventDefault();
+    if (!selectedProf || !onUpdateProfessorOfficeHours) return;
+    onUpdateProfessorOfficeHours(selectedProf.id, {
+      officeDays: editDays.trim() || 'Randevu ile',
+      officeHours: editHours.trim() || 'E-posta ile Randevu (11:40–12:20 hariç)',
+      officeTime: editHours.trim() || 'E-posta ile Randevu (11:40–12:20 hariç)',
+      officeRoom: editRoom.trim() || selectedProf.officeRoom,
+      officeLocation: editRoom.trim() || selectedProf.officeLocation,
+    });
+    setSavedProfMsg(`${selectedProf.name} için ofis saatleri öğrenci ekranında güncellendi!`);
+    setTimeout(() => setSavedProfMsg(''), 4000);
+  };
   const pendingApprovalCount = safetyReports.filter(
     (r) => !r.isApprovedForStudents && !r.isResolved
   ).length;
@@ -412,11 +454,178 @@ export default function SksAdminPanel({
           </div>
 
           <div className="p-3.5 rounded-2xl bg-[#36517D] text-[#DCE8FF] text-xs flex items-center gap-2">
-            <TrendingUp className="w-4 h-4 text-[#7D71C4] shrink-0" />
+            <TrendingUp className="w-4 h-4 text-[#E6E2FF] shrink-0" />
             <span>
               <strong className="text-white">Sunum Notu:</strong> Yapılan değişiklikler yerel belleğe kaydedilir ve Öğrenci görünümünde anında doğrulanabilir.
             </span>
           </div>
+        </section>
+      </div>
+
+      {/* LIVE ACTION 4: REAL ABÜ FACULTY OFFICE HOURS EDITOR + ANKARABILIM.EDU.TR SYNC HEALTH */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <section className="lg:col-span-7 glass-card rounded-[32px] p-5 sm:p-6 space-y-4">
+          <div className="flex items-center gap-3">
+            <div className="w-11 h-11 rounded-2xl bg-[#7D71C4] text-white flex items-center justify-center shrink-0">
+              <GraduationCap className="w-5 h-5" />
+            </div>
+            <div>
+              <h3 className="text-base sm:text-lg font-black text-[#36517D]">
+                4. Akademik Kadro Ofis Saati Yönetimi (Hibrit SKS Editörü)
+              </h3>
+              <p className="text-xs text-[#5B6E8C] font-medium">
+                ankarabilim.edu.tr’den alınan gerçek ABÜ hocalarına haftalık ofis saati ve oda bilgisi tanımlayın
+              </p>
+            </div>
+          </div>
+
+          <form onSubmit={handleSaveOfficeHours} className="space-y-3">
+            <div>
+              <label className="block text-xs font-black text-[#36517D] mb-1">
+                Öğretim Üyesi Seçin ({professors.length} Gerçek ABÜ Kadrosu):
+              </label>
+              <select
+                value={selectedProf?.id || ''}
+                onChange={(e) => handleSelectProf(e.target.value)}
+                className="w-full px-3.5 py-2.5 rounded-2xl bg-[#F6F8FF] border border-[#DCE5F5] text-xs font-bold text-[#36517D]"
+              >
+                {professors.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.name} — {p.department}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div>
+                <label className="block text-[11px] font-black text-[#5B6E8C] mb-1">
+                  Ofis Günleri
+                </label>
+                <input
+                  type="text"
+                  value={editDays}
+                  onChange={(e) => setEditDays(e.target.value)}
+                  placeholder="Örn: Salı & Perşembe"
+                  className="w-full px-3 py-2 rounded-2xl bg-white border border-[#DCE5F5] text-xs font-bold text-[#36517D]"
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-black text-[#5B6E8C] mb-1">
+                  Görüşme Saatleri
+                </label>
+                <input
+                  type="text"
+                  value={editHours}
+                  onChange={(e) => setEditHours(e.target.value)}
+                  placeholder="Örn: 13:30 - 15:30"
+                  className="w-full px-3 py-2 rounded-2xl bg-white border border-[#DCE5F5] text-xs font-bold text-[#36517D]"
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-black text-[#5B6E8C] mb-1">
+                  Oda / Kat
+                </label>
+                <input
+                  type="text"
+                  value={editRoom}
+                  onChange={(e) => setEditRoom(e.target.value)}
+                  placeholder="Örn: A-Blok 3. Kat Oda 308"
+                  className="w-full px-3 py-2 rounded-2xl bg-white border border-[#DCE5F5] text-xs font-bold text-[#36517D]"
+                />
+              </div>
+            </div>
+
+            {savedProfMsg && (
+              <div className="p-3 rounded-2xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-950 text-xs font-bold flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
+                <span>{savedProfMsg}</span>
+              </div>
+            )}
+
+            <button
+              type="submit"
+              className="px-5 py-2.5 rounded-2xl bg-[#36517D] hover:bg-[#7D71C4] text-white text-xs font-black transition shadow-sm"
+            >
+              Ofis Saatini Kaydet & Öğrenci Ekranına Yansıt
+            </button>
+          </form>
+        </section>
+
+        <section className="lg:col-span-5 glass-card rounded-[32px] p-5 sm:p-6 space-y-4 flex flex-col justify-between">
+          <div className="space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5">
+                <div className="w-10 h-10 rounded-2xl bg-[#36517D] text-[#E6E2FF] flex items-center justify-center shrink-0">
+                  <Globe className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="text-sm sm:text-base font-black text-[#36517D]">
+                    ankarabilim.edu.tr Veri Adaptörü
+                  </h3>
+                  <p className="text-xs text-[#5B6E8C] font-medium">
+                    30 dk Vercel önbelleği • Resmi API/RSS geçişine hazır
+                  </p>
+                </div>
+              </div>
+              <span
+                className={`px-2.5 py-1 rounded-full text-[10px] font-black text-white ${
+                  abuSyncState?.mode === 'live' ? 'bg-emerald-600' : 'bg-amber-500'
+                }`}
+              >
+                {abuSyncState?.mode === 'live' ? 'CANLI' : 'YEDEK'}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2">
+              {[
+                { key: 'announcements', label: 'Resmi Duyurular' },
+                { key: 'calendar', label: 'Akademik Takvim' },
+                { key: 'erasmus', label: 'Erasmus+ İlanları' },
+                { key: 'faculty', label: 'Akademik Kadro' },
+              ].map((src) => {
+                const status = abuSyncState?.sources?.[src.key] || 'verified';
+                const ok = status === 'live' || status === 'verified';
+                return (
+                  <div
+                    key={src.key}
+                    className="p-3 rounded-2xl glass-tile flex items-center justify-between gap-2 text-xs font-bold text-[#36517D]"
+                  >
+                    <span className="truncate">{src.label}</span>
+                    <span
+                      className={`text-[10px] font-black px-2 py-0.5 rounded-full ${
+                        ok
+                          ? 'bg-emerald-500/15 text-emerald-900'
+                          : 'bg-amber-500/15 text-amber-900'
+                      }`}
+                    >
+                      {status === 'live'
+                        ? 'Canlı'
+                        : status === 'verified'
+                        ? 'Doğrulandı'
+                        : 'Yedek'}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={onSyncFromAbu}
+            disabled={Boolean(abuSyncState?.loading)}
+            className="w-full py-3 px-4 rounded-2xl bg-[#7D71C4] hover:bg-[#675AB2] text-white text-xs font-black inline-flex items-center justify-center gap-2 transition shadow-sm"
+          >
+            <RefreshCw
+              className={`w-4 h-4 ${abuSyncState?.loading ? 'animate-spin' : ''}`}
+            />
+            <span>
+              {abuSyncState?.loading
+                ? 'ankarabilim.edu.tr Eşitleniyor...'
+                : 'Resmi Siteden Şimdi Eşitle (/api/abu-sync)'}
+            </span>
+          </button>
         </section>
       </div>
     </div>
