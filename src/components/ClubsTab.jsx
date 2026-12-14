@@ -22,6 +22,7 @@ export default function ClubsTab({
   clubs,
   proposals,
   currentUser,
+  isAdminMode = false,
   onUpvoteProposal,
   onAddProposal,
   onAddClubEvent,
@@ -79,7 +80,7 @@ export default function ClubsTab({
     );
   };
 
-  const isClubOfficer = hasClubOfficerRole(currentUser);
+  const isClubOfficer = isAdminMode || hasClubOfficerRole(currentUser);
 
   const handleAdminSubmit = (e) => {
     e.preventDefault();

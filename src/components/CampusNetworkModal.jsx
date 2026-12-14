@@ -9,6 +9,7 @@ import {
   Sparkles,
   Award,
   Plus,
+  Lock,
 } from 'lucide-react';
 import {
   STATUS_OPTIONS,
@@ -21,8 +22,9 @@ export default function CampusNetworkModal({
   onClose,
   students,
   currentUser,
+  isAdminMode = false,
   onUpdateMyStatus,
-  onUpdateMyBadges,
+  onAdminUpdateStudentBadges,
   feedPosts = [],
   initialSelectedStudent = null,
 }) {
@@ -71,22 +73,26 @@ export default function CampusNetworkModal({
       )
     : [];
 
-  const handleToggleBadge = (badgeLabel) => {
-    const currentBadges = currentUser.titleBadges || [];
+  const handleToggleBadge = (targetStudent, badgeLabel) => {
+    if (!isAdminMode || !onAdminUpdateStudentBadges) return;
+    const currentBadges = targetStudent.titleBadges || [];
     const nextBadges = currentBadges.includes(badgeLabel)
       ? currentBadges.filter((b) => b !== badgeLabel)
-      : [...currentBadges, badgeLabel];
-    onUpdateMyBadges(nextBadges);
+      : currentBadges.length < 4
+      ? [...currentBadges, badgeLabel]
+      : currentBadges;
+    onAdminUpdateStudentBadges(targetStudent.email, nextBadges);
   };
 
-  const handleAddCustomBadge = (e) => {
+  const handleAddCustomBadge = (e, targetStudent) => {
     e.preventDefault();
+    if (!isAdminMode || !onAdminUpdateStudentBadges) return;
     const cleaned = sanitizeText(customBadgeText, 40);
     if (!cleaned || cleaned.length < 3) return;
-    const currentBadges = currentUser.titleBadges || [];
+    const currentBadges = targetStudent.titleBadges || [];
     if (currentBadges.length >= 4) return;
     if (!currentBadges.includes(cleaned)) {
-      onUpdateMyBadges([...currentBadges, cleaned]);
+      onAdminUpdateStudentBadges(targetStudent.email, [...currentBadges, cleaned]);
     }
     setCustomBadgeText('');
   };
@@ -241,53 +247,69 @@ export default function CampusNetworkModal({
                       </div>
                     </div>
 
-                    {/* Title Badges Manager */}
-                    <div className="p-3.5 rounded-2xl bg-white/85 border border-[#7D71C4]/35 space-y-2.5">
-                      <p className="text-xs font-black text-[#36517D] flex items-center gap-1.5">
-                        <Award className="w-4 h-4 text-[#7D71C4]" />
-                        <span>Topluluk Görev Rozetlerini (Title Badges) Yönet:</span>
-                      </p>
-                      <div className="flex flex-wrap gap-1.5">
-                        {AVAILABLE_TITLE_BADGES.map((b) => {
-                          const hasBadge = (currentUser.titleBadges || []).includes(
-                            b.label
-                          );
-                          return (
-                            <button
-                              key={b.id}
-                              type="button"
-                              onClick={() => handleToggleBadge(b.label)}
-                              className={`px-2.5 py-1 rounded-full text-[11px] font-black border transition ${
-                                hasBadge
-                                  ? 'bg-[#7D71C4] text-white border-[#7D71C4]'
-                                  : 'bg-slate-50 text-[#36517D] border-[#36517D]/15'
-                              }`}
-                            >
-                              {hasBadge ? '✓ ' : '+ '}
-                              {b.label}
-                            </button>
-                          );
-                        })}
+                    {/* Title Badges Notice for Students (No Self-Escalation) */}
+                    {!isAdminMode && (
+                      <div className="p-3 rounded-2xl bg-[#F6F8FF] border border-[#DCE5F5] text-xs text-[#5B6E8C] flex items-center gap-2">
+                        <Lock className="w-4 h-4 text-[#7D71C4] shrink-0" />
+                        <span>
+                          Topluluk görev rozetleri güvenlik gereği yalnızca{' '}
+                          <strong className="text-[#36517D]">SKS / Yönetici Modu</strong> tarafından doğrulanarak atanabilir.
+                        </span>
                       </div>
+                    )}
+                  </div>
+                )}
 
-                      <form onSubmit={handleAddCustomBadge} className="flex gap-2 pt-1">
-                        <input
-                          type="text"
-                          maxLength={40}
-                          value={customBadgeText}
-                          onChange={(e) => setCustomBadgeText(e.target.value)}
-                          placeholder="Özel görev rozeti ekle (en fazla 4 rozet)"
-                          className="flex-1 px-3 py-1.5 rounded-xl bg-white border border-[#36517D]/20 text-xs text-[#36517D]"
-                        />
-                        <button
-                          type="submit"
-                          className="px-3 py-1.5 rounded-xl bg-[#36517D] text-white text-xs font-black inline-flex items-center gap-1"
-                        >
-                          <Plus className="w-3.5 h-3.5 text-[#7D71C4]" />
-                          <span>Ekle</span>
-                        </button>
-                      </form>
+                {/* Admin-Only Title Badges Manager (Can manage any student's verified badges) */}
+                {isAdminMode && (
+                  <div className="p-3.5 rounded-2xl bg-white border border-[#7D71C4]/45 space-y-2.5">
+                    <p className="text-xs font-black text-[#36517D] flex items-center gap-1.5">
+                      <Award className="w-4 h-4 text-[#7D71C4]" />
+                      <span>👔 Yönetici Modu — {activeProfile.name} Görev Rozetlerini Yönet:</span>
+                    </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {AVAILABLE_TITLE_BADGES.map((b) => {
+                        const hasBadge = (activeProfile.titleBadges || []).includes(
+                          b.label
+                        );
+                        return (
+                          <button
+                            key={b.id}
+                            type="button"
+                            onClick={() => handleToggleBadge(activeProfile, b.label)}
+                            className={`px-2.5 py-1 rounded-full text-[11px] font-black border transition ${
+                              hasBadge
+                                ? 'bg-[#7D71C4] text-white border-[#7D71C4]'
+                                : 'bg-slate-50 text-[#36517D] border-[#36517D]/15'
+                            }`}
+                          >
+                            {hasBadge ? '✓ ' : '+ '}
+                            {b.label}
+                          </button>
+                        );
+                      })}
                     </div>
+
+                    <form
+                      onSubmit={(e) => handleAddCustomBadge(e, activeProfile)}
+                      className="flex gap-2 pt-1"
+                    >
+                      <input
+                        type="text"
+                        maxLength={40}
+                        value={customBadgeText}
+                        onChange={(e) => setCustomBadgeText(e.target.value)}
+                        placeholder="Onaylı özel görev rozeti ekle (en fazla 4 rozet)"
+                        className="flex-1 px-3 py-1.5 rounded-xl bg-white border border-[#36517D]/20 text-xs text-[#36517D]"
+                      />
+                      <button
+                        type="submit"
+                        className="px-3 py-1.5 rounded-xl bg-[#36517D] text-white text-xs font-black inline-flex items-center gap-1"
+                      >
+                        <Plus className="w-3.5 h-3.5 text-[#E6E2FF]" />
+                        <span>Ata</span>
+                      </button>
+                    </form>
                   </div>
                 )}
               </div>

@@ -18,6 +18,7 @@ import { sanitizeText } from '../utils/security';
 
 export default function ClubsSocialHubTab({
   initialSubTab = 'clubs',
+  isAdminMode = false,
   clubs,
   proposals,
   currentUser,
@@ -30,6 +31,7 @@ export default function ClubsSocialHubTab({
   onAddPost,
   onToggleLike,
   onAddComment,
+  onDeletePost,
   cultureData,
   onAddCultureReview,
   students,
@@ -121,6 +123,7 @@ export default function ClubsSocialHubTab({
           clubs={clubs}
           proposals={proposals}
           currentUser={currentUser}
+          isAdminMode={isAdminMode}
           onUpvoteProposal={onUpvoteProposal}
           onAddProposal={onAddProposal}
           onAddClubEvent={onAddClubEvent}
@@ -134,9 +137,11 @@ export default function ClubsSocialHubTab({
         <SocialFeedTab
           posts={feedPosts}
           currentUser={currentUser}
+          isAdminMode={isAdminMode}
           onAddPost={onAddPost}
           onToggleLike={onToggleLike}
           onAddComment={onAddComment}
+          onDeletePost={onDeletePost}
           onOpenNetworkModal={onOpenNetworkModal}
         />
       )}

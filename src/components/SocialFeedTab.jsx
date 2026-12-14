@@ -9,6 +9,7 @@ import {
   Users,
   Hash,
   Award,
+  Trash2,
 } from 'lucide-react';
 import { MOOD_OPTIONS, STATUS_OPTIONS } from '../data/mockCampusData';
 import { sanitizeText } from '../utils/security';
@@ -16,9 +17,11 @@ import { sanitizeText } from '../utils/security';
 export default function SocialFeedTab({
   posts,
   currentUser,
+  isAdminMode = false,
   onAddPost,
   onToggleLike,
   onAddComment,
+  onDeletePost,
   onOpenNetworkModal,
 }) {
   const [selectedMood, setSelectedMood] = useState(MOOD_OPTIONS[0]);
@@ -305,14 +308,27 @@ export default function SocialFeedTab({
                     </div>
                   </div>
 
-                  {post.mood && (
-                    <span
-                      className={`px-2.5 py-1 rounded-2xl text-[11px] font-black border shrink-0 flex items-center gap-1 ${post.mood.color}`}
-                    >
-                      <span>{post.mood.emoji}</span>
-                      <span className="hidden sm:inline">{post.mood.label}</span>
-                    </span>
-                  )}
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    {post.mood && (
+                      <span
+                        className={`px-2.5 py-1 rounded-2xl text-[11px] font-black border shrink-0 flex items-center gap-1 ${post.mood.color}`}
+                      >
+                        <span>{post.mood.emoji}</span>
+                        <span className="hidden sm:inline">{post.mood.label}</span>
+                      </span>
+                    )}
+                    {isAdminMode && onDeletePost && (
+                      <button
+                        type="button"
+                        onClick={() => onDeletePost(post.id)}
+                        className="px-2.5 py-1 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-black inline-flex items-center gap-1 transition"
+                        title="Yönetici Moderasyonu: Paylaşımı Kaldır"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                        <span className="hidden sm:inline">Sil</span>
+                      </button>
+                    )}
+                  </div>
                 </div>
 
                 <div className="space-y-1.5">

@@ -17,7 +17,7 @@ import {
   RefreshCw,
   Globe,
 } from 'lucide-react';
-import { CAMPUS_STATUS_MODES } from '../data/mockCampusData';
+import { CAMPUS_STATUS_MODES, AVAILABLE_TITLE_BADGES } from '../data/mockCampusData';
 
 export default function SksAdminPanel({
   safetyReports,
@@ -31,6 +31,7 @@ export default function SksAdminPanel({
   abuSyncState,
   onSyncFromAbu,
   onUpdateProfessorOfficeHours,
+  onAdminUpdateStudentBadges,
   onApproveSafetyReport,
   onResolveSafetyReport,
   onApproveProposal,
@@ -39,6 +40,25 @@ export default function SksAdminPanel({
   onSwitchToStudentRole,
   onAdminLogout,
 }) {
+  const [selectedStudentEmail, setSelectedStudentEmail] = useState(
+    students[0]?.email || ''
+  );
+  const selectedStudent =
+    students.find((s) => s.email === selectedStudentEmail) || students[0];
+  const [badgeNotice, setBadgeNotice] = useState('');
+
+  const handleToggleStudentBadge = (badgeLabel) => {
+    if (!selectedStudent || !onAdminUpdateStudentBadges) return;
+    const curr = selectedStudent.titleBadges || [];
+    const next = curr.includes(badgeLabel)
+      ? curr.filter((b) => b !== badgeLabel)
+      : curr.length < 4
+      ? [...curr, badgeLabel]
+      : curr;
+    onAdminUpdateStudentBadges(selectedStudent.email, next);
+    setBadgeNotice(`${selectedStudent.name} için görev rozetleri güncellendi.`);
+    setTimeout(() => setBadgeNotice(''), 3000);
+  };
   const [selectedProfId, setSelectedProfId] = useState(professors[0]?.id || '');
   const selectedProf =
     professors.find((p) => p.id === selectedProfId) || professors[0];
@@ -640,6 +660,86 @@ export default function SksAdminPanel({
           </button>
         </section>
       </div>
+
+      {/* LIVE ACTION 5: VERIFIED STUDENT TITLE BADGE AUTHORIZATION */}
+      <section className="glass-card rounded-[32px] p-5 sm:p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-3">
+            <div className="w-11 h-11 rounded-2xl bg-[#36517D] text-[#E6E2FF] flex items-center justify-center shrink-0">
+              <Award className="w-5 h-5" />
+            </div>
+            <div>
+              <h3 className="text-base sm:text-lg font-black text-[#36517D]">
+                5. Öğrenci Görev Rozeti (Title Badge) Yetkilendirme
+              </h3>
+              <p className="text-xs text-[#5B6E8C] font-medium">
+                Öğrenciler kendi kendine başkan rozeti atayamaz; kulüp görevlisi yetkileri yalnızca SKS / Yönetici Modu ile verilir
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+          <div className="lg:col-span-5 space-y-2">
+            <label className="block text-xs font-black text-[#36517D]">
+              Öğrenci Seçin ({students.length} Kayıtlı ABÜ Öğrencisi):
+            </label>
+            <select
+              value={selectedStudent?.email || ''}
+              onChange={(e) => setSelectedStudentEmail(e.target.value)}
+              className="w-full px-3.5 py-2.5 rounded-2xl bg-[#F6F8FF] border border-[#DCE5F5] text-xs font-bold text-[#36517D]"
+            >
+              {students.map((s) => (
+                <option key={s.email} value={s.email}>
+                  {s.name} ({s.department})
+                </option>
+              ))}
+            </select>
+            {selectedStudent && (
+              <p className="text-[11px] text-[#5B6E8C] font-medium">
+                Aktif Rozetler:{' '}
+                <strong className="text-[#36517D]">
+                  {selectedStudent.titleBadges?.length
+                    ? selectedStudent.titleBadges.join(', ')
+                    : 'Henüz rozet atanmamış'}
+                </strong>
+              </p>
+            )}
+          </div>
+
+          <div className="lg:col-span-7 space-y-2.5">
+            <p className="text-xs font-black text-[#36517D]">
+              Doğrulanmış Görev Rozetlerini Ata / Kaldır (En fazla 4):
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {AVAILABLE_TITLE_BADGES.map((b) => {
+                const active = (selectedStudent?.titleBadges || []).includes(b.label);
+                return (
+                  <button
+                    key={b.id}
+                    type="button"
+                    onClick={() => handleToggleStudentBadge(b.label)}
+                    className={`px-3 py-1.5 rounded-full text-xs font-black border transition ${
+                      active
+                        ? 'bg-[#7D71C4] text-white border-[#7D71C4] shadow-sm'
+                        : 'bg-white text-[#36517D] border-[#DCE5F5] hover:border-[#7D71C4]'
+                    }`}
+                  >
+                    {active ? '✓ ' : '+ '}
+                    {b.label}
+                  </button>
+                );
+              })}
+            </div>
+            {badgeNotice && (
+              <p className="text-xs font-bold text-emerald-800 flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                <span>{badgeNotice}</span>
+              </p>
+            )}
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

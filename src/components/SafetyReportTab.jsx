@@ -24,11 +24,14 @@ const WORKFLOW_STEPS = [
 
 export default function SafetyReportTab({
   activeCampusId = 'maltepe',
+  isAdminMode = false,
   safetyReports,
   currentUser,
   escalatorState,
   onAddSafetyReport,
   onConfirmSafetyReport,
+  onApproveSafetyReport,
+  onResolveSafetyReport,
   onSwitchToAdminRole,
 }) {
   const activeCampus = ABU_CAMPUSES[activeCampusId] || ABU_CAMPUSES.maltepe;
@@ -113,14 +116,14 @@ export default function SafetyReportTab({
     setTimeout(() => setSubmittedBanner(''), 6000);
   };
 
-  // In Student view: show approved reports + any report created by currentUser (even if awaiting SKS approval)
+  // In Student view: show approved reports + own reports; in Admin Mode: show ALL reports
   const visibleReports = safetyReports.filter((rep) => {
     const matchesFilter = filterType === 'all' || rep.ticketType === filterType;
     const isMine =
       rep.reporterEmail === currentUser.email ||
       rep.reportedBy === currentUser.name;
-    const allowedInStudentView = rep.isApprovedForStudents || isMine;
-    return matchesFilter && allowedInStudentView;
+    const allowedInView = isAdminMode || rep.isApprovedForStudents || isMine;
+    return matchesFilter && allowedInView;
   });
 
   const getStepIndex = (wf) => {
@@ -519,14 +522,36 @@ export default function SafetyReportTab({
                         </span>
                       </div>
 
-                      <button
-                        type="button"
-                        onClick={() => onConfirmSafetyReport(rep.id)}
-                        className="px-3 py-1.5 rounded-full bg-[#36517D]/10 hover:bg-[#36517D] hover:text-white text-[#36517D] text-[11px] font-extrabold inline-flex items-center gap-1 transition"
-                      >
-                        <Eye className="w-3.5 h-3.5" />
-                        <span>Ben de Doğruluyorum ({rep.confirmedCount})</span>
-                      </button>
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        {isAdminMode && !rep.isApprovedForStudents && !rep.isResolved && onApproveSafetyReport && (
+                          <button
+                            type="button"
+                            onClick={() => onApproveSafetyReport(rep.id)}
+                            className="px-3 py-1.5 rounded-full bg-[#7D71C4] hover:bg-[#675AB2] text-white text-[11px] font-black inline-flex items-center gap-1 transition"
+                          >
+                            <ShieldCheck className="w-3.5 h-3.5" />
+                            <span>Onayla & Yayınla</span>
+                          </button>
+                        )}
+                        {isAdminMode && onResolveSafetyReport && (
+                          <button
+                            type="button"
+                            onClick={() => onResolveSafetyReport(rep.id)}
+                            className="px-3 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-black inline-flex items-center gap-1 transition"
+                          >
+                            <CheckCircle2 className="w-3.5 h-3.5" />
+                            <span>{rep.isResolved ? 'Tekrar Aç' : 'Çözüldü'}</span>
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => onConfirmSafetyReport(rep.id)}
+                          className="px-3 py-1.5 rounded-full bg-[#36517D]/10 hover:bg-[#36517D] hover:text-white text-[#36517D] text-[11px] font-extrabold inline-flex items-center gap-1 transition"
+                        >
+                          <Eye className="w-3.5 h-3.5" />
+                          <span>Ben de Doğruluyorum ({rep.confirmedCount})</span>
+                        </button>
+                      </div>
                     </div>
                   </div>
                 );

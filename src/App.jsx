@@ -168,9 +168,15 @@ export default function App() {
     )
   );
 
-  // Role Toggle: 'student' | 'admin' (SKS / Yönetim Paneli — protected by credentials)
+  // Role Toggle: 'student' | 'admin' (SKS / Yönetim Paneli — persisted in sessionStorage for tab duration)
   const [userRole, setUserRole] = useState('student');
-  const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(false);
+  const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(() => {
+    try {
+      return sessionStorage.getItem('campus_abu_admin_session_v1') === 'true';
+    } catch {
+      return false;
+    }
+  });
   const [adminLoginModalOpen, setAdminLoginModalOpen] = useState(false);
 
   // Active Navigation Tab (5 main tabs + 'safety' quick access)
@@ -383,12 +389,18 @@ export default function App() {
 
   const handleAdminLoginSuccess = () => {
     setIsAdminAuthenticated(true);
+    try {
+      sessionStorage.setItem('campus_abu_admin_session_v1', 'true');
+    } catch {}
     setAdminLoginModalOpen(false);
     setUserRole('admin');
   };
 
   const handleAdminLogout = () => {
     setIsAdminAuthenticated(false);
+    try {
+      sessionStorage.removeItem('campus_abu_admin_session_v1');
+    } catch {}
     setUserRole('student');
   };
 
@@ -433,18 +445,28 @@ export default function App() {
     );
   };
 
-  const handleUpdateMyBadges = (newBadges) => {
-    if (!currentUser) return;
-    const updated = { ...currentUser, titleBadges: newBadges };
-    setCurrentUser(updated);
+  const handleAdminUpdateStudentBadges = (studentEmail, newBadges) => {
+    if (!isAdminAuthenticated) return;
     setStudents((prev) =>
-      prev.map((s) => (s.email === updated.email ? updated : s))
-    );
-    setFeedPosts((prev) =>
-      prev.map((p) =>
-        p.authorEmail === updated.email ? { ...p, authorBadges: newBadges } : p
+      prev.map((s) =>
+        s.email === studentEmail ? { ...s, titleBadges: newBadges } : s
       )
     );
+    if (currentUser && currentUser.email === studentEmail) {
+      setCurrentUser((prev) =>
+        prev ? { ...prev, titleBadges: newBadges } : prev
+      );
+    }
+    setFeedPosts((prev) =>
+      prev.map((p) =>
+        p.authorEmail === studentEmail ? { ...p, authorBadges: newBadges } : p
+      )
+    );
+  };
+
+  const handleDeletePost = (postId) => {
+    if (!isAdminAuthenticated) return;
+    setFeedPosts((prev) => prev.filter((p) => p.id !== postId));
   };
 
   const handleToggleLunchBreakSimulation = () => {
@@ -717,6 +739,9 @@ export default function App() {
     setActiveCampusId('maltepe');
     setIsLunchBreakActive(isCurrentlyLunchBreak());
     setIsAdminAuthenticated(false);
+    try {
+      sessionStorage.removeItem('campus_abu_admin_session_v1');
+    } catch {}
     setAdminLoginModalOpen(false);
     setUserRole('student');
     setActiveTab('dashboard');
@@ -937,6 +962,9 @@ export default function App() {
             type="button"
             onClick={() => {
               setIsAdminAuthenticated(false);
+              try {
+                sessionStorage.removeItem('campus_abu_admin_session_v1');
+              } catch {}
               setUserRole('student');
               setCurrentUser(null);
             }}
@@ -947,6 +975,36 @@ export default function App() {
           </button>
         </div>
       </header>
+
+      {/* ACTIVE ADMIN MODE STATUS BAR (When browsing student tabs with Admin Mode unlocked) */}
+      {isAdminAuthenticated && userRole === 'student' && (
+        <div className="mb-3 px-4 py-2.5 rounded-2xl bg-[#36517D] text-white flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm">
+          <span className="font-bold flex items-center gap-2">
+            <span className="px-2 py-0.5 rounded-full bg-[#7D71C4] text-[10px] font-black uppercase">
+              👔 Yönetici Modu Aktif
+            </span>
+            <span className="text-[#DCE8FF]">
+              Kulüp yönetimi, sosyal akış moderasyonu (silme), rozet atama ve güvenlik onayı tüm sekmelerde açık.
+            </span>
+          </span>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setUserRole('admin')}
+              className="px-3 py-1 rounded-full bg-white text-[#36517D] font-black text-[11px] hover:bg-[#DCE8FF] transition"
+            >
+              SKS Paneline Dön
+            </button>
+            <button
+              type="button"
+              onClick={handleAdminLogout}
+              className="px-3 py-1 rounded-full bg-rose-600 hover:bg-rose-700 text-white font-black text-[11px] transition"
+            >
+              🔒 Yönetici Çıkış
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* MAIN CONTENT AREA */}
       <main className="flex-1 pt-1">
@@ -963,6 +1021,7 @@ export default function App() {
             abuSyncState={abuSyncState}
             onSyncFromAbu={() => handleSyncFromAbu({ silent: false })}
             onUpdateProfessorOfficeHours={handleUpdateProfessorOfficeHours}
+            onAdminUpdateStudentBadges={handleAdminUpdateStudentBadges}
             onApproveSafetyReport={handleApproveSafetyReport}
             onResolveSafetyReport={handleResolveSafetyReport}
             onApproveProposal={handleApproveProposal}
@@ -1021,6 +1080,7 @@ export default function App() {
             {activeTab === 'clubs_social' && (
               <ClubsSocialHubTab
                 initialSubTab={clubsSocialSubTab}
+                isAdminMode={isAdminAuthenticated}
                 clubs={clubs}
                 proposals={proposals}
                 currentUser={currentUser}
@@ -1033,6 +1093,7 @@ export default function App() {
                 onAddPost={handleAddPost}
                 onToggleLike={handleToggleLike}
                 onAddComment={handleAddComment}
+                onDeletePost={handleDeletePost}
                 cultureData={cultureData}
                 onAddCultureReview={handleAddCultureReview}
                 students={students}
@@ -1064,11 +1125,14 @@ export default function App() {
             {activeTab === 'safety' && (
               <SafetyReportTab
                 activeCampusId={activeCampusId}
+                isAdminMode={isAdminAuthenticated}
                 safetyReports={safetyReports}
                 currentUser={currentUser}
                 escalatorState={escalatorState}
                 onAddSafetyReport={handleAddSafetyReport}
                 onConfirmSafetyReport={handleConfirmSafetyReport}
+                onApproveSafetyReport={handleApproveSafetyReport}
+                onResolveSafetyReport={handleResolveSafetyReport}
                 onSwitchToAdminRole={handleRequestAdminAccess}
               />
             )}
@@ -1134,8 +1198,9 @@ export default function App() {
         }}
         students={students}
         currentUser={currentUser}
+        isAdminMode={isAdminAuthenticated}
         onUpdateMyStatus={handleUpdateMyStatus}
-        onUpdateMyBadges={handleUpdateMyBadges}
+        onAdminUpdateStudentBadges={handleAdminUpdateStudentBadges}
         feedPosts={feedPosts}
         initialSelectedStudent={selectedNetworkStudent}
       />
