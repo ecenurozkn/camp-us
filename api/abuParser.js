@@ -36,9 +36,21 @@ export function stripLayoutChrome(html = '') {
 export function normalizeAbuUrl(href = '') {
   const clean = String(href).trim();
   if (!clean) return ABU_BASE_URL;
-  if (/^https?:\/\//i.test(clean)) return clean;
-  if (clean.startsWith('/')) return `${ABU_BASE_URL}${clean}`;
-  return `${ABU_BASE_URL}/${clean.replace(/^\.\//, '')}`;
+  // Explicitly reject dangerous URL schemes (javascript:, data:, vbscript:, file:)
+  if (/^(?:javascript|data|vbscript|file):/i.test(clean)) {
+    return ABU_BASE_URL;
+  }
+  try {
+    const resolved = /^https?:\/\//i.test(clean)
+      ? new URL(clean)
+      : new URL(clean.replace(/^\.\//, '/'), ABU_BASE_URL);
+    if (resolved.protocol !== 'https:' && resolved.protocol !== 'http:') {
+      return ABU_BASE_URL;
+    }
+    return resolved.href;
+  } catch {
+    return ABU_BASE_URL;
+  }
 }
 
 const TURKISH_DATE_RE =

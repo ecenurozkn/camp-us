@@ -11,6 +11,7 @@ import {
   Award,
 } from 'lucide-react';
 import { MOOD_OPTIONS, STATUS_OPTIONS } from '../data/mockCampusData';
+import { sanitizeText } from '../utils/security';
 
 export default function SocialFeedTab({
   posts,
@@ -30,12 +31,15 @@ export default function SocialFeedTab({
 
   const handlePublishPost = (e) => {
     e.preventDefault();
-    if (!content.trim()) return;
+    const cleanContent = sanitizeText(content, 600);
+    const cleanTitle = sanitizeText(title, 120);
+    if (!cleanContent) return;
 
-    const parsedTags = tagInput
+    const parsedTags = sanitizeText(tagInput, 120)
       .split(/\s+/)
       .map((t) => t.trim())
       .filter(Boolean)
+      .slice(0, 6)
       .map((t) => (t.startsWith('#') ? t : `#${t}`));
 
     onAddPost({
@@ -49,9 +53,9 @@ export default function SocialFeedTab({
       authorBadges: currentUser.titleBadges || [],
       mood: selectedMood,
       title:
-        title.trim() ||
+        cleanTitle ||
         `${selectedMood.emoji} ${currentUser.name} Kampüs Düşüncesi`,
-      content: content.trim(),
+      content: cleanContent,
       tags: parsedTags.length ? parsedTags : ['#ABÜ'],
       createdAt: 'Az önce',
       likes: 1,
@@ -64,7 +68,7 @@ export default function SocialFeedTab({
   };
 
   const handleCommentSubmit = (postId) => {
-    const text = (commentInputs[postId] || '').trim();
+    const text = sanitizeText(commentInputs[postId] || '', 300);
     if (!text) return;
 
     onAddComment(postId, {

@@ -16,6 +16,8 @@ export default function CafeteriaTab({ onOpenCafeteriaModal }) {
   const selectedMenu =
     CAFETERIA_MENUS.find((m) => m.dayId === selectedDayId) ||
     CAFETERIA_MENUS[0];
+  const safeTotalCalories =
+    selectedMenu.totalCalories > 0 ? selectedMenu.totalCalories : 1;
 
   return (
     <div className="space-y-6 pb-12">
@@ -121,7 +123,7 @@ export default function CafeteriaTab({ onOpenCafeteriaModal }) {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {selectedMenu.items.map((item) => {
             const pct = Math.round(
-              (item.calories / selectedMenu.totalCalories) * 100
+              (item.calories / safeTotalCalories) * 100
             );
             return (
               <div

@@ -32,6 +32,7 @@ import {
   STUDENT_AFFAIRS_INFO,
   ABU_CAMPUSES,
 } from '../data/mockCampusData';
+import { sanitizeText } from '../utils/security';
 
 export default function DashboardTab({
   activeCampusId = 'maltepe',
@@ -121,7 +122,10 @@ export default function DashboardTab({
 
   const handleCreateDeal = (e) => {
     e.preventDefault();
-    if (!dealTitle.trim()) return;
+    const cleanTitle = sanitizeText(dealTitle, 120);
+    const cleanTag = sanitizeText(dealTag, 30);
+    const cleanDesc = sanitizeText(dealDesc, 260);
+    if (!cleanTitle) return;
     onAddGardenDeal({
       id: `deal-${Date.now()}`,
       vendor: dealVendor,
@@ -133,14 +137,15 @@ export default function DashboardTab({
         dealVendor === 'Coffee Hub'
           ? 'from-[#436294] to-[#5E7EB3]'
           : 'from-[#7E72C4] to-[#6356AC]',
-      accentTag: dealTag.trim() || 'ÖZEL FIRSAT',
-      title: dealTitle.trim(),
+      accentTag: cleanTag || 'ÖZEL FIRSAT',
+      title: cleanTitle,
       description:
-        dealDesc.trim() ||
+        cleanDesc ||
         `${dealVendor} bahçe şubesinde ABÜ öğrencilerine özel kampanya.`,
       validUntil: 'Bugün geçerli',
       addedBy: currentUser.name,
       likes: 1,
+      likedByMe: true,
     });
     setDealTitle('');
     setDealDesc('');

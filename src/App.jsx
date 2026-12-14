@@ -45,6 +45,7 @@ import SksAdminLoginModal from './components/SksAdminLoginModal';
 import CampusNetworkModal from './components/CampusNetworkModal';
 import CafeteriaModal from './components/CafeteriaModal';
 import EmergencyInfirmaryModal from './components/EmergencyInfirmaryModal';
+import { loadSafeStorage, isCurrentlyLunchBreak } from './utils/security';
 
 const STORAGE_KEYS = {
   USER: 'campus_abu_user_v4',
@@ -65,57 +66,76 @@ const STORAGE_KEYS = {
   CAMPUS: 'campus_abu_campus_v5',
 };
 
-const loadFromStorage = (key, fallback) => {
-  try {
-    const raw = localStorage.getItem(key);
-    return raw ? JSON.parse(raw) : fallback;
-  } catch {
-    return fallback;
-  }
-};
+const isNonEmptyArray = (v) => Array.isArray(v) && v.length > 0;
+const isValidUser = (v) =>
+  v === null ||
+  (typeof v === 'object' &&
+    v !== null &&
+    typeof v.name === 'string' &&
+    typeof v.email === 'string');
+const isValidLibrary = (v) =>
+  typeof v === 'object' &&
+  v !== null &&
+  typeof v.currentUsers === 'number' &&
+  typeof v.totalCapacity === 'number' &&
+  v.totalCapacity > 0 &&
+  Array.isArray(v.studyRooms);
+const isValidCulture = (v) =>
+  typeof v === 'object' &&
+  v !== null &&
+  v.book &&
+  Array.isArray(v.book.reviews) &&
+  v.movie &&
+  Array.isArray(v.movie.reviews);
+const isValidEscalator = (v) =>
+  typeof v === 'object' && v !== null && typeof v.isWorking === 'boolean';
 
 export default function App() {
   const [currentUser, setCurrentUser] = useState(() =>
-    loadFromStorage(STORAGE_KEYS.USER, INITIAL_STUDENTS[0])
+    loadSafeStorage(STORAGE_KEYS.USER, INITIAL_STUDENTS[0], isValidUser)
   );
   const [students, setStudents] = useState(() =>
-    loadFromStorage(STORAGE_KEYS.STUDENTS, INITIAL_STUDENTS)
+    loadSafeStorage(STORAGE_KEYS.STUDENTS, INITIAL_STUDENTS, isNonEmptyArray)
   );
   const [cultureData, setCultureData] = useState(() =>
-    loadFromStorage(STORAGE_KEYS.CULTURE, INITIAL_CULTURE_PICKS)
+    loadSafeStorage(STORAGE_KEYS.CULTURE, INITIAL_CULTURE_PICKS, isValidCulture)
   );
   const [libraryData, setLibraryData] = useState(() =>
-    loadFromStorage(STORAGE_KEYS.LIBRARY, INITIAL_LIBRARY_DATA)
+    loadSafeStorage(STORAGE_KEYS.LIBRARY, INITIAL_LIBRARY_DATA, isValidLibrary)
   );
   const [clubs, setClubs] = useState(() =>
-    loadFromStorage(STORAGE_KEYS.CLUBS, INITIAL_CLUBS)
+    loadSafeStorage(STORAGE_KEYS.CLUBS, INITIAL_CLUBS, isNonEmptyArray)
   );
   const [proposals, setProposals] = useState(() =>
-    loadFromStorage(STORAGE_KEYS.PROPOSALS, INITIAL_EVENT_PROPOSALS)
+    loadSafeStorage(STORAGE_KEYS.PROPOSALS, INITIAL_EVENT_PROPOSALS, Array.isArray)
   );
   const [feedPosts, setFeedPosts] = useState(() =>
-    loadFromStorage(STORAGE_KEYS.POSTS, INITIAL_FEED_POSTS)
+    loadSafeStorage(STORAGE_KEYS.POSTS, INITIAL_FEED_POSTS, Array.isArray)
   );
   const [campusModeId, setCampusModeId] = useState(() =>
-    loadFromStorage(STORAGE_KEYS.CAMPUS_MODE, 'open')
+    loadSafeStorage(
+      STORAGE_KEYS.CAMPUS_MODE,
+      isCurrentlyLunchBreak() ? 'lunch_break' : 'open',
+      (v) => typeof v === 'string'
+    )
   );
   const [escalatorState, setEscalatorState] = useState(() =>
-    loadFromStorage(STORAGE_KEYS.ESCALATOR, INITIAL_ESCALATOR_STATE)
+    loadSafeStorage(STORAGE_KEYS.ESCALATOR, INITIAL_ESCALATOR_STATE, isValidEscalator)
   );
   const [gardenDeals, setGardenDeals] = useState(() =>
-    loadFromStorage(STORAGE_KEYS.DEALS, INITIAL_GARDEN_DEALS)
+    loadSafeStorage(STORAGE_KEYS.DEALS, INITIAL_GARDEN_DEALS, Array.isArray)
   );
   const [safetyReports, setSafetyReports] = useState(() =>
-    loadFromStorage(STORAGE_KEYS.SAFETY, INITIAL_SAFETY_REPORTS)
+    loadSafeStorage(STORAGE_KEYS.SAFETY, INITIAL_SAFETY_REPORTS, Array.isArray)
   );
   const [announcements, setAnnouncements] = useState(() =>
-    loadFromStorage(STORAGE_KEYS.ANNOUNCEMENTS, INITIAL_ANNOUNCEMENTS)
+    loadSafeStorage(STORAGE_KEYS.ANNOUNCEMENTS, INITIAL_ANNOUNCEMENTS, Array.isArray)
   );
   const [courses, setCourses] = useState(() =>
-    loadFromStorage(STORAGE_KEYS.COURSES, INITIAL_COURSE_SCHEDULE)
+    loadSafeStorage(STORAGE_KEYS.COURSES, INITIAL_COURSE_SCHEDULE, Array.isArray)
   );
   const [professors, setProfessors] = useState(() =>
-    loadFromStorage(STORAGE_KEYS.PROFESSORS, PROFESSOR_OFFICE_HOURS)
+    loadSafeStorage(STORAGE_KEYS.PROFESSORS, PROFESSOR_OFFICE_HOURS, isNonEmptyArray)
   );
   const [abuSyncState, setAbuSyncState] = useState({
     mode: 'fallback',
@@ -133,11 +153,19 @@ export default function App() {
     academicCalendar: [],
   });
   const [isLunchBreakActive, setIsLunchBreakActive] = useState(() =>
-    loadFromStorage(STORAGE_KEYS.LUNCH_BREAK, true)
+    loadSafeStorage(
+      STORAGE_KEYS.LUNCH_BREAK,
+      isCurrentlyLunchBreak(),
+      (v) => typeof v === 'boolean'
+    )
   );
   // Active Campus: 'maltepe' (Demirtepe Tek Bina) | 'kizilay' (Kızılay Hazırlık Binası)
   const [activeCampusId, setActiveCampusId] = useState(() =>
-    loadFromStorage(STORAGE_KEYS.CAMPUS, 'maltepe')
+    loadSafeStorage(
+      STORAGE_KEYS.CAMPUS,
+      'maltepe',
+      (v) => v === 'maltepe' || v === 'kizilay'
+    )
   );
 
   // Role Toggle: 'student' | 'admin' (SKS / Yönetim Paneli — protected by credentials)
@@ -456,7 +484,15 @@ export default function App() {
 
   const handleLikeGardenDeal = (dealId) => {
     setGardenDeals((prev) =>
-      prev.map((d) => (d.id === dealId ? { ...d, likes: d.likes + 1 } : d))
+      prev.map((d) => {
+        if (d.id !== dealId) return d;
+        const nextLiked = !d.likedByMe;
+        return {
+          ...d,
+          likedByMe: nextLiked,
+          likes: nextLiked ? d.likes + 1 : Math.max(0, d.likes - 1),
+        };
+      })
     );
   };
 
@@ -466,9 +502,17 @@ export default function App() {
 
   const handleConfirmSafetyReport = (reportId) => {
     setSafetyReports((prev) =>
-      prev.map((r) =>
-        r.id === reportId ? { ...r, confirmedCount: r.confirmedCount + 1 } : r
-      )
+      prev.map((r) => {
+        if (r.id !== reportId) return r;
+        const nextConfirmed = !r.confirmedByMe;
+        return {
+          ...r,
+          confirmedByMe: nextConfirmed,
+          confirmedCount: nextConfirmed
+            ? r.confirmedCount + 1
+            : Math.max(0, r.confirmedCount - 1),
+        };
+      })
     );
   };
 
@@ -671,7 +715,7 @@ export default function App() {
     setCourses(INITIAL_COURSE_SCHEDULE);
     setProfessors(PROFESSOR_OFFICE_HOURS);
     setActiveCampusId('maltepe');
-    setIsLunchBreakActive(true);
+    setIsLunchBreakActive(isCurrentlyLunchBreak());
     setIsAdminAuthenticated(false);
     setAdminLoginModalOpen(false);
     setUserRole('student');

@@ -14,6 +14,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { ABU_CAMPUSES } from '../data/mockCampusData';
+import { sanitizeText } from '../utils/security';
 
 const WORKFLOW_STEPS = [
   { id: 'received', label: '1. Alındı' },
@@ -65,7 +66,8 @@ export default function SafetyReportTab({
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!description.trim()) return;
+    const cleanDesc = sanitizeText(description, 400);
+    if (!cleanDesc) return;
 
     const urgencyColor = urgency.includes('Yüksek')
       ? 'bg-rose-600 text-white'
@@ -75,12 +77,13 @@ export default function SafetyReportTab({
 
     onAddSafetyReport({
       id: `${ticketType}-${Date.now()}`,
+      campusId: activeCampusId,
       ticketType,
       location,
       category,
       urgency,
       urgencyColor,
-      description: description.trim(),
+      description: cleanDesc,
       reportedBy: currentUser.name,
       reporterEmail: currentUser.email,
       reporterRole:

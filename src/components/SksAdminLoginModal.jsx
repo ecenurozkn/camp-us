@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   X,
   Lock,
@@ -11,16 +11,33 @@ import {
 } from 'lucide-react';
 import { verifyAdminCredentials } from '../utils/adminAuth';
 
+const MAX_FAILED_ATTEMPTS = 5;
+const LOCKOUT_SECONDS = 30;
+
 export default function SksAdminLoginModal({ isOpen, onClose, onSuccess }) {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
+  const [isChecking, setIsChecking] = useState(false);
+  const [failedAttempts, setFailedAttempts] = useState(0);
+  const [lockoutRemaining, setLockoutRemaining] = useState(0);
+
+  useEffect(() => {
+    if (lockoutRemaining <= 0) return undefined;
+    const id = setInterval(() => {
+      setLockoutRemaining((prev) => (prev <= 1 ? 0 : prev - 1));
+    }, 1000);
+    return () => clearInterval(id);
+  }, [lockoutRemaining]);
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e) => {
+  const isLocked = lockoutRemaining > 0;
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isLocked || isChecking) return;
     setErrorMsg('');
 
     if (!username.trim() || !password) {
@@ -28,10 +45,24 @@ export default function SksAdminLoginModal({ isOpen, onClose, onSuccess }) {
       return;
     }
 
-    if (!verifyAdminCredentials(username, password)) {
-      setErrorMsg(
-        'Kullanıcı adı veya şifre hatalı. Lütfen yetkili ABÜ Yönetim bilgilerinizi kontrol edin.'
-      );
+    setIsChecking(true);
+    const valid = await verifyAdminCredentials(username, password);
+    setIsChecking(false);
+
+    if (!valid) {
+      const nextFails = failedAttempts + 1;
+      if (nextFails >= MAX_FAILED_ATTEMPTS) {
+        setFailedAttempts(0);
+        setLockoutRemaining(LOCKOUT_SECONDS);
+        setErrorMsg(
+          `Çok fazla hatalı giriş denemesi. Güvenlik için ${LOCKOUT_SECONDS} saniye bekleyin.`
+        );
+      } else {
+        setFailedAttempts(nextFails);
+        setErrorMsg(
+          `Kullanıcı adı veya şifre hatalı (${MAX_FAILED_ATTEMPTS - nextFails} deneme hakkı kaldı).`
+        );
+      }
       return;
     }
 
@@ -39,6 +70,7 @@ export default function SksAdminLoginModal({ isOpen, onClose, onSuccess }) {
     setPassword('');
     setShowPassword(false);
     setErrorMsg('');
+    setFailedAttempts(0);
     onSuccess();
   };
 
@@ -52,7 +84,7 @@ export default function SksAdminLoginModal({ isOpen, onClose, onSuccess }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#36517D]/80 p-4">
       <div className="glass-card w-full max-w-md rounded-[32px] border border-white overflow-hidden shadow-2xl">
-        {/* Crisp Petrol Header */}
+        {/* Crisp Indigo Header */}
         <div className="bg-[#36517D] px-6 py-5 text-white flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="w-11 h-11 rounded-2xl bg-[#7D71C4] text-white flex items-center justify-center shrink-0 shadow-md">
@@ -99,6 +131,8 @@ export default function SksAdminLoginModal({ isOpen, onClose, onSuccess }) {
                 <input
                   id="sks-admin-username"
                   type="text"
+                  maxLength={64}
+                  disabled={isLocked || isChecking}
                   autoComplete="username"
                   value={username}
                   onChange={(e) => {
@@ -106,7 +140,7 @@ export default function SksAdminLoginModal({ isOpen, onClose, onSuccess }) {
                     if (errorMsg) setErrorMsg('');
                   }}
                   placeholder="Yönetici kullanıcı adınız"
-                  className="w-full pl-10 pr-4 py-3 rounded-2xl bg-white border border-[#DCE5F5] text-xs sm:text-sm font-bold text-[#36517D] focus:outline-none focus:border-[#7D71C4]"
+                  className="w-full pl-10 pr-4 py-3 rounded-2xl bg-white border border-[#DCE5F5] text-xs sm:text-sm font-bold text-[#36517D] focus:outline-none focus:border-[#7D71C4] disabled:opacity-60"
                 />
               </div>
             </div>
@@ -123,6 +157,8 @@ export default function SksAdminLoginModal({ isOpen, onClose, onSuccess }) {
                 <input
                   id="sks-admin-password"
                   type={showPassword ? 'text' : 'password'}
+                  maxLength={128}
+                  disabled={isLocked || isChecking}
                   autoComplete="current-password"
                   value={password}
                   onChange={(e) => {
@@ -130,7 +166,7 @@ export default function SksAdminLoginModal({ isOpen, onClose, onSuccess }) {
                     if (errorMsg) setErrorMsg('');
                   }}
                   placeholder="Yönetici şifreniz"
-                  className="w-full pl-10 pr-11 py-3 rounded-2xl bg-white border border-[#DCE5F5] text-xs sm:text-sm font-bold text-[#36517D] focus:outline-none focus:border-[#7D71C4]"
+                  className="w-full pl-10 pr-11 py-3 rounded-2xl bg-white border border-[#DCE5F5] text-xs sm:text-sm font-bold text-[#36517D] focus:outline-none focus:border-[#7D71C4] disabled:opacity-60"
                 />
                 <button
                   type="button"
@@ -168,10 +204,17 @@ export default function SksAdminLoginModal({ isOpen, onClose, onSuccess }) {
             </button>
             <button
               type="submit"
-              className="flex-1 py-3 px-4 rounded-2xl bg-[#36517D] hover:bg-[#7D71C4] text-white text-xs sm:text-sm font-black inline-flex items-center justify-center gap-2 shadow-md transition"
+              disabled={isLocked || isChecking}
+              className="flex-1 py-3 px-4 rounded-2xl bg-[#36517D] hover:bg-[#7D71C4] disabled:opacity-60 text-white text-xs sm:text-sm font-black inline-flex items-center justify-center gap-2 shadow-md transition"
             >
               <Lock className="w-4 h-4" />
-              <span>Yönetim Paneline Giriş Yap</span>
+              <span>
+                {isLocked
+                  ? `Kilitli (${lockoutRemaining} sn)`
+                  : isChecking
+                  ? 'Doğrulanıyor...'
+                  : 'Yönetim Paneline Giriş Yap'}
+              </span>
             </button>
           </div>
         </form>

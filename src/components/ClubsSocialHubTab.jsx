@@ -14,6 +14,7 @@ import {
 import ClubsTab from './ClubsTab';
 import SocialFeedTab from './SocialFeedTab';
 import { STATUS_OPTIONS } from '../data/mockCampusData';
+import { sanitizeText } from '../utils/security';
 
 export default function ClubsSocialHubTab({
   initialSubTab = 'clubs',
@@ -69,13 +70,14 @@ export default function ClubsSocialHubTab({
 
   const handleCultureSubmit = (e) => {
     e.preventDefault();
-    if (!cultureComment.trim()) return;
+    const cleanComment = sanitizeText(cultureComment, 350);
+    if (!cleanComment) return;
     onAddCultureReview(selectedCultureType, {
       id: `rev-${Date.now()}`,
       studentName: currentUser.name,
       department: currentUser.department,
-      rating: cultureRating,
-      comment: cultureComment.trim(),
+      rating: Math.min(5, Math.max(1, Number(cultureRating) || 5)),
+      comment: cleanComment,
       date: 'Şimdi',
     });
     setCultureComment('');

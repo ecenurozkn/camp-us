@@ -27,6 +27,7 @@ import {
   MALTEPE_FLOOR_GUIDE,
 } from '../data/mockCampusData';
 import CourseScheduleSection from './CourseScheduleSection';
+import { sanitizeHttpUrl, sanitizeEmail, sanitizeText } from '../utils/security';
 
 export default function CalendarAnnouncementsTab({
   activeCampusId = 'maltepe',
@@ -77,7 +78,9 @@ export default function CalendarAnnouncementsTab({
 
   const handleManualAnnouncementSubmit = (e) => {
     e.preventDefault();
-    if (!annTitle.trim() || !annSummary.trim()) return;
+    const cleanTitle = sanitizeText(annTitle, 140);
+    const cleanSummary = sanitizeText(annSummary, 400);
+    if (!cleanTitle || !cleanSummary) return;
 
     onAddAnnouncement({
       id: `ann-custom-${Date.now()}`,
@@ -86,13 +89,13 @@ export default function CalendarAnnouncementsTab({
         annCategory === 'Konferans'
           ? 'bg-[#7D71C4] text-white'
           : 'bg-[#36517D] text-white',
-      title: annTitle.trim(),
-      department: annDept.trim() || 'ABÜ Öğrenci Toplulukları',
+      title: cleanTitle,
+      department: sanitizeText(annDept, 80) || 'ABÜ Öğrenci Toplulukları',
       date: 'Bugün',
       time: '14:00',
-      location: annLocation.trim() || 'ABÜ Maltepe Kampüsü',
+      location: sanitizeText(annLocation, 80) || 'Maltepe Kampüsü',
       sourceUrl: 'https://ankarabilim.edu.tr/duyurular',
-      summary: annSummary.trim(),
+      summary: cleanSummary,
       isPinned: true,
     });
 
@@ -141,7 +144,7 @@ export default function CalendarAnnouncementsTab({
               <a
                 href="https://ankarabilim.edu.tr"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#36517D] text-[#DCE8FF] text-[11px] font-bold hover:text-white transition"
               >
                 <span>ankarabilim.edu.tr</span>
@@ -226,7 +229,7 @@ export default function CalendarAnnouncementsTab({
             <a
               href="https://ankarabilim.edu.tr/duyurular"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="text-xs font-black text-[#36517D] underline inline-flex items-center gap-1"
             >
               <span>Resmi Duyurular</span>
@@ -489,7 +492,7 @@ export default function CalendarAnnouncementsTab({
                       <a
                         href="https://ankarabilim.edu.tr/akademik-kadro"
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#36517D]/10 text-[#36517D] text-[10px] font-black hover:bg-[#36517D] hover:text-white transition"
                       >
                         <span>Resmi Kadro</span>
@@ -563,17 +566,24 @@ export default function CalendarAnnouncementsTab({
                     </div>
 
                     <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#DCE5F5] text-[11px]">
+                      {sanitizeEmail(prof.email) ? (
+                        <a
+                          href={`mailto:${sanitizeEmail(prof.email)}`}
+                          className="font-bold text-[#36517D] hover:text-[#7D71C4] inline-flex items-center gap-1 truncate"
+                        >
+                          <Mail className="w-3 h-3 shrink-0" />
+                          <span className="truncate">{sanitizeEmail(prof.email)}</span>
+                        </a>
+                      ) : (
+                        <span className="text-[#5B6E8C] font-semibold">E-posta yok</span>
+                      )}
                       <a
-                        href={`mailto:${prof.email}`}
-                        className="font-bold text-[#36517D] hover:text-[#7D71C4] inline-flex items-center gap-1 truncate"
-                      >
-                        <Mail className="w-3 h-3 shrink-0" />
-                        <span className="truncate">{prof.email}</span>
-                      </a>
-                      <a
-                        href={prof.sourceUrl || 'https://ankarabilim.edu.tr/akademik-kadro'}
+                        href={sanitizeHttpUrl(
+                          prof.sourceUrl,
+                          'https://ankarabilim.edu.tr/akademik-kadro'
+                        )}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         className="text-[10px] font-black text-[#7D71C4] hover:underline inline-flex items-center gap-0.5 shrink-0"
                       >
                         <span>ABÜ</span>
@@ -602,7 +612,7 @@ export default function CalendarAnnouncementsTab({
               <a
                 href="https://ankarabilim.edu.tr/ogrenci/hizli-erisim/akademik-takvim"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="text-[11px] font-black text-[#36517D] bg-white border border-[#DCE5F5] px-3 py-1 rounded-full inline-flex items-center gap-1 hover:border-[#7D71C4] transition"
               >
                 <span>Akademik Takvim ↗</span>
@@ -610,7 +620,7 @@ export default function CalendarAnnouncementsTab({
               <a
                 href="https://erasmus.ankarabilim.edu.tr/"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="text-[11px] font-black text-white bg-[#7D71C4] px-3 py-1 rounded-full inline-flex items-center gap-1 hover:bg-[#675AB2] transition"
               >
                 <span>Erasmus+ Portalı ↗</span>
@@ -644,9 +654,12 @@ export default function CalendarAnnouncementsTab({
                     </p>
                   </div>
                   <a
-                    href={cal.sourceUrl}
+                    href={sanitizeHttpUrl(
+                      cal.sourceUrl,
+                      'https://ankarabilim.edu.tr/ogrenci/hizli-erisim/akademik-takvim'
+                    )}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 text-xs font-black text-[#7D71C4] hover:underline pt-1"
                   >
                     <Globe className="w-3.5 h-3.5" />
@@ -678,9 +691,9 @@ export default function CalendarAnnouncementsTab({
                     </p>
                   </div>
                   <a
-                    href={er.sourceUrl}
+                    href={sanitizeHttpUrl(er.sourceUrl, 'https://erasmus.ankarabilim.edu.tr/')}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 text-xs font-black text-[#7D71C4] hover:underline pt-1"
                   >
                     <Globe className="w-3.5 h-3.5" />
@@ -953,9 +966,12 @@ export default function CalendarAnnouncementsTab({
                   <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-[#36517D] pt-1.5 border-t border-[#DCE5F5]">
                     <span>🏛️ {ann.department}</span>
                     <a
-                      href={ann.sourceUrl || 'https://ankarabilim.edu.tr/duyurular'}
+                      href={sanitizeHttpUrl(
+                        ann.sourceUrl,
+                        'https://ankarabilim.edu.tr/duyurular'
+                      )}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 text-[#7D71C4] hover:underline font-black"
                     >
                       <span>Resmi Kaynak: ankarabilim.edu.tr</span>

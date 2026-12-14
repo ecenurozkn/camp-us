@@ -14,6 +14,7 @@ import {
   STATUS_OPTIONS,
   AVAILABLE_TITLE_BADGES,
 } from '../data/mockCampusData';
+import { sanitizeText } from '../utils/security';
 
 export default function CampusNetworkModal({
   isOpen,
@@ -80,9 +81,10 @@ export default function CampusNetworkModal({
 
   const handleAddCustomBadge = (e) => {
     e.preventDefault();
-    const cleaned = customBadgeText.trim();
-    if (!cleaned) return;
+    const cleaned = sanitizeText(customBadgeText, 40);
+    if (!cleaned || cleaned.length < 3) return;
     const currentBadges = currentUser.titleBadges || [];
+    if (currentBadges.length >= 4) return;
     if (!currentBadges.includes(cleaned)) {
       onUpdateMyBadges([...currentBadges, cleaned]);
     }
@@ -181,9 +183,11 @@ export default function CampusNetworkModal({
                   </div>
                 </div>
 
-                {/* Live Status */}
+                {/* Live Status (Respects KVKK Gizli Mod) */}
                 {(() => {
                   const st = getStatusMeta(activeProfile.status);
+                  const isPrivate = activeProfile.status === 'Gizli Mod';
+                  const isOther = activeProfile.email !== currentUser.email;
                   return (
                     <div className="flex items-center justify-between p-3 rounded-2xl bg-white/85 border border-[#36517D]/10">
                       <div className="flex items-center gap-2.5">
@@ -193,7 +197,12 @@ export default function CampusNetworkModal({
                             Anlık Kampüs Durumu
                           </p>
                           <p className="text-xs font-black text-[#36517D]">
-                            {st.label} — <span className="font-medium text-[#5B6E8C]">{st.desc}</span>
+                            {st.label} —{' '}
+                            <span className="font-medium text-[#5B6E8C]">
+                              {isPrivate && isOther
+                                ? 'KVKK Gizlilik: Öğrenci konum paylaşımını kapattı'
+                                : st.desc}
+                            </span>
                           </p>
                         </div>
                       </div>
@@ -213,7 +222,7 @@ export default function CampusNetworkModal({
                       <p className="text-xs font-black text-[#36517D] mb-1.5">
                         Anlık Kişisel Durumunu Güncelle:
                       </p>
-                      <div className="grid grid-cols-5 gap-1.5">
+                      <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
                         {STATUS_OPTIONS.map((st) => (
                           <button
                             key={st.id}
@@ -264,9 +273,10 @@ export default function CampusNetworkModal({
                       <form onSubmit={handleAddCustomBadge} className="flex gap-2 pt-1">
                         <input
                           type="text"
+                          maxLength={40}
                           value={customBadgeText}
                           onChange={(e) => setCustomBadgeText(e.target.value)}
-                          placeholder="Özel görev rozeti ekle (Örn: Tiyatro Kulübü Başkanı)"
+                          placeholder="Özel görev rozeti ekle (en fazla 4 rozet)"
                           className="flex-1 px-3 py-1.5 rounded-xl bg-white border border-[#36517D]/20 text-xs text-[#36517D]"
                         />
                         <button

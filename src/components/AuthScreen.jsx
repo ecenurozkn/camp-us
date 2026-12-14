@@ -16,6 +16,7 @@ import {
   INITIAL_STUDENTS,
   AVAILABLE_TITLE_BADGES,
 } from '../data/mockCampusData';
+import { validateAbuEmail, sanitizeText } from '../utils/security';
 
 export default function AuthScreen({ onLogin }) {
   const [name, setName] = useState('');
@@ -23,21 +24,16 @@ export default function AuthScreen({ onLogin }) {
   const [department, setDepartment] = useState('Yönetim Bilişim Sistemleri (MIS)');
   const [grade, setGrade] = useState('3. Sınıf');
   const [initialStatus, setInitialStatus] = useState('Okulda');
-  const [selectedBadges, setSelectedBadges] = useState(['MIS Topluluğu Başkanı']);
+  const [selectedBadges, setSelectedBadges] = useState([]);
   const [error, setError] = useState('');
-
-  const validateAbuEmail = (rawEmail) => {
-    const cleaned = rawEmail.trim().toLowerCase();
-    // Accepts @ankarabilim.edu.tr, @ogrenci.ankarabilim.edu.tr, or general .edu.tr university addresses
-    const eduTrRegex = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.edu\.tr$/i;
-    return eduTrRegex.test(cleaned);
-  };
 
   const toggleBadge = (badgeLabel) => {
     setSelectedBadges((prev) =>
       prev.includes(badgeLabel)
         ? prev.filter((b) => b !== badgeLabel)
-        : [...prev, badgeLabel]
+        : prev.length < 3
+        ? [...prev, badgeLabel]
+        : prev
     );
   };
 
@@ -45,36 +41,39 @@ export default function AuthScreen({ onLogin }) {
     e.preventDefault();
     setError('');
 
-    if (!name.trim() || name.trim().length < 3) {
+    const cleanName = sanitizeText(name, 80);
+    const cleanDept = sanitizeText(department, 80) || 'Yönetim Bilişim Sistemleri (MIS)';
+
+    if (!cleanName || cleanName.length < 3) {
       setError('Lütfen adınızı ve soyadınızı eksiksiz girin.');
       return;
     }
 
     if (!validateAbuEmail(email)) {
       setError(
-        'Giriş başarısız! Sadece Ankara Bilim Üniversitesi (@ogrenci.ankarabilim.edu.tr / @ankarabilim.edu.tr) veya .edu.tr uzantılı öğrenci e-posta adresleri kabul edilmektedir.'
+        'Giriş başarısız! Sadece geçerli Ankara Bilim Üniversitesi (@ogrenci.ankarabilim.edu.tr veya @ankarabilim.edu.tr) e-posta adresleri kabul edilmektedir.'
       );
       return;
     }
 
-    const parts = name.trim().split(' ');
+    const parts = cleanName.split(' ').filter(Boolean);
     const initials =
       parts.length >= 2
         ? `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase()
-        : name.trim().slice(0, 2).toUpperCase();
+        : cleanName.slice(0, 2).toUpperCase();
 
     onLogin({
       id: `stu-custom-${Date.now()}`,
-      name: name.trim(),
+      name: cleanName,
       email: email.trim().toLowerCase(),
-      department: department.trim() || 'Yönetim Bilişim Sistemleri (MIS)',
+      department: cleanDept,
       grade,
       status: initialStatus,
       titleBadges: selectedBadges,
       avatarBg: 'from-[#436294] to-[#7D74C4]',
       initials,
-      bio: `${department} öğrencisi • Ankara Bilim Üniversitesi Camp’Us ortak ağı üyesi.`,
-      locationNote: 'ABÜ Maltepe Kampüsü',
+      bio: `${cleanDept} öğrencisi • Ankara Bilim Üniversitesi Camp’Us ortak ağı üyesi.`,
+      locationNote: 'Maltepe Kampüsü (Demirtepe)',
       updatedAt: 'Şimdi',
     });
   };

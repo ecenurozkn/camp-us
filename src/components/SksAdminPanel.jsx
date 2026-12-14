@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   ShieldCheck,
   CheckCircle2,
@@ -50,6 +50,18 @@ export default function SksAdminPanel({
     selectedProf?.officeRoom || 'ABÜ Maltepe Kampüsü'
   );
   const [savedProfMsg, setSavedProfMsg] = useState('');
+
+  useEffect(() => {
+    if (selectedProf) {
+      setEditDays(selectedProf.officeDays || 'Randevu ile');
+      setEditHours(
+        selectedProf.officeHours ||
+          selectedProf.officeTime ||
+          'E-posta ile Randevu (11:40–12:20 hariç)'
+      );
+      setEditRoom(selectedProf.officeRoom || selectedProf.officeLocation || '');
+    }
+  }, [selectedProf?.id, selectedProf?.officeDays, selectedProf?.officeHours, selectedProf?.officeRoom]);
 
   const handleSelectProf = (profId) => {
     setSelectedProfId(profId);

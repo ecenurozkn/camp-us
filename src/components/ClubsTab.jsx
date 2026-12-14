@@ -14,7 +14,9 @@ import {
   Search,
   ShieldCheck,
   Award,
+  Lock,
 } from 'lucide-react';
+import { hasClubOfficerRole, sanitizeText } from '../utils/security';
 
 export default function ClubsTab({
   clubs,
@@ -77,9 +79,16 @@ export default function ClubsTab({
     );
   };
 
+  const isClubOfficer = hasClubOfficerRole(currentUser);
+
   const handleAdminSubmit = (e) => {
     e.preventDefault();
-    if (!adminTitle.trim()) return;
+    if (!isClubOfficer) return;
+    const cleanTitle = sanitizeText(adminTitle, 140);
+    const cleanDesc = sanitizeText(adminDesc, 320);
+    const cleanLoc = sanitizeText(adminLocationOrVendor, 100);
+    const cleanDate = sanitizeText(adminDateOrTag, 60);
+    if (!cleanTitle) return;
 
     const targetClub =
       clubs.find((c) => c.id === (activeClub ? activeClub.id : adminClubId)) ||
@@ -88,38 +97,38 @@ export default function ClubsTab({
     if (adminActionType === 'event') {
       onAddClubEvent(targetClub.id, {
         id: `ce-${Date.now()}`,
-        title: adminTitle.trim(),
-        date: adminDateOrTag.split('•')[0]?.trim() || 'Kasım 2026',
-        time: adminDateOrTag.split('•')[1]?.trim() || '15:00',
-        location: adminLocationOrVendor.trim() || 'ABÜ Kampüs',
+        title: cleanTitle,
+        date: cleanDate.split('•')[0]?.trim() || 'Kasım 2026',
+        time: cleanDate.split('•')[1]?.trim() || '15:00',
+        location: cleanLoc || 'Maltepe Kampüsü',
       });
       setAdminSuccess(`"${targetClub.name}" takvimine yeni etkinlik eklendi!`);
     } else if (adminActionType === 'announcement') {
       onAddAnnouncement({
-        id: `ann-${Date.now()}`,
+        id: `ann-custom-${Date.now()}`,
         category: 'Konferans',
         badgeColor: 'bg-[#7D71C4] text-white',
-        title: adminTitle.trim(),
+        title: cleanTitle,
         department: targetClub.name,
-        date: adminDateOrTag.trim() || 'Bugün',
+        date: cleanDate || 'Bugün',
         time: '15:00',
-        location: adminLocationOrVendor.trim() || 'ABÜ Konferans Salonu',
-        sourceUrl: 'https://ankarabilim.edu.tr',
-        summary: adminDesc.trim() || `${targetClub.name} tarafından düzenlenen kampüs etkinliği.`,
+        location: cleanLoc || 'Maltepe Kampüsü',
+        sourceUrl: 'https://ankarabilim.edu.tr/duyurular',
+        summary: cleanDesc || `${targetClub.name} tarafından düzenlenen kampüs etkinliği.`,
         isPinned: true,
       });
       setAdminSuccess('Topluluk duyurusu Ana Duyuru Panosuna eklendi!');
     } else {
       onAddGardenDeal({
         id: `deal-${Date.now()}`,
-        vendor: adminLocationOrVendor.includes('Migros') ? 'MigrosJet' : 'Coffee Hub',
-        vendorBadge: adminLocationOrVendor.includes('Migros')
+        vendor: cleanLoc.includes('Migros') ? 'MigrosJet' : 'Coffee Hub',
+        vendorBadge: cleanLoc.includes('Migros')
           ? '🛒 MigrosJet Kampüs'
           : '☕ Coffee Hub Bahçe',
         vendorColor: 'from-[#436294] to-[#5E7EB3]',
-        accentTag: adminDateOrTag.trim() || 'KULÜP İNDİRİMİ',
-        title: adminTitle.trim(),
-        description: adminDesc.trim() || `${targetClub.name} üyelerine özel bahçe kampanyası.`,
+        accentTag: cleanDate || 'KULÜP İNDİRİMİ',
+        title: cleanTitle,
+        description: cleanDesc || `${targetClub.name} üyelerine özel bahçe kampanyası.`,
         validUntil: 'Hafta boyunca geçerli',
         addedBy: `${currentUser.name} (${currentUser.titleBadges?.[0] || 'Topluluk Yöneticisi'})`,
         likes: 1,
@@ -135,7 +144,9 @@ export default function ClubsTab({
 
   const handleCreateProposal = (e) => {
     e.preventDefault();
-    if (!propTitle.trim() || !propDesc.trim()) return;
+    const cleanPropTitle = sanitizeText(propTitle, 140);
+    const cleanPropDesc = sanitizeText(propDesc, 350);
+    if (!cleanPropTitle || !cleanPropDesc) return;
 
     const clubObj =
       clubs.find((c) => c.id === (activeClub ? activeClub.id : targetClubId)) ||
@@ -145,8 +156,8 @@ export default function ClubsTab({
       id: `prop-${Date.now()}`,
       clubId: clubObj.id,
       clubName: clubObj.name,
-      title: propTitle.trim(),
-      description: propDesc.trim(),
+      title: cleanPropTitle,
+      description: cleanPropDesc,
       proposedBy: currentUser.name,
       proposerBadge: currentUser.titleBadges?.[0] || null,
       department: currentUser.department,
@@ -178,7 +189,7 @@ export default function ClubsTab({
             </div>
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="px-2.5 py-0.5 rounded-full bg-white/15 text-[#7D71C4] text-[10px] font-black uppercase">
+                <span className="px-2.5 py-0.5 rounded-full bg-white/15 text-[#E6E2FF] text-[10px] font-black uppercase">
                   Topluluk Yöneticisi Paneli
                 </span>
                 {currentUser.titleBadges?.map((b) => (
@@ -194,19 +205,28 @@ export default function ClubsTab({
                 ABÜ Öğrenci Toplulukları & Kulüp Yönetim Merkezi
               </h2>
               <p className="text-xs text-[#DCE8FF]">
-                Topluluk görevlileri buradan manuel olarak yeni kulüp etkinliği, okul duyurusu veya bahçe kampanyası ekleyebilir.
+                {isClubOfficer
+                  ? 'Topluluk görevlileri buradan manuel olarak yeni kulüp etkinliği, okul duyurusu veya bahçe kampanyası ekleyebilir.'
+                  : 'Resmi kulüp etkinliği/duyurusu ekleme yetkisi yalnızca doğrulanmış topluluk görevlilerine açıktır. Öğrenciler aşağıdan etkinlik önerebilir.'}
               </p>
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setShowAdminPanel((prev) => !prev)}
-            className="px-4 py-2.5 rounded-full bg-[#7D71C4] hover:bg-[#675AB2] text-white text-xs font-black inline-flex items-center gap-1.5 shrink-0 shadow-md transition"
-          >
-            <Plus className="w-4 h-4" />
-            <span>Yönetici Veri Ekle</span>
-          </button>
+          {isClubOfficer ? (
+            <button
+              type="button"
+              onClick={() => setShowAdminPanel((prev) => !prev)}
+              className="px-4 py-2.5 rounded-full bg-[#7D71C4] hover:bg-[#675AB2] text-white text-xs font-black inline-flex items-center gap-1.5 shrink-0 shadow-md transition"
+            >
+              <Plus className="w-4 h-4" />
+              <span>Yönetici Veri Ekle</span>
+            </button>
+          ) : (
+            <span className="px-3.5 py-2 rounded-full bg-white/15 text-[#DCE8FF] text-[11px] font-black inline-flex items-center gap-1.5 shrink-0">
+              <Lock className="w-3.5 h-3.5" />
+              <span>Yönetici Yetkisi Gerekir</span>
+            </span>
+          )}
         </div>
 
         {adminSuccess && (

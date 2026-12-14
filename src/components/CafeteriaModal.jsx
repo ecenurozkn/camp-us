@@ -18,6 +18,7 @@ export default function CafeteriaModal({ isOpen, onClose }) {
   const menu =
     CAFETERIA_MENUS.find((m) => m.dayId === selectedDayId) ||
     CAFETERIA_MENUS[0];
+  const safeTotalCalories = menu.totalCalories > 0 ? menu.totalCalories : 1;
 
   return (
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#36517D]/75 p-0 sm:p-4">
@@ -117,7 +118,7 @@ export default function CafeteriaModal({ isOpen, onClose }) {
             {/* Stacked Visual Bar */}
             <div className="w-full h-5 rounded-full bg-[#36517D]/10 overflow-hidden flex p-0.5 gap-0.5">
               {menu.items.map((item, idx) => {
-                const pct = Math.round((item.calories / menu.totalCalories) * 100);
+                const pct = Math.round((item.calories / safeTotalCalories) * 100);
                 const colors = [
                   'bg-teal-600',
                   'bg-[#7D71C4]',
@@ -137,7 +138,7 @@ export default function CafeteriaModal({ isOpen, onClose }) {
 
             <div className="grid grid-cols-4 gap-1.5 text-[10px] font-extrabold text-[#36517D]">
               {menu.items.map((item, idx) => {
-                const pct = Math.round((item.calories / menu.totalCalories) * 100);
+                const pct = Math.round((item.calories / safeTotalCalories) * 100);
                 const dotColors = [
                   'bg-teal-600',
                   'bg-[#7D71C4]',
@@ -160,7 +161,7 @@ export default function CafeteriaModal({ isOpen, onClose }) {
           <div className="space-y-2.5">
             {menu.items.map((item) => {
               const pctOfTotal = Math.round(
-                (item.calories / menu.totalCalories) * 100
+                (item.calories / safeTotalCalories) * 100
               );
               return (
                 <div
