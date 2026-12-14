@@ -8,22 +8,37 @@
     min-height: 100%;
     margin: 0;
     padding: 0;
+    overscroll-behavior-y: none;
   }
 
   body {
+    background-color: #EAF3FF;
+    color: #233554;
+    min-height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overscroll-behavior-y: none;
+    position: relative;
+    -webkit-tap-highlight-color: transparent;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Continuous edge-to-edge pastel backdrop behind all content (z-index: -1, zero blur, covers iOS safe-area & pull-down bounce) */
+  body::before {
+    content: "";
+    position: fixed;
+    top: -120px;
+    right: 0;
+    bottom: -120px;
+    left: 0;
+    z-index: -1;
+    pointer-events: none;
     background-color: #EAF3FF;
     background-image:
       radial-gradient(circle at 12% 10%, rgba(169, 206, 255, 0.45) 0%, transparent 45%),
       radial-gradient(circle at 88% 14%, rgba(206, 193, 255, 0.48) 0%, transparent 42%),
       radial-gradient(circle at 50% 92%, rgba(214, 232, 255, 0.42) 0%, transparent 50%),
       linear-gradient(155deg, #EAF3FF 0%, #F3F0FF 52%, #FAF9FF 100%);
-    background-repeat: no-repeat;
-    color: #233554;
-    min-height: 100dvh;
-    margin: 0;
-    padding: 0;
-    -webkit-tap-highlight-color: transparent;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 }
 
@@ -49,7 +64,7 @@
   }
 }
 
-/* Safe area padding for iOS PWA standalone mode (normal flow, zero fixed blur overlay) */
+/* Safe area padding for iOS PWA standalone mode (normal flow, zero fixed top overlay, zero blur) */
 .pt-safe {
   padding-top: env(safe-area-inset-top, 0px);
 }

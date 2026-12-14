@@ -1,4 +1,4 @@
-const CACHE_NAME = 'campus-pwa-v5';
+const CACHE_NAME = 'campus-pwa-v6';
 const ASSETS_TO_CACHE = [
   './manifest.json?v=3',
   './icon-192.png?v=3',
